@@ -62,6 +62,7 @@ The desk holds at most two accounts (`MAX_ACCOUNTS` in `lib/session/store.ts`). 
 
 - **Connect Zerodha** is slot 1 (`/api/kite/login`). **Add account** fills the empty slot (`?account=1` or `?account=2`).
 - The in-progress slot is the short-lived cookie `nrl_kite_slot`. The callback stores `slot` and `apiKey` on the session. Later calls must use that key with that access token (`kiteApiKey` in `lib/config.ts`).
+- After Zerodha returns, the callback redirects to `/` on the public host. Amplify reports that request URL as `https://localhost:3000`, so `appUrl` in `lib/request-origin.ts` uses `x-forwarded-host`, then `host`, then the origin of `KITE_REDIRECT_URL`, then `https://main.d1g7pcl41plpxb.amplifyapp.com` when `NODE_ENV` is production. The Kite app redirect URL is `https://main.d1g7pcl41plpxb.amplifyapp.com/api/kite/callback`.
 - User 1 stays the quote account (NIFTY, India VIX, the near future, option marks, the instrument list) until that login is removed. The selected account loads only its own positions, orders, and charges.
 - Logging in again on the same slot replaces that token. A third distinct slot is refused.
 - **Log out** removes only the selected account. The cookie is cleared when none remain.

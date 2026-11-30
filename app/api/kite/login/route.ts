@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { ConfigError, readKiteAccount } from "@/lib/config";
 import { createLoginClient } from "@/lib/kite/client";
+import { appUrl } from "@/lib/request-origin";
 import { KITE_LOGIN_SLOT_COOKIE } from "@/lib/session/store";
 
 export const runtime = "nodejs";
@@ -12,7 +13,7 @@ export async function GET(request: Request) {
     const config = readKiteAccount(slot);
     if (!config) {
       const code = slot === 2 ? "missing_second" : "missing_config";
-      return NextResponse.redirect(new URL(`/?auth_error=${code}`, request.url));
+      return NextResponse.redirect(appUrl(request, `/?auth_error=${code}`));
     }
     const loginUrl = createLoginClient(config.apiKey).getLoginURL();
     const response = NextResponse.redirect(loginUrl);
@@ -26,6 +27,6 @@ export async function GET(request: Request) {
     return response;
   } catch (error) {
     const code = error instanceof ConfigError ? "missing_config" : "exchange_failed";
-    return NextResponse.redirect(new URL(`/?auth_error=${code}`, request.url));
+    return NextResponse.redirect(appUrl(request, `/?auth_error=${code}`));
   }
 }

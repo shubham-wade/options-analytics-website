@@ -2,13 +2,14 @@ import { NextResponse } from "next/server";
 import { readKiteAccount } from "@/lib/config";
 import { exchangeRequestToken, validateKiteCallback } from "@/lib/kite/auth";
 import { createLoginClient, generateKiteSession } from "@/lib/kite/client";
+import { appUrl } from "@/lib/request-origin";
 import { KITE_LOGIN_SLOT_COOKIE, SESSION_COOKIE, adoptLogin, createMemorySession, readCookieValue } from "@/lib/session/store";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
 function fail(request: Request, code: string) {
-  return NextResponse.redirect(new URL(`/?auth_error=${code}`, request.url));
+  return NextResponse.redirect(appUrl(request, `/?auth_error=${code}`));
 }
 
 export async function GET(request: Request) {
@@ -50,7 +51,7 @@ export async function GET(request: Request) {
   if ("error" in adopted) return fail(request, adopted.error);
   const { cookieValue } = adopted;
 
-  const response = NextResponse.redirect(new URL("/", request.url));
+  const response = NextResponse.redirect(appUrl(request, "/"));
   response.cookies.set(SESSION_COOKIE, cookieValue, {
     httpOnly: true,
     sameSite: "lax",
