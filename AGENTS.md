@@ -50,6 +50,8 @@ Copy `.env.example` to `.env.local`. None of these names use a `NEXT_PUBLIC_` pr
 
 Access tokens are not environment variables. They are created by the login callback and kept in memory.
 
+Amplify Hosting does not pass console environment variables into the Next.js server. `amplify.yml` copies `SESSION_SECRET` and the `KITE_*` names into `.env.production` before `npm run build`, and the build stops if `SESSION_SECRET` is missing. Set those names in the Amplify console for the branch. On that branch, `KITE_REDIRECT_URL` is the Amplify HTTPS origin plus `/api/kite/callback`, and the same URL is registered on each Kite app. `.env.local` is not deployed. The generated `.env.production` holds those values and stays out of git.
+
 ## Saved documents
 
 Stocks, the paper book, post-market reports, and the FII/DII cash series are JSON files. `lib/storage/paths.ts` names those files. `lib/storage/json-file.ts` reads and writes them. Domain code does not call the filesystem for those documents. A later database replaces that store. Pages, pricing, P&L, and the report calculation stay. Zerodha sessions stay in process memory until that backend exists. The manual book stays in `localStorage`.
