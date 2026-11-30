@@ -3,6 +3,7 @@ import {
   accountsForStatus,
   adoptLogin,
   clearMemorySessions,
+  cookieForDesk,
   createMemorySession,
   getMemorySession,
   readCookieValue,
@@ -153,6 +154,46 @@ describe("in-memory session", () => {
     expect(after?.accounts.map((account) => account.slot).sort()).toEqual([1, 2]);
     expect(after?.accounts.find((account) => account.slot === 1)?.accessToken).toBe("token-a2");
     expect(after?.accounts.find((account) => account.slot === 2)?.accessToken).toBe("token-b");
+  });
+
+  it("opens the login on a process that did not create it", () => {
+    process.env.SESSION_SECRET = "test-secret";
+    const now = istWallTimeToUtc(2026, 9, 15, 10, 0, 0);
+    const first = createMemorySession({
+      accessToken: "token-a",
+      userId: "AAAAAA",
+      userName: "Alpha",
+      userShortname: "Alpha",
+      slot: 1,
+      loginTime: now,
+      now,
+    });
+    const opened = adoptLogin(null, first.session, now);
+    if (!("cookieValue" in opened)) throw new Error("expected a desk");
+    expect(opened.cookieValue).not.toContain("token-a");
+    clearMemorySessions();
+    const request = new Request("http://localhost/", { headers: { cookie: `${SESSION_COOKIE}=${encodeURIComponent(opened.cookieValue)}` } });
+    const desk = requestDesk(request, now);
+    expect(desk?.active.accessToken).toBe("token-a");
+    expect(verifySessionCookie(opened.cookieValue, "test-secret")).toBe(desk?.desk.id);
+    const switched = setActiveAccount(request, first.session.id, now);
+    expect(switched).not.toBeNull();
+    if (!switched) return;
+    clearMemorySessions();
+    const followed = requestDesk(
+      new Request("http://localhost/", { headers: { cookie: `${SESSION_COOKIE}=${encodeURIComponent(cookieForDesk(switched))}` } }),
+      now,
+    );
+    expect(followed?.active.userId).toBe("AAAAAA");
+    clearMemorySessions();
+    expect(requestDesk(request, istWallTimeToUtc(2026, 9, 16, 6, 0, 0))).toBeNull();
+    expect(verifySessionCookie(opened.cookieValue, "test-secret")).toBe(desk?.desk.id);
+    const parts = opened.cookieValue.split(".");
+    const body = parts[3] ?? "";
+    const index = Math.floor(body.length / 2);
+    parts[3] = `${body.slice(0, index)}${body[index] === "a" ? "b" : "a"}${body.slice(index + 1)}`;
+    const tampered = parts.join(".");
+    expect(requestDesk(new Request("http://localhost/", { headers: { cookie: `${SESSION_COOKIE}=${encodeURIComponent(tampered)}` } }), now)).toBeNull();
   });
 
   it("rejects a tampered cookie", () => {

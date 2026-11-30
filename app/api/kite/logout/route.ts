@@ -19,16 +19,14 @@ export async function POST(request: Request) {
     }
     forgetSnapshot(session.id);
   }
-  const { remaining } = removeActiveAccount(request);
+  const { remaining, cookieValue } = removeActiveAccount(request);
   const response = NextResponse.json({ ok: true });
-  if (!remaining) {
-    response.cookies.set(SESSION_COOKIE, "", {
-      httpOnly: true,
-      sameSite: "lax",
-      secure: process.env.NODE_ENV === "production",
-      path: "/",
-      maxAge: 0,
-    });
-  }
+  response.cookies.set(SESSION_COOKIE, cookieValue ?? "", {
+    httpOnly: true,
+    sameSite: "lax",
+    secure: process.env.NODE_ENV === "production",
+    path: "/",
+    maxAge: remaining && cookieValue ? 60 * 60 * 30 : 0,
+  });
   return response;
 }

@@ -1,4 +1,4 @@
-import { createHmac, randomBytes, timingSafeEqual } from "node:crypto";
+import { createCipheriv, createDecipheriv, createHash, createHmac, randomBytes, timingSafeEqual } from "node:crypto";
 import { parseKiteTimestamp, kiteTokenExpiresAt } from "@/lib/time";
 
 export const SESSION_COOKIE = "nrl_sid";
@@ -39,7 +39,7 @@ export interface PublicSessionStatus {
   userName: string | null;
   expiresAt: string | null;
   loginTime: string | null;
-  storage: "memory";
+  storage: "cookie";
   sessionSecretConfigured: boolean;
   accounts: PublicAccount[];
   /** KITE_API_KEY_2 and KITE_API_SECRET_2 are set, so a second login can be added. */
@@ -91,6 +91,8 @@ export function signSessionId(sessionId: string, secret: string): string {
 }
 
 export function verifySessionCookie(cookieValue: string, secret: string): string | null {
+  const sealed = openSealedDesk(cookieValue, secret);
+  if (sealed) return sealed.desk.id;
   const separator = cookieValue.lastIndexOf(".");
   if (separator <= 0) return null;
   const sessionId = cookieValue.slice(0, separator);
@@ -101,6 +103,81 @@ export function verifySessionCookie(cookieValue: string, secret: string): string
   if (actualBuffer.length !== expectedBuffer.length) return null;
   if (!timingSafeEqual(actualBuffer, expectedBuffer)) return null;
   return sessionId;
+}
+
+function sealKey(secret: string): Buffer {
+  return createHash("sha256").update(secret).digest();
+}
+
+function sealDesk(desk: Desk, accounts: StoredSession[], secret: string): string {
+  const iv = randomBytes(12);
+  const cipher = createCipheriv("aes-256-gcm", sealKey(secret), iv);
+  const plaintext = Buffer.from(JSON.stringify({ v: 1, desk, accounts }), "utf8");
+  const encrypted = Buffer.concat([cipher.update(plaintext), cipher.final()]);
+  const tag = cipher.getAuthTag();
+  return `v1.${iv.toString("base64url")}.${tag.toString("base64url")}.${encrypted.toString("base64url")}`;
+}
+
+function openSealedDesk(cookieValue: string, secret: string): { desk: Desk; accounts: StoredSession[] } | null {
+  const parts = cookieValue.split(".");
+  if (parts.length !== 4 || parts[0] !== "v1") return null;
+  try {
+    const iv = Buffer.from(parts[1], "base64url");
+    const tag = Buffer.from(parts[2], "base64url");
+    const encrypted = Buffer.from(parts[3], "base64url");
+    if (iv.length !== 12 || tag.length !== 16 || encrypted.length === 0) return null;
+    const decipher = createDecipheriv("aes-256-gcm", sealKey(secret), iv);
+    decipher.setAuthTag(tag);
+    const json = Buffer.concat([decipher.update(encrypted), decipher.final()]).toString("utf8");
+    const parsed = JSON.parse(json) as { v?: number; desk?: Desk; accounts?: StoredSession[] };
+    if (parsed.v !== 1 || !isDesk(parsed.desk) || !Array.isArray(parsed.accounts)) return null;
+    const accounts = parsed.accounts.filter(isStoredSession);
+    if (accounts.length !== parsed.accounts.length) return null;
+    return { desk: parsed.desk, accounts };
+  } catch {
+    return null;
+  }
+}
+
+function restoreSealedDesk(cookieValue: string, secret: string, now: Date): void {
+  const opened = openSealedDesk(cookieValue, secret);
+  if (!opened) return;
+  const live = opened.accounts.filter((account) => now.getTime() < account.expiresAt);
+  for (const account of live) store().set(account.id, account);
+  const accountIds = opened.desk.accountIds.filter((id) => live.some((account) => account.id === id));
+  desks().set(opened.desk.id, { ...opened.desk, accountIds });
+}
+
+function isDesk(value: Desk | undefined): value is Desk {
+  return Boolean(
+    value &&
+      typeof value.id === "string" &&
+      Array.isArray(value.accountIds) &&
+      value.accountIds.every((id) => typeof id === "string") &&
+      typeof value.activeId === "string" &&
+      typeof value.marketId === "string",
+  );
+}
+
+function isStoredSession(value: StoredSession | undefined): value is StoredSession {
+  return Boolean(
+    value &&
+      typeof value.id === "string" &&
+      typeof value.accessToken === "string" &&
+      typeof value.userId === "string" &&
+      typeof value.userName === "string" &&
+      typeof value.userShortname === "string" &&
+      typeof value.loginTime === "string" &&
+      typeof value.expiresAt === "number" &&
+      typeof value.createdAt === "number" &&
+      (value.slot === 1 || value.slot === 2),
+  );
+}
+
+/** The browser cookie is what another Amplify process can read. Memory is only this process. */
+export function cookieForDesk(resolved: ResolvedDesk): string {
+  const { secret } = getSessionSecret();
+  return sealDesk(resolved.desk, resolved.accounts, secret);
 }
 
 export function readCookieValue(cookieHeader: string | null, name: string): string | null {
@@ -168,6 +245,7 @@ export interface ResolvedDesk {
 /** Adds a Zerodha login beside the ones already on this browser. The first login keeps the shared quotes. */
 export function adoptLogin(cookieValue: string | null, session: StoredSession, now = new Date()): { cookieValue: string } | { error: "too_many_accounts" } {
   const { secret } = getSessionSecret();
+  if (cookieValue) restoreSealedDesk(cookieValue, secret, now);
   const currentId = cookieValue ? verifySessionCookie(cookieValue, secret) : null;
   const existing = currentId ? savedOrLegacyDesk(currentId, now) : null;
   if (existing && existing.accountIds.length >= MAX_ACCOUNTS && !existing.accountIds.some((id) => accountSlot(store().get(id)) === session.slot)) {
@@ -177,13 +255,18 @@ export function adoptLogin(cookieValue: string | null, session: StoredSession, n
   const desk = existing ?? { id: randomBytes(32).toString("base64url"), accountIds: [], activeId: session.id, marketId: session.id };
   const next = insertAccount(desk, session);
   desks().set(next.id, next);
-  return { cookieValue: signSessionId(next.id, secret) };
+  const accounts = next.accountIds.flatMap((accountId) => {
+    const stored = getMemorySession(accountId, now);
+    return stored ? [stored] : [];
+  });
+  return { cookieValue: sealDesk({ ...next, accountIds: accounts.map((account) => account.id) }, accounts, secret) };
 }
 
 export function requestDesk(request: Request, now = new Date()): ResolvedDesk | null {
   const { secret } = getSessionSecret();
   const raw = readCookieValue(request.headers.get("cookie"), SESSION_COOKIE);
   if (!raw) return null;
+  restoreSealedDesk(raw, secret, now);
   const id = verifySessionCookie(raw, secret);
   if (!id) return null;
   const desk = savedOrLegacyDesk(id, now);
@@ -221,24 +304,30 @@ export function setActiveAccount(request: Request, accountId: string, now = new 
 }
 
 /** Removes the active login. The first remaining login becomes the quote account when that one leaves. */
-export function removeActiveAccount(request: Request, now = new Date()): { remaining: ResolvedDesk | null; removedId: string | null } {
+export function removeActiveAccount(request: Request, now = new Date()): { remaining: ResolvedDesk | null; removedId: string | null; cookieValue: string | null } {
   const resolved = requestDesk(request, now);
-  if (!resolved) return { remaining: null, removedId: null };
+  if (!resolved) return { remaining: null, removedId: null, cookieValue: null };
   const removedId = resolved.active.id;
   destroyMemorySession(removedId);
   const accountIds = resolved.desk.accountIds.filter((id) => id !== removedId);
   if (accountIds.length === 0) {
     desks().delete(resolved.desk.id);
-    return { remaining: null, removedId };
+    return { remaining: null, removedId, cookieValue: null };
   }
-  const next: Desk = {
-    ...resolved.desk,
-    accountIds,
-    activeId: resolved.desk.activeId === removedId ? accountIds[0] : resolved.desk.activeId,
-    marketId: resolved.desk.marketId === removedId ? accountIds[0] : resolved.desk.marketId,
-  };
+  const accounts = accountIds.flatMap((id) => {
+    const session = getMemorySession(id, now);
+    return session ? [session] : [];
+  });
+  if (accounts.length === 0) {
+    desks().delete(resolved.desk.id);
+    return { remaining: null, removedId, cookieValue: null };
+  }
+  const active = accounts.find((account) => account.id === (resolved.desk.activeId === removedId ? accountIds[0] : resolved.desk.activeId)) ?? accounts[0];
+  const market = accounts.find((account) => account.id === (resolved.desk.marketId === removedId ? accountIds[0] : resolved.desk.marketId)) ?? accounts[0];
+  const next: Desk = { ...resolved.desk, accountIds: accounts.map((account) => account.id), activeId: active.id, marketId: market.id };
   desks().set(next.id, next);
-  return { remaining: requestDesk(request, now), removedId };
+  const remaining = { desk: next, active, market, accounts };
+  return { remaining, removedId, cookieValue: cookieForDesk(remaining) };
 }
 
 export function toPublicStatus(
@@ -257,7 +346,7 @@ export function toPublicStatus(
       userName: null,
       expiresAt: null,
       loginTime: null,
-      storage: "memory",
+      storage: "cookie",
       sessionSecretConfigured,
       accounts,
       secondAccountConfigured,
@@ -273,7 +362,7 @@ export function toPublicStatus(
     userName: session.userShortname || session.userName,
     expiresAt: new Date(session.expiresAt).toISOString(),
     loginTime: session.loginTime,
-    storage: "memory",
+    storage: "cookie",
     sessionSecretConfigured,
     accounts,
     secondAccountConfigured,

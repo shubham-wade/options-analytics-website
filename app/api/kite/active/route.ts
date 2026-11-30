@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { accountsForStatus, setActiveAccount, toPublicStatus } from "@/lib/session/store";
+import { SESSION_COOKIE, accountsForStatus, cookieForDesk, setActiveAccount, toPublicStatus } from "@/lib/session/store";
 import { readKiteAccount, readKiteConfig } from "@/lib/config";
 
 export const runtime = "nodejs";
@@ -21,7 +21,7 @@ export async function POST(request: Request) {
   if (!resolved) {
     return NextResponse.json({ error: "That account is not signed in on this browser.", code: "BAD_REQUEST" }, { status: 400 });
   }
-  return NextResponse.json(
+  const response = NextResponse.json(
     toPublicStatus(resolved.active, {
       configured: Boolean(readKiteConfig()),
       accounts: accountsForStatus(resolved),
@@ -29,4 +29,12 @@ export async function POST(request: Request) {
     }),
     { headers: { "Cache-Control": "no-store" } },
   );
+  response.cookies.set(SESSION_COOKIE, cookieForDesk(resolved), {
+    httpOnly: true,
+    sameSite: "lax",
+    secure: process.env.NODE_ENV === "production",
+    path: "/",
+    maxAge: 60 * 60 * 30,
+  });
+  return response;
 }

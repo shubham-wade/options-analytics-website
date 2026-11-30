@@ -10,7 +10,7 @@ Leave secrets out of this file. Do not copy values from `.env.local`. Small copy
 
 ## What this is
 
-`nifty-risk-lab` is a local Next.js app for one person’s NIFTY options book. It logs into Zerodha with Kite Connect, prices scenarios with Black–Scholes–Merton, and keeps a post-market report plus FII/DII cash history. There is no database. Server sessions live in process memory.
+`nifty-risk-lab` is a local Next.js app for one person’s NIFTY options book. It logs into Zerodha with Kite Connect, prices scenarios with Black–Scholes–Merton, and keeps a post-market report plus FII/DII cash history. There is no database. A Zerodha login is sealed in the httpOnly `nrl_sid` cookie so another Amplify process can open it. The process also keeps a copy until it restarts.
 
 Stack: Next.js 15, React 19, Tailwind 3 (`darkMode: ["class"]`), `kiteconnect` (kept external in `next.config.ts`), Recharts, Vitest. Times and trading dates are Asia/Kolkata.
 
@@ -48,13 +48,13 @@ Copy `.env.example` to `.env.local`. None of these names use a `NEXT_PUBLIC_` pr
 | `KITE_REDIRECT_URL` | Same callback on both apps, normally `http://localhost:3000/api/kite/callback` |
 | `SESSION_SECRET` | Signs the `nrl_sid` cookie. One secret covers both users. If it is missing, the signature dies on restart |
 
-Access tokens are not environment variables. They are created by the login callback and kept in memory.
+Access tokens are not environment variables. The login callback seals them into the httpOnly `nrl_sid` cookie with `SESSION_SECRET`. Amplify can serve the next request from a different process, and that process opens the cookie.
 
 Amplify Hosting does not pass console environment variables into the Next.js server. `amplify.yml` copies `SESSION_SECRET` and the `KITE_*` names into `.env.production` before `npm run build`, and the build stops if `SESSION_SECRET` is missing. Set those names in the Amplify console for the branch. On that branch, `KITE_REDIRECT_URL` is the Amplify HTTPS origin plus `/api/kite/callback`, and the same URL is registered on each Kite app. `.env.local` is not deployed. The generated `.env.production` holds those values and stays out of git.
 
 ## Saved documents
 
-Stocks, the paper book, post-market reports, and the FII/DII cash series are JSON files. `lib/storage/paths.ts` names those files. `lib/storage/json-file.ts` reads and writes them. Domain code does not call the filesystem for those documents. A later database replaces that store. Pages, pricing, P&L, and the report calculation stay. Zerodha sessions stay in process memory until that backend exists. The manual book stays in `localStorage`.
+Stocks, the paper book, post-market reports, and the FII/DII cash series are JSON files. `lib/storage/paths.ts` names those files. `lib/storage/json-file.ts` reads and writes them. Domain code does not call the filesystem for those documents. A later database replaces that store. Pages, pricing, P&L, and the report calculation stay. Zerodha sessions stay in the `nrl_sid` cookie until that backend exists. The process keeps a copy for the requests it handles. The manual book stays in `localStorage`.
 
 ## Two Zerodha logins
 
@@ -66,7 +66,7 @@ The desk holds at most two accounts (`MAX_ACCOUNTS` in `lib/session/store.ts`). 
 - User 1 stays the quote account (NIFTY, India VIX, the near future, option marks, the instrument list) until that login is removed. The selected account loads only its own positions, orders, and charges.
 - Logging in again on the same slot replaces that token. A third distinct slot is refused.
 - **Log out** removes only the selected account. The cookie is cleared when none remain.
-- Each token expires at 06:00 IST on the day after login. There is no refresh token. A server restart drops every session.
+- Each token expires at 06:00 IST on the day after login. There is no refresh token. The sealed cookie still opens on another process. Clearing the cookie drops the login.
 
 `POST /api/kite/active` body `{ accountId }` switches the book. The id is the in-memory session id, valid only for this desk.
 
