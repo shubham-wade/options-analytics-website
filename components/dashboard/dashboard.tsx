@@ -299,14 +299,7 @@ export function Dashboard() {
 
   async function logout() {
     await fetch("/api/kite/logout", { method: "POST" });
-    setPortfolio(null);
-    setOrders(null);
-    setOrdersError(null);
-    setNotices([]);
-    orderBookRef.current = null;
-    setScenario(null);
-    setExcluded([]);
-    await loadStatus();
+    window.location.assign("/");
   }
 
   const warnings = [...(portfolio?.warnings ?? []), ...(scenario?.warnings ?? [])];

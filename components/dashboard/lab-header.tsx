@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import { CapitalLine } from "@/components/dashboard/capital-line";
+import { HeaderActions } from "@/components/dashboard/header-actions";
 import { LiveDot } from "@/components/dashboard/live-dot";
 
 export function LabHeader({
@@ -19,15 +20,15 @@ export function LabHeader({
     <header className="lab-header">
       {refreshing ? <span className="lab-refresh-bar" aria-hidden="true" /> : null}
       {reminder ? <CapitalLine /> : null}
-      <div className="mx-auto max-w-[1440px] px-4 py-3 md:px-6">
-        <p className="text-[10px] font-medium uppercase tracking-[0.28em] text-teal-800 dark:text-teal-300/80">{kicker}</p>
-        <div className="mt-1 flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
-          <h1 className="flex items-center gap-3 text-2xl font-semibold tracking-tight sm:text-3xl">
+      <div className="relative mx-auto flex max-w-[1440px] items-center justify-between gap-3 px-4 py-2 md:px-6 md:py-3">
+        <div className="min-w-0">
+          <p className="truncate text-[10px] font-medium uppercase tracking-[0.28em] text-teal-800 dark:text-teal-300/80">{kicker}</p>
+          <h1 className="flex items-center gap-2 truncate text-lg font-semibold tracking-tight md:text-3xl">
             NIFTY Risk Lab
             <LiveDot live={live} />
           </h1>
-          <div className="flex flex-wrap items-center justify-end gap-2">{children}</div>
         </div>
+        <HeaderActions>{children}</HeaderActions>
       </div>
     </header>
   );

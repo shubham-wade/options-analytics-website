@@ -37,6 +37,10 @@ The dev server is http://localhost:3000. Dev requests from an ngrok host are all
 
 Theme cookie is `nrl-theme`. Default is dark.
 
+Every page stays behind a Zerodha login. The root layout reads `nrl_sid` and, when that cookie does not open a desk, renders the connect screen instead of the page. Stocks, paper, the report, cash, and the market brief answer 401 without that login. Login, the callback, and desk status stay open.
+
+Below the `md` breakpoint the header is one row. **Menu** opens the page links and actions over the page, and closes when the route changes, when the pointer hits the page, or on Escape. The capital reminder stays on the Zerodha header.
+
 ## Environment
 
 Copy `.env.example` to `.env.local`. None of these names use a `NEXT_PUBLIC_` prefix.
@@ -147,11 +151,11 @@ Default moves are −500, −200, −100, 0, +100, +200, +500 index points. The 
 | `POST /api/kite/lookup` | Manual spot, VIX, future, and contract quotes |
 | `GET /api/kite/gift` | GIFT NIFTY last price only. Polled every 5 seconds on the Zerodha and manual pages |
 | `GET /api/kite/contracts` | Listed NIFTY options for the manual picker |
-| `GET /api/flows` | Cash series. `?refresh=1` forces the NSE fetch |
-| `GET /api/report` | Saved or rebuilt session. `refresh=1` skips the cache |
-| `GET /api/report/sync` | Backfill due sessions without returning the body |
-| `GET /api/market-brief` | Slim strip from the latest saved report |
-| `GET /api/stocks` | List saved stock files |
+| `GET /api/flows` | Cash series. Requires a Zerodha login. `?refresh=1` forces the NSE fetch |
+| `GET /api/report` | Saved or rebuilt session. Requires a Zerodha login. `refresh=1` skips the cache |
+| `GET /api/report/sync` | Backfill due sessions without returning the body. Requires a Zerodha login |
+| `GET /api/market-brief` | Slim strip from the latest saved report. Requires a Zerodha login |
+| `GET /api/stocks` | List saved stock files. Requires a Zerodha login |
 | `POST /api/stocks` | Save a symbol. Body `{ "symbol": "SUZLON" }` |
 | `GET /api/stocks/[symbol]` | One saved file plus the comparison with the previous day |
 | `POST /api/stocks/[symbol]` | Refresh that symbol’s snapshot |
@@ -169,7 +173,8 @@ European Black–Scholes–Merton. Forward is spot × exp((rate − dividend yie
 | Area | Path |
 | --- | --- |
 | Kite config and the two app keys | `lib/config.ts` |
-| Desk, cookie, User 1 / User 2 | `lib/session/store.ts` |
+| Desk, cookie, User 1 / User 2 | `lib/session/store.ts`, `lib/session/require.ts`, `components/auth/connect-gate.tsx` |
+| Header on a narrow screen | `components/dashboard/lab-header.tsx`, `components/dashboard/header-actions.tsx` |
 | Saved JSON documents | `lib/storage/json-file.ts`, `lib/storage/paths.ts` |
 | Kite HTTP errors and quote fallback | `lib/kite/guard.ts` |
 | Positions, shared quotes | `lib/kite/portfolio.ts`, `lib/kite/guard.ts` |
