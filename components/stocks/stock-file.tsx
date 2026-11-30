@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useCallback, useEffect, useRef, useState, type CSSProperties } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { LabHeader } from "@/components/dashboard/lab-header";
 import { ThemeToggle } from "@/components/theme/theme-toggle";
 import { Button } from "@/components/ui/button";
@@ -11,10 +11,10 @@ import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { formatInr, formatIst, formatNumber, formatRupee, formatSigned, pnlClass } from "@/lib/format";
 import { StockHighlightPicker } from "@/components/stocks/stock-highlight";
-import { highlightFrameClass, highlightToneStyle, holdingMoves, holdingSpan, screenerUrl, STOCK_COMMENT_MAX } from "@/lib/stocks/parse";
+import { StockRatingPanel } from "@/components/stocks/stock-rating";
+import { holdingMoves, holdingSpan, screenerUrl, STOCK_COMMENT_MAX } from "@/lib/stocks/parse";
 import { netMargin } from "@/lib/stocks/reading";
-import { cn } from "@/lib/utils";
-import type { StockChange, StockFile, StockHighlight, StockHolding, StockPrice, StockSnapshot } from "@/lib/stocks/types";
+import type { StockChange, StockFile, StockHighlight, StockHolding, StockPrice } from "@/lib/stocks/types";
 
 interface Payload {
   file: StockFile;
@@ -222,7 +222,6 @@ export function StockFileView({ symbol }: { symbol: string }) {
 
   const file = payload?.file;
   const latest = file?.snapshots[file.snapshots.length - 1];
-  const previous = file && file.snapshots.length > 1 ? file.snapshots[file.snapshots.length - 2] : null;
   const pattern = latest?.holdings?.length ? latest.holdings : latest?.holding ? [latest.holding] : [];
   const shareMoves = holdingMoves(pattern);
   const shareSpan = holdingSpan(pattern);
@@ -232,7 +231,7 @@ export function StockFileView({ symbol }: { symbol: string }) {
   const firstHolding = pattern[0];
 
   return (
-    <>
+    <div className="stocks-desk">
       <LabHeader kicker="Stock file" live={false} refreshing={saving}>
         <ThemeToggle />
         <Button variant="outline" size="sm" asChild>
@@ -248,13 +247,7 @@ export function StockFileView({ symbol }: { symbol: string }) {
       <main className="mx-auto flex max-w-[1440px] flex-col gap-6 px-4 py-6 md:px-6">
         {error ? <p className="text-sm text-rose-700 dark:text-rose-400">{error}</p> : null}
         {file && latest ? (
-          <div
-            className={cn(
-              "flex flex-col gap-6 rounded-xl border-2 p-4 transition-[border-color,box-shadow] duration-500 md:p-6",
-              highlightFrameClass(file.highlight),
-            )}
-            style={highlightToneStyle(file.highlight) as CSSProperties}
-          >
+          <div className="flex flex-col gap-6 p-4 md:p-6">
             <section className="flex items-start justify-between gap-4">
               <div>
               <p className="text-xs uppercase tracking-wide text-muted-foreground">
@@ -303,6 +296,8 @@ export function StockFileView({ symbol }: { symbol: string }) {
               </div>
             </section>
 
+            <StockRatingPanel file={file} onSaved={setPayload} />
+
             {latest.notes && latest.notes.length > 0 ? (
               <Card>
                 <CardHeader>
@@ -333,21 +328,6 @@ export function StockFileView({ symbol }: { symbol: string }) {
                 </CardContent>
               </Card>
             ) : null}
-
-            <Card>
-              <CardHeader>
-                <CardTitle>Since the previous saved reading</CardTitle>
-              </CardHeader>
-              <CardContent className="space-y-2 text-sm">
-                {previous && payload.versusPrevious.length > 0 ? (
-                  payload.versusPrevious.map((change) => <p key={change.label}>{change.text}</p>)
-                ) : previous ? (
-                  <p>The saved figures match the {previous.date} reading.</p>
-                ) : (
-                  <p>This is the first saved reading. The next day’s snapshot will show what moved. A higher price or a lower P/E is a change in the figures, not a decision to buy or sell.</p>
-                )}
-              </CardContent>
-            </Card>
 
             <Card>
               <CardHeader>
@@ -585,31 +565,6 @@ export function StockFileView({ symbol }: { symbol: string }) {
               </Card>
             ) : null}
 
-            {file.snapshots.length > 1 ? (
-              <Card>
-                <CardHeader>
-                  <CardTitle>Saved readings</CardTitle>
-                </CardHeader>
-                <CardContent>
-                  <table className="w-full text-sm">
-                    <thead>
-                      <tr className="text-left text-xs text-muted-foreground">
-                        <th className="py-2 font-medium">Date</th>
-                        <th className="py-2 font-medium">Price</th>
-                        <th className="py-2 font-medium">P/E</th>
-                        <th className="py-2 font-medium">ROE</th>
-                      </tr>
-                    </thead>
-                    <tbody>
-                      {[...file.snapshots].reverse().map((row) => (
-                        <Reading key={row.date} row={row} />
-                      ))}
-                    </tbody>
-                  </table>
-                </CardContent>
-              </Card>
-            ) : null}
-
             <Card>
               <CardHeader className="flex flex-row items-center justify-between gap-3">
                 <CardTitle>Comments</CardTitle>
@@ -642,7 +597,7 @@ export function StockFileView({ symbol }: { symbol: string }) {
           </div>
         ) : null}
       </main>
-    </>
+    </div>
   );
 }
 
@@ -655,17 +610,6 @@ function ShareRow({ row, previous }: { row: StockHolding; previous: StockHolding
       <ShareCell current={row.mutualFunds} previous={previous?.mutualFunds ?? null} />
       <ShareCell current={row.insurance} previous={previous?.insurance ?? null} />
       <ShareCell current={row.retailAndOthers} previous={previous?.retailAndOthers ?? null} />
-    </tr>
-  );
-}
-
-function Reading({ row }: { row: StockSnapshot }) {
-  return (
-    <tr className="border-t">
-      <td className="py-2">{row.date}</td>
-      <td className="py-2 tabular-nums">{formatRupee(row.price.last)}</td>
-      <td className="py-2 tabular-nums">{formatNumber(row.fundamentals.pe)}</td>
-      <td className="py-2 tabular-nums">{row.fundamentals.roe == null ? "—" : `${formatNumber(row.fundamentals.roe)}%`}</td>
     </tr>
   );
 }

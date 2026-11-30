@@ -12,6 +12,7 @@ import { MarketContext, oiLevels, useMarketBrief } from "@/components/dashboard/
 import { FlowNotices } from "@/components/dashboard/flow-notices";
 import { DecayStrip } from "@/components/dashboard/decay-strip";
 import { DirectionMix } from "@/components/dashboard/direction-mix";
+import { GiftNiftyCard } from "@/components/dashboard/gift-nifty";
 import { ThemeToggle } from "@/components/theme/theme-toggle";
 import { LabHeader } from "@/components/dashboard/lab-header";
 import { OrderNotices, playOrderChime, type ShownOrderNotice } from "@/components/dashboard/order-notices";
@@ -321,7 +322,7 @@ export function Dashboard() {
 
   return (
     <TooltipProvider delayDuration={200}>
-      <LabHeader kicker="Zerodha" live={portfolio?.spot.quality === "live"} refreshing={refreshing}>
+      <LabHeader kicker="Zerodha" live={portfolio?.spot.quality === "live"} refreshing={refreshing} reminder>
         <ThemeToggle />
         <Button variant="outline" size="sm" asChild>
           <Link href="/stocks">Stocks</Link>
@@ -432,6 +433,7 @@ export function Dashboard() {
               </div>
             </CardContent>
           </Card>
+          <GiftNiftyCard />
           <Tooltip>
             <TooltipTrigger asChild>
               <div>
@@ -511,44 +513,11 @@ export function Dashboard() {
           </section>
         ) : null}
 
-        <section className="grid gap-4 xl:grid-cols-[280px_1fr]">
-          <Section title="Connection" contentClassName="space-y-3 text-sm text-muted-foreground">
-              <p>{status?.connected ? `Positions for ${accountLabel(status.accounts.find((account) => account.active) ?? { number: 1, userName: status.userName ?? "account" })}` : "Not connected."}</p>
-              <p>
-                {status?.accounts?.find((account) => account.market)
-                  ? `Quotes use ${accountLabel(status.accounts.find((account) => account.market)!)}. Positions and orders come from the selected account.`
-                  : "Connect Zerodha to load a book."}
-              </p>
-              {status?.connected && status.accounts.length < 2 && !status.secondAccountConfigured ? (
-                <p>The second login needs its own Kite app: KITE_API_KEY_2 and KITE_API_SECRET_2.</p>
-              ) : null}
-              <p>Session expires {status?.expiresAt ? formatIst(status.expiresAt) : "after the next Zerodha login"} IST.</p>
-              <p className={refreshPulse ? "text-emerald-700 dark:text-emerald-300" : undefined}>
-                Last refresh {refreshedAt ? formatIst(refreshedAt) : portfolio ? formatIst(portfolio.fetchedAt) : "—"}.
-              </p>
-              <p>Spot exchange time {portfolio?.spot.exchangeTimestamp ? formatIst(portfolio.spot.exchangeTimestamp) : "—"}.</p>
-              <div className="flex items-center justify-between gap-3">
-                <Label htmlFor="flat">Show flat</Label>
-                <Switch id="flat" checked={includeFlat} onCheckedChange={setIncludeFlat} disabled={!status?.connected} />
-              </div>
-              <div className="flex items-center justify-between gap-3">
-                <Label htmlFor="auto">Refresh every 5s</Label>
-                <Switch
-                  id="auto"
-                  checked={autoRefresh}
-                  onCheckedChange={(checked) => {
-                    autoTouched.current = true;
-                    setAutoRefresh(checked);
-                  }}
-                  disabled={!status?.connected}
-                />
-              </div>
-              <p>On during the regular NSE session, 9:15–15:30 IST. Five seconds stays under Kite’s quote limit of about one call per second.</p>
-          </Section>
-          <Section title="Positions">
+        <Section title="Positions">
               {portfolio ? (
                 <PositionsTable
                   portfolio={portfolio}
+                  orders={orders}
                   greeks={scenario?.positionGreeks ?? []}
                   excludedIds={excluded}
                   onToggleExcluded={toggleExcluded}
@@ -557,17 +526,51 @@ export function Dashboard() {
               ) : (
                 <p className="text-sm text-muted-foreground">Connect Zerodha to load the net NIFTY option book.</p>
               )}
-          </Section>
-        </section>
+        </Section>
 
         <OrderDesk
           orders={orders}
+          carries={portfolio?.carries ?? []}
           connected={Boolean(status?.connected)}
           error={ordersError}
           onDone={() => void refreshBook(false)}
           composerOpen={newOrderOpen}
           onComposerOpenChange={setNewOrderOpen}
         />
+
+        <Section title="Connection" defaultOpen={false} contentClassName="space-y-3 text-sm text-muted-foreground">
+            <p>{status?.connected ? `Positions for ${accountLabel(status.accounts.find((account) => account.active) ?? { number: 1, userName: status.userName ?? "account" })}` : "Not connected."}</p>
+            <p>
+              {status?.accounts?.find((account) => account.market)
+                ? `Quotes use ${accountLabel(status.accounts.find((account) => account.market)!)}. Positions and orders come from the selected account.`
+                : "Connect Zerodha to load a book."}
+            </p>
+            {status?.connected && status.accounts.length < 2 && !status.secondAccountConfigured ? (
+              <p>The second login needs its own Kite app: KITE_API_KEY_2 and KITE_API_SECRET_2.</p>
+            ) : null}
+            <p>Session expires {status?.expiresAt ? formatIst(status.expiresAt) : "after the next Zerodha login"} IST.</p>
+            <p className={refreshPulse ? "text-emerald-700 dark:text-emerald-300" : undefined}>
+              Last refresh {refreshedAt ? formatIst(refreshedAt) : portfolio ? formatIst(portfolio.fetchedAt) : "—"}.
+            </p>
+            <p>Spot exchange time {portfolio?.spot.exchangeTimestamp ? formatIst(portfolio.spot.exchangeTimestamp) : "—"}.</p>
+            <div className="flex items-center justify-between gap-3">
+              <Label htmlFor="flat">Show flat</Label>
+              <Switch id="flat" checked={includeFlat} onCheckedChange={setIncludeFlat} disabled={!status?.connected} />
+            </div>
+            <div className="flex items-center justify-between gap-3">
+              <Label htmlFor="auto">Refresh every 5s</Label>
+              <Switch
+                id="auto"
+                checked={autoRefresh}
+                onCheckedChange={(checked) => {
+                  autoTouched.current = true;
+                  setAutoRefresh(checked);
+                }}
+                disabled={!status?.connected}
+              />
+            </div>
+            <p>On during the regular NSE session, 9:15–15:30 IST. Five seconds stays under Kite’s quote limit of about one call per second.</p>
+        </Section>
 
         <Section title="Scenario controls" defaultOpen={false} contentClassName="grid gap-4 md:grid-cols-2 xl:grid-cols-4">
             <Field label="Starting spot" hint="Blank uses the NIFTY 50 quote">

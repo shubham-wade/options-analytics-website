@@ -144,7 +144,7 @@ export function ExpiryPayoffChart({
 
 function chartFrame(points: SignedPayoffPoint[], levels: PayoffLevel[]) {
   const spots = points.map((point) => point.spot);
-  if (spots.length === 0) return { domain: ["dataMin", "dataMax"] as const, shown: [] as PayoffLevel[] };
+  if (spots.length === 0) return { domain: ["dataMin", "dataMax"] as [string, string], shown: [] as PayoffLevel[] };
   let min = Math.min(...spots);
   let max = Math.max(...spots);
   const span = Math.max(max - min, 400);

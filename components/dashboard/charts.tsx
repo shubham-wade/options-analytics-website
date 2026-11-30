@@ -25,6 +25,7 @@ interface ChartColors {
   zero: string;
   gain: string;
   loss: string;
+  capital: string;
   tooltip: { background: string; border: string; color: string; borderRadius: number; fontSize: number };
 }
 
@@ -35,6 +36,7 @@ const fallback: ChartColors = {
   zero: "rgba(255,255,255,0.25)",
   gain: "#34d399",
   loss: "#fb7185",
+  capital: "#ffffff",
   tooltip: { background: "#10161d", border: "1px solid #243041", color: "#f8fafc", borderRadius: 8, fontSize: 12 },
 };
 
@@ -48,6 +50,7 @@ function readChartColors(): ChartColors {
     zero: value("--chart-zero", fallback.zero),
     gain: value("--chart-gain", fallback.gain),
     loss: value("--chart-loss", fallback.loss),
+    capital: value("--chart-capital", fallback.capital),
     tooltip: {
       background: value("--tooltip-bg", fallback.tooltip.background),
       border: `1px solid ${value("--tooltip-border", "#243041")}`,

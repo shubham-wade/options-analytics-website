@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { listStocks, refreshStock, StockError } from "@/lib/stocks/book";
+import { listStocks, refreshStock, stockHttpStatus, StockError } from "@/lib/stocks/book";
 import { compareSnapshots } from "@/lib/stocks/parse";
 import { kitePrice } from "@/lib/stocks/kite-price";
 
@@ -28,8 +28,7 @@ export async function POST(request: Request) {
     });
   } catch (error) {
     if (error instanceof StockError) {
-      const status = error.code === "invalid_symbol" ? 400 : error.code === "not_found" ? 404 : 502;
-      return NextResponse.json({ error: error.message }, { status });
+      return NextResponse.json({ error: error.message }, { status: stockHttpStatus(error) });
     }
     throw error;
   }

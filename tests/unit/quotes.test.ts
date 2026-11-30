@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { assessQuote } from "@/lib/kite/quotes";
+import { assessQuote, indexLevel } from "@/lib/kite/quotes";
 import { istWallTimeToUtc } from "@/lib/time";
 
 const duringSession = istWallTimeToUtc(2026, 9, 15, 10, 0, 0);
@@ -27,6 +27,20 @@ describe("quote quality", () => {
     expect(quote.source).toBe("mid");
     expect(quote.price).toBe(100);
     expect(quote.quality).toBe("live");
+    const level = indexLevel(
+      {
+        timestamp: "2026-10-15 09:59:50",
+        last_price: 26110,
+        ohlc: { close: 25980 },
+        depth: {
+          buy: [{ price: 99, quantity: 1, orders: 1 }],
+          sell: [{ price: 101, quantity: 1, orders: 1 }],
+        },
+      },
+      duringSession,
+    );
+    expect(level.price).toBe(26110);
+    expect(level.change).toBe(130);
   });
 
   it("uses the last price and marks a stale packet", () => {

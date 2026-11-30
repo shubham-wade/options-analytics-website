@@ -7,33 +7,33 @@
   "searchId": "vguard-industries-ltd",
   "snapshots": [
     {
-      "date": "2026-10-30",
-      "savedAt": "2026-10-30T18:17:08.145Z",
+      "date": "2026-11-25",
+      "savedAt": "2026-11-25T11:52:08.464Z",
       "price": {
-        "last": 280.2,
-        "change": -4.65,
-        "changePercent": -1.63,
-        "open": 284.85,
-        "high": 285.85,
-        "low": 265.65,
-        "previousClose": 284.85,
-        "volume": 9343756,
-        "average": 275.24,
-        "averageSource": "bars",
-        "yearHigh": 384,
+        "last": 295.4,
+        "change": 0,
+        "changePercent": 0,
+        "open": 297.5,
+        "high": 298.7,
+        "low": 293.5,
+        "previousClose": 297.5,
+        "volume": 241721,
+        "average": 295.25,
+        "averageSource": "kite",
+        "yearHigh": 356.45,
         "yearLow": 252.45,
-        "source": "groww"
+        "source": "kite"
       },
       "fundamentals": {
-        "marketCapCrore": 12459,
-        "pe": 30.3,
-        "industryPe": 41.74,
+        "marketCapCrore": 12992,
+        "pe": 31.59,
+        "industryPe": 41.84,
         "eps": 9.41,
-        "pb": 4.86,
-        "roe": 12.99,
-        "debtToEquity": 0.07,
-        "bookValue": 58.66,
-        "dividendYield": 0.53,
+        "pb": 5.07,
+        "roe": 16.04,
+        "debtToEquity": 0.06,
+        "bookValue": 58.64,
+        "dividendYield": 0.5,
         "faceValue": 1
       },
       "holding": {
@@ -160,54 +160,66 @@
         {
           "symbol": "AMBER",
           "name": "Amber Enterprises India",
-          "marketCapCrore": 21989.45,
-          "pe": 177.94,
-          "pb": 5.03
+          "marketCapCrore": 24116.45,
+          "pe": 269.85,
+          "pb": 5.52
         },
         {
           "symbol": "EMMVEE",
           "name": "Emmvee Photovoltaic Power",
-          "marketCapCrore": 16882.83,
-          "pe": 11.9,
-          "pb": 3.85
+          "marketCapCrore": 18073.67,
+          "pe": 12.74,
+          "pb": 4.12
         },
         {
           "symbol": "PGEL",
           "name": "PG Electroplast",
-          "marketCapCrore": 15398.86,
-          "pe": 71.03,
-          "pb": 4.89
+          "marketCapCrore": 16745.18,
+          "pe": 77.24,
+          "pb": 5.32
         },
         {
           "symbol": "CROMPTON",
           "name": "Crompton Greaves Consumer Electricals",
-          "marketCapCrore": 12884.74,
+          "marketCapCrore": 14108.17,
           "pe": null,
-          "pb": 4.25
-        },
-        {
-          "symbol": "UTLSOLAR",
-          "name": "Fujiyama Power Systems",
-          "marketCapCrore": 11705.57,
-          "pe": 39.76,
-          "pb": 9.2
+          "pb": 4.65
         },
         {
           "symbol": "WHIRLPOOL",
           "name": "Whirlpool Of India",
-          "marketCapCrore": 10449.8,
-          "pe": 41.45,
-          "pb": 2.51
+          "marketCapCrore": 10243.63,
+          "pe": 43.53,
+          "pb": 2.43
         },
         {
-          "symbol": "TTKPRESTIG",
-          "name": "TTK Prestige",
-          "marketCapCrore": 7215.39,
-          "pe": 37.98,
-          "pb": 3.65
+          "symbol": "UTLSOLAR",
+          "name": "Fujiyama Power Systems",
+          "marketCapCrore": 9071.89,
+          "pe": 24.91,
+          "pb": 6.19
+        },
+        {
+          "symbol": "EUREKAFORB",
+          "name": "Eureka Forbes",
+          "marketCapCrore": 7300.42,
+          "pe": 38.02,
+          "pb": 1.54
         }
       ],
       "news": [
+        {
+          "publishedAt": "2026-11-25T12:48:40",
+          "source": "BSE",
+          "title": "V-Guard Industries will participate in the Nirmal Bang Virtual Consumer Durables Conference on November 30, 2026. The company's management will attend a group meeting with analysts and institutional investors starting at 4:00 PM.",
+          "url": "https://www.bseindia.com/stockinfo/AnnPdfOpen.aspx?Pname=f5178bd4-d068-46e8-adca-5e62a87f57a3.pdf"
+        },
+        {
+          "publishedAt": "2026-11-09T12:58:13",
+          "source": "ScoutQuest",
+          "title": "V-Guard stock is up almost 17% in November, supported by strong value growth reported in Q2. High raw material prices are being reflected in the company's revenue going forward.",
+          "url": "https://sqst.in/ek5zg"
+        },
         {
           "publishedAt": "2026-10-30T16:52:21",
           "source": "ScoutQuest",
@@ -255,18 +267,6 @@
           "source": "BSE",
           "title": "V-Guard Industries' board will meet on October 29, 2026, to approve Q2 and half-year financial results. The trading window for dealing in company securities remains closed until 48 hours after results announcement.",
           "url": "https://www.bseindia.com/stockinfo/AnnPdfOpen.aspx?Pname=018bbd40-1f7a-4336-9c37-7a7b40d4843a.pdf"
-        },
-        {
-          "publishedAt": "2026-09-26T18:33:16",
-          "source": "BSE",
-          "title": "V-Guard's Chairperson Radha Unni to retire on Sep 26, 2026, ending her second term. Mithun K Chittilappilly to assume Chairperson role from Sep 27, 2026; he is currently the MD.",
-          "url": "https://www.bseindia.com/stockinfo/AnnPdfOpen.aspx?Pname=502e326a-0a93-4ac5-aab8-d4592972889c.pdf"
-        },
-        {
-          "publishedAt": "2026-09-01T11:40:52",
-          "source": "BSE",
-          "title": "V-Guard Industries Ltd will attend Axis Capital Consumer & Tech Conference 2026 in Mumbai. The meeting is scheduled for Sep 10, 2026, at 10:00 AM IST as per SEBI compliance.",
-          "url": "https://www.bseindia.com/stockinfo/AnnPdfOpen.aspx?Pname=5bd96217-cfa0-49d8-81e5-15851c1744a2.pdf"
         }
       ],
       "dividends": [
@@ -310,7 +310,7 @@
       "notes": [
         {
           "heading": "Price",
-          "text": "Last is +10.99% from the 52-week low and −27.03% from the 52-week high."
+          "text": "Last is +17.01% from the 52-week low and −17.13% from the 52-week high."
         },
         {
           "heading": "Results",
@@ -322,7 +322,7 @@
         },
         {
           "heading": "Valuation",
-          "text": "P/E is 30.30 and the industry P/E is 41.74. Dividend yield is 0.53%. Debt to equity is 0.07. ROE is 12.99%."
+          "text": "P/E is 31.59 and the industry P/E is 41.84. Dividend yield is 0.50%. Debt to equity is 0.06. ROE is 16.04%."
         },
         {
           "heading": "Shareholding",
@@ -330,7 +330,7 @@
         },
         {
           "heading": "Peers",
-          "text": "Groww lists 7 peers. P/E on that list runs from 11.90 (Emmvee Photovoltaic Power) to 177.94 (Amber Enterprises India). This company’s P/E is 30.30. The industry P/E is 41.74."
+          "text": "Groww lists 7 peers. P/E on that list runs from 12.74 (Emmvee Photovoltaic Power) to 269.85 (Amber Enterprises India). This company’s P/E is 31.59. The industry P/E is 41.84."
         },
         {
           "heading": "Dividend",
@@ -338,17 +338,21 @@
         },
         {
           "heading": "Calendar",
-          "text": "The latest results date on file is 29 Oct 2026, a quarterly result. 10 headlines are saved. The newest, from ScoutQuest on 30 Oct 2026, reads: V Guard plans 2–3% price hikes, Rs 150 crore FY27 capex, and solar expansion into North and East India. The company targets 21–22% non-wire revenue from new products, despite input cost volatility and rooftop solar competition."
+          "text": "The latest results date on file is 29 Oct 2026, a quarterly result. 10 headlines are saved. The newest, from BSE on 25 Nov 2026, reads: V-Guard Industries will participate in the Nirmal Bang Virtual Consumer Durables Conference on November 30, 2026. The company's management will attend a group meeting with analysts and institutional investors starting at 4:00 PM."
         }
       ]
     }
   ],
-  "highlight": "red",
+  "firstPrint": {
+    "date": "2026-10-30",
+    "last": 280.2
+  },
+  "highlight": "offwhite",
   "comment": null,
   "pe": {
-    "median": 51.81,
+    "median": 51.8,
     "high": 73.07,
-    "samples": 92,
-    "asOf": "2026-10-30"
+    "samples": 93,
+    "asOf": "2026-11-25"
   }
 }

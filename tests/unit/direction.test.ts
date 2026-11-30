@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { directionMix, isBullishPosition } from "@/lib/risk/direction";
+import { directionMix, directionTilt, isBullishPosition } from "@/lib/risk/direction";
 
 describe("directional mix", () => {
   it("treats long calls and short puts as bullish", () => {
@@ -25,6 +25,7 @@ describe("directional mix", () => {
     expect(mix.bearishPercent).toBe(25);
     expect(mix.bullishCount).toBe(1);
     expect(mix.bearishCount).toBe(1);
+    expect(directionTilt(mix.bullishPercent, mix.bearishPercent)).toBe("bullish");
     expect(mix.bullishShare).toBeCloseTo(0.75, 8);
   });
 
@@ -40,6 +41,7 @@ describe("directional mix", () => {
     expect(mix.basis).toBe("count");
     expect(mix.bullishPercent).toBe(33);
     expect(mix.bearishPercent).toBe(67);
+    expect(directionTilt(mix.bullishPercent, mix.bearishPercent)).toBe("bearish");
     expect(mix.missingDelta).toBe(3);
   });
 
@@ -47,5 +49,7 @@ describe("directional mix", () => {
     const mix = directionMix([{ id: "flat", optionType: "CE", side: "long", quantity: 0 }], [{ id: "flat", delta: 0 }]);
     expect(mix.basis).toBe("empty");
     expect(mix.bullishCount).toBe(0);
+    expect(directionTilt(60, 40)).toBeNull();
+    expect(directionTilt(61, 39)).toBe("bullish");
   });
 });

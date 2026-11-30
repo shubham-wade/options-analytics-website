@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { applySavedCash, buildFuturesRead, closingLocation, futuresReading, indexContributors, longRatio, parseIndexClose, parseParticipantOi, summarizeCash, summarizeChain, vixRegime } from "@/lib/report/parse";
-import { liveCaptureAllowed, pendingReportDates, reportReady, reportSessions, resolveReportDate } from "@/lib/report/sessions";
+import { latestReportDate, liveCaptureAllowed, pendingReportDates, reportReady, reportSessions, resolveReportDate } from "@/lib/report/sessions";
 import { atIst } from "@/lib/flows/fii-dii";
 
 const csv = `"Participant wise Open Interest as on Oct 16, 2026",
@@ -56,6 +56,11 @@ describe("post-market report figures", () => {
     expect(resolveReportDate(null, "2026-10-16")).toBe("2026-10-16");
     expect(resolveReportDate("2026-10-17", "2026-10-16")).toBe("2026-10-16");
     expect(resolveReportDate("2026-10-15", "2026-10-16")).toBe("2026-10-15");
+    expect(resolveReportDate("2026-11-08", "2026-11-09")).toBe("2026-11-08");
+    expect(reportSessions("2026-11-09")).toContain("2026-11-08");
+    expect(reportSessions("2026-11-09")).not.toContain("2026-11-07");
+    expect(latestReportDate(atIst(2026, 11, 9, 15, 53))).toBe("2026-11-08");
+    expect(pendingReportDates(["2026-11-06"], "2026-11-08")).toEqual(["2026-11-08"]);
   });
 
   it("reads an archived index close", () => {

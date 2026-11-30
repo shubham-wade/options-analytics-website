@@ -7,33 +7,33 @@
   "searchId": "systango-technologies-ltd",
   "snapshots": [
     {
-      "date": "2026-10-30",
-      "savedAt": "2026-10-30T18:17:05.471Z",
+      "date": "2026-11-25",
+      "savedAt": "2026-11-25T11:52:04.958Z",
       "price": {
-        "last": 209.45,
-        "change": -8.55,
-        "changePercent": -3.92,
-        "open": 218,
-        "high": 218,
-        "low": 208,
-        "previousClose": 218,
-        "volume": 12000,
+        "last": 180.15,
+        "change": -5.4,
+        "changePercent": -2.91,
+        "open": 186,
+        "high": 189.85,
+        "low": 180.15,
+        "previousClose": 185.55,
+        "volume": 15200,
         "average": null,
         "averageSource": null,
         "yearHigh": 411,
-        "yearLow": 199.2,
+        "yearLow": 183,
         "source": "groww"
       },
       "fundamentals": {
-        "marketCapCrore": 320,
-        "pe": 10.03,
-        "industryPe": 18.92,
+        "marketCapCrore": 272,
+        "pe": 8.54,
+        "industryPe": 18.78,
         "eps": 21.73,
-        "pb": 2.36,
-        "roe": 23.53,
+        "pb": 2.01,
+        "roe": 21.1,
         "debtToEquity": 0,
         "bookValue": 92.35,
-        "dividendYield": 3.21,
+        "dividendYield": 3.77,
         "faceValue": 10
       },
       "holding": {
@@ -134,51 +134,51 @@
         {
           "symbol": "TATAELXSI",
           "name": "Tata Elxsi",
-          "marketCapCrore": 23677.11,
-          "pe": 35.33,
-          "pb": 8.13
-        },
-        {
-          "symbol": "INTELLECT",
-          "name": "Intellect Design Arena",
-          "marketCapCrore": 8475.01,
-          "pe": 24.12,
-          "pb": 2.67
+          "marketCapCrore": 23894.51,
+          "pe": 35.65,
+          "pb": 8.2
         },
         {
           "symbol": "TANLA",
           "name": "Tanla Platforms",
-          "marketCapCrore": 8197.45,
-          "pe": 14.79,
-          "pb": 3.01
+          "marketCapCrore": 9024.42,
+          "pe": 16.28,
+          "pb": 3.31
+        },
+        {
+          "symbol": "INTELLECT",
+          "name": "Intellect Design Arena",
+          "marketCapCrore": 8144.76,
+          "pe": 23.06,
+          "pb": 2.44
         },
         {
           "symbol": "SONATSOFTW",
           "name": "Sonata Software",
-          "marketCapCrore": 6449.77,
-          "pe": 13.92,
-          "pb": 3.39
+          "marketCapCrore": 6434.35,
+          "pe": 14.01,
+          "pb": 3.21
         },
         {
           "symbol": "MASTEK",
           "name": "Mastek",
-          "marketCapCrore": 4575.03,
-          "pe": 10.74,
-          "pb": 1.43
+          "marketCapCrore": 4506.18,
+          "pe": 10.58,
+          "pb": 1.41
         },
         {
           "symbol": "63MOONS",
           "name": "63 Moons Technologies",
-          "marketCapCrore": 4311.34,
+          "marketCapCrore": 4200.06,
           "pe": null,
-          "pb": 1.21
+          "pb": 1.2
         },
         {
-          "symbol": "AURIONPRO",
-          "name": "Aurionpro Solutions",
-          "marketCapCrore": 3220.93,
-          "pe": 15.62,
-          "pb": 1.85
+          "symbol": "MOSCHIP",
+          "name": "Moschip Technologies",
+          "marketCapCrore": 3154.38,
+          "pe": null,
+          "pb": 7.81
         }
       ],
       "news": [],
@@ -191,6 +191,10 @@
       ],
       "results": [
         {
+          "date": "2026-11-12",
+          "title": "Quarterly Result"
+        },
+        {
           "date": "2026-05-14",
           "title": "Quarterly & Annual Result"
         },
@@ -202,7 +206,7 @@
       "notes": [
         {
           "heading": "Price",
-          "text": "Last is +5.15% from the 52-week low and −49.04% from the 52-week high."
+          "text": "Last is −1.56% from the 52-week low and −56.17% from the 52-week high."
         },
         {
           "heading": "Results",
@@ -214,7 +218,7 @@
         },
         {
           "heading": "Valuation",
-          "text": "P/E is 10.03 and the industry P/E is 18.92. Dividend yield is 3.21%. Debt to equity is 0.00. ROE is 23.53%."
+          "text": "P/E is 8.54 and the industry P/E is 18.78. Dividend yield is 3.77%. Debt to equity is 0.00. ROE is 21.10%."
         },
         {
           "heading": "Shareholding",
@@ -222,7 +226,7 @@
         },
         {
           "heading": "Peers",
-          "text": "Groww lists 7 peers. P/E on that list runs from 10.74 (Mastek) to 35.33 (Tata Elxsi). This company’s P/E is 10.03. The industry P/E is 18.92."
+          "text": "Groww lists 7 peers. P/E on that list runs from 10.58 (Mastek) to 35.65 (Tata Elxsi). This company’s P/E is 8.54. The industry P/E is 18.78."
         },
         {
           "heading": "Dividend",
@@ -230,12 +234,16 @@
         },
         {
           "heading": "Calendar",
-          "text": "The latest results date on file is 14 May 2026, Quarterly & Annual Result."
+          "text": "The latest results date on file is 12 Nov 2026, a quarterly result."
         }
       ]
     }
   ],
-  "highlight": "red",
+  "firstPrint": {
+    "date": "2026-10-30",
+    "last": 209.45
+  },
+  "highlight": "offwhite",
   "comment": null,
   "pe": null
 }

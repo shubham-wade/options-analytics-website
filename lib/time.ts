@@ -94,6 +94,22 @@ export function isNseRegularSession(now: Date): boolean {
 }
 
 /**
+ * GIFT NIFTY on NSE IX. Two sessions, 06:30–15:40 and 16:35–02:45 IST.
+ * Friday’s night session ends Saturday 02:45. Sunday is closed, and Monday starts at 06:30.
+ * Holidays are not modelled.
+ */
+export function isGiftNiftySession(now: Date): boolean {
+  const parts = istParts(now);
+  const minutes = parts.hour * 60 + parts.minute;
+  if (parts.weekday === 0) return false;
+  if (parts.weekday === 6) return minutes < 2 * 60 + 45;
+  if (parts.weekday === 1 && minutes < 6 * 60 + 30) return false;
+  if (minutes >= 6 * 60 + 30 && minutes < 15 * 60 + 40) return true;
+  if (minutes >= 16 * 60 + 35) return true;
+  return minutes < 2 * 60 + 45;
+}
+
+/**
  * NIFTY options stop trading at 15:30 IST on the expiry date published
  * by the instrument master.
  */

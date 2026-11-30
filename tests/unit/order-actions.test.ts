@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { isCompleteOrder, mapOrders, type KiteOrderSnapshot } from "@/lib/kite/orders";
+import { isCompleteOrder, isExecutedFill, mapOrders, type KiteOrderSnapshot } from "@/lib/kite/orders";
 import { alignPrice, parseOrderCommand, positionOrderIntent, quantityFitsLot } from "@/lib/kite/order-actions";
 
 const place = {
@@ -116,6 +116,13 @@ describe("completed orders", () => {
     });
     const mapped = mapOrders([snapshot("COMPLETE", "9"), snapshot("OPEN", "8"), snapshot("CANCELLED", "7")]);
     expect(mapped.filter(isCompleteOrder).map((order) => order.id)).toEqual(["9"]);
+    expect(mapped.filter(isExecutedFill).map((order) => order.id)).toEqual(["9"]);
     expect(mapped.find((order) => order.id === "9")?.averagePrice).toBe(121.25);
+    const partial = mapOrders([
+      snapshot("CANCELLED", "4"),
+    ]);
+    partial[0] = { ...partial[0], filledQuantity: 650, quantity: 780, averagePrice: 312.92 };
+    expect(isExecutedFill(partial[0])).toBe(true);
+    expect(isCompleteOrder(partial[0])).toBe(false);
   });
 });

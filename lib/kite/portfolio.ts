@@ -1,6 +1,7 @@
 import type { ScenarioPosition } from "@/lib/scenario/engine";
 import { runScenarios, ScenarioInputError, type ScenarioResult } from "@/lib/scenario/engine";
-import { assessQuote } from "@/lib/kite/quotes";
+import { assessQuote, indexLevel } from "@/lib/kite/quotes";
+import { overnightCarry, type PositionCarry } from "@/lib/kite/order-pnl";
 import { kiteDayPnl } from "@/lib/pricing/pnl";
 import {
   extractNetPositions,
@@ -22,6 +23,7 @@ import { DEFAULT_DIVIDEND_YIELD, DEFAULT_RISK_FREE_RATE, DEFAULT_SPOT_MOVES, tim
 
 export const NIFTY_SPOT_KEY = "NSE:NIFTY 50";
 export const INDIA_VIX_KEY = "NSE:INDIA VIX";
+export const GIFT_NIFTY_KEY = "NSEIX:GIFT NIFTY";
 const INSTRUMENT_TTL_MS = 6 * 60 * 60 * 1000;
 
 export interface KiteReader {
@@ -98,6 +100,8 @@ export interface PortfolioSnapshot {
   };
   future: NiftyFutureQuote | null;
   vix: IndiaVixQuote;
+  /** Last price of NSEIX:GIFT NIFTY. The change is against that quote's previous close, not the NSE cash session. */
+  gift: IndiaVixQuote;
   positions: PublicPosition[];
   flatCount: number;
   openCount: number;
@@ -106,6 +110,8 @@ export interface PortfolioSnapshot {
   brokerPnl: number | null;
   brokerDayPnl: number | null;
   brokerDayPnlComplete: boolean;
+  /** Overnight lots for every symbol, including a position that is flat after today's close. */
+  carries: PositionCarry[];
   instrumentCacheFetchedAt: string;
   instrumentCacheHit: boolean;
   warnings: string[];
@@ -175,7 +181,7 @@ export async function loadPortfolio(
   const netById = new Map(net.map((position) => [`${position.exchange}:${position.tradingsymbol}:${position.product}`, position]));
   const futureInstrument = findNearNiftyFuture([...instruments.values()], now);
   const futureKey = futureInstrument ? quoteKey(futureInstrument.exchange, futureInstrument.tradingsymbol) : null;
-  const keys = [NIFTY_SPOT_KEY, INDIA_VIX_KEY, ...selected.positions.map((position) => quoteKey(position.exchange, position.tradingSymbol))];
+  const keys = [NIFTY_SPOT_KEY, INDIA_VIX_KEY, GIFT_NIFTY_KEY, ...selected.positions.map((position) => quoteKey(position.exchange, position.tradingSymbol))];
   if (futureKey) keys.push(futureKey);
   let quotes: Record<string, KiteQuote | undefined> = {};
   try {
@@ -191,6 +197,8 @@ export async function loadPortfolio(
     price: vixQuote.price,
     change: spotDayChange(vixQuote.price, vixQuote.previousClose, finiteNumber(quotes[INDIA_VIX_KEY]?.net_change)),
   };
+  const giftLevel = indexLevel(quotes[GIFT_NIFTY_KEY], now);
+  const gift: IndiaVixQuote = { price: giftLevel.price, change: giftLevel.change };
   const futurePrice = futureKey ? assessQuote(quotes[futureKey], now).price : null;
   const future: NiftyFutureQuote | null = futureInstrument
     ? {
@@ -256,6 +264,7 @@ export async function loadPortfolio(
     },
     future,
     vix,
+    gift,
     positions,
     flatCount: selected.flatCount,
     openCount: positions.filter((position) => position.quantity !== 0).length,
@@ -264,6 +273,10 @@ export async function loadPortfolio(
     brokerPnl: sumField(positions, "brokerPnl"),
     brokerDayPnl: day.total,
     brokerDayPnlComplete: day.complete,
+    carries: net.flatMap((position) => {
+      const carry = overnightCarry(position);
+      return carry ? [carry] : [];
+    }),
     instrumentCacheFetchedAt: new Date(cacheFetchedAt).toISOString(),
     instrumentCacheHit: cacheHit,
     warnings: [...warnings, ...spotQuote.warnings],

@@ -6,7 +6,7 @@ import {
   PricingInputError,
   undiscountedIntrinsic,
 } from "@/lib/pricing/black-scholes";
-import { kiteDayPnl, markedFromClosePnl, positionPnl } from "@/lib/pricing/pnl";
+import { kiteDayPnl, heldQuantityPnl, markedFromClosePnl, positionPnl } from "@/lib/pricing/pnl";
 
 const base = {
   spot: 100,
@@ -85,6 +85,18 @@ describe("position P&L", () => {
     const result = positionPnl({ quantity: 75, multiplier: 1, entryPremium: null, exitPremium: 80, currentPremium: 90 });
     expect(result.tradePnl).toBeNull();
     expect(result.incrementalPnl).toBe(75 * (80 - 90));
+  });
+});
+
+describe("held quantity P&L", () => {
+  it("marks only the quantity still open, long or short", () => {
+    expect(heldQuantityPnl({ quantity: 65, multiplier: 1, averagePrice: 100, markPrice: 110 })).toBe(650);
+    expect(heldQuantityPnl({ quantity: -65, multiplier: 1, averagePrice: 100, markPrice: 90 })).toBe(650);
+  });
+
+  it("leaves out a flat row and a missing average", () => {
+    expect(heldQuantityPnl({ quantity: 0, multiplier: 1, averagePrice: 100, markPrice: 110 })).toBeNull();
+    expect(heldQuantityPnl({ quantity: 65, multiplier: 1, averagePrice: null, markPrice: 110 })).toBeNull();
   });
 });
 

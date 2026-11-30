@@ -1,0 +1,324 @@
+{
+  "symbol": "ATHERENERG",
+  "name": "Ather Energy",
+  "isin": "INE0LEZ01016",
+  "industry": "Auto Manufacturers",
+  "exchange": "NSE",
+  "searchId": "ather-energy-ltd",
+  "snapshots": [
+    {
+      "date": "2026-11-25",
+      "savedAt": "2026-11-25T11:51:50.311Z",
+      "price": {
+        "last": 1871.9,
+        "change": 0,
+        "changePercent": 0,
+        "open": 1988.2,
+        "high": 1993.8,
+        "low": 1861,
+        "previousClose": 1979.2,
+        "volume": 2879681,
+        "average": 1903.78,
+        "averageSource": "kite",
+        "yearHigh": 2021.5,
+        "yearLow": 589,
+        "source": "kite"
+      },
+      "fundamentals": {
+        "marketCapCrore": 78549,
+        "pe": null,
+        "industryPe": 30.17,
+        "eps": -5.9,
+        "pb": 18.33,
+        "roe": -5.46,
+        "debtToEquity": 0.22,
+        "bookValue": 107.94,
+        "dividendYield": 0,
+        "faceValue": 1
+      },
+      "holding": {
+        "quarter": "Sep '26",
+        "promoter": 42.33,
+        "mutualFunds": 18.06,
+        "insurance": 8.96,
+        "foreignInstitutions": 15.09,
+        "retailAndOthers": 15.56
+      },
+      "holdings": [
+        {
+          "quarter": "Dec '25",
+          "promoter": 40.86,
+          "mutualFunds": 18.04,
+          "insurance": 10.06,
+          "foreignInstitutions": 17.46,
+          "retailAndOthers": 13.58
+        },
+        {
+          "quarter": "Mar '26",
+          "promoter": 40.77,
+          "mutualFunds": 20.45,
+          "insurance": 8.53,
+          "foreignInstitutions": 17.22,
+          "retailAndOthers": 13.04
+        },
+        {
+          "quarter": "Jun '26",
+          "promoter": 40.72,
+          "mutualFunds": 20.33,
+          "insurance": 8.96,
+          "foreignInstitutions": 16.23,
+          "retailAndOthers": 13.76
+        },
+        {
+          "quarter": "Jul '26",
+          "promoter": 39.58,
+          "mutualFunds": 21.05,
+          "insurance": 8.77,
+          "foreignInstitutions": 16.77,
+          "retailAndOthers": 13.82
+        },
+        {
+          "quarter": "Sep '26",
+          "promoter": 42.33,
+          "mutualFunds": 18.06,
+          "insurance": 8.96,
+          "foreignInstitutions": 15.09,
+          "retailAndOthers": 15.56
+        }
+      ],
+      "years": [
+        {
+          "year": "2022",
+          "revenue": 413.9,
+          "profit": -344.1,
+          "netWorth": 224.5861302
+        },
+        {
+          "year": "2023",
+          "revenue": 1801.8,
+          "profit": -864.5,
+          "netWorth": 613.7
+        },
+        {
+          "year": "2024",
+          "revenue": 1789.1,
+          "profit": -1059.7,
+          "netWorth": 545.9
+        },
+        {
+          "year": "2025",
+          "revenue": 2305.22,
+          "profit": -812.28,
+          "netWorth": 492.99
+        },
+        {
+          "year": "2026",
+          "revenue": 3823.08,
+          "profit": -517.17,
+          "netWorth": 2572.63
+        }
+      ],
+      "quarters": [
+        {
+          "quarter": "Sep '25",
+          "revenue": 940.67,
+          "profit": -154.07
+        },
+        {
+          "quarter": "Dec '25",
+          "revenue": 995.73,
+          "profit": -84.64
+        },
+        {
+          "quarter": "Mar '26",
+          "revenue": 1213.77,
+          "profit": -100.23
+        },
+        {
+          "quarter": "Jun '26",
+          "revenue": 1259.65,
+          "profit": -50.87
+        },
+        {
+          "quarter": "Sep '26",
+          "revenue": 1526.91,
+          "profit": 1.5
+        }
+      ],
+      "accounts": "standalone",
+      "profile": {
+        "foundedYear": 2013,
+        "businessSummary": "Ather Energy Limited is a leading electric vehicle manufacturer, designing and building smart electric scooters like the Ather 450X and operating a charging network."
+      },
+      "growth": {
+        "revenueOneYear": 127,
+        "revenueThreeYear": 28,
+        "profitOneYear": 101,
+        "profitThreeYear": 19
+      },
+      "peers": [
+        {
+          "symbol": "BAJAJ-AUTO",
+          "name": "Bajaj Auto",
+          "marketCapCrore": 292913.41,
+          "pe": 22.86,
+          "pb": 8
+        },
+        {
+          "symbol": "TVSMOTOR",
+          "name": "TVS Motor Company",
+          "marketCapCrore": 215166.95,
+          "pe": 53.96,
+          "pb": 18.96
+        },
+        {
+          "symbol": "HEROMOTOCO",
+          "name": "Hero MotoCorp",
+          "marketCapCrore": 110789.57,
+          "pe": 18.38,
+          "pb": 4.73
+        },
+        {
+          "symbol": "OLAELEC",
+          "name": "OLA Electric Mobility",
+          "marketCapCrore": 16035.77,
+          "pe": null,
+          "pb": 3.62
+        },
+        {
+          "symbol": "ATULAUTO",
+          "name": "Atul Auto",
+          "marketCapCrore": 1087.43,
+          "pe": 22.76,
+          "pb": 2.22
+        }
+      ],
+      "news": [
+        {
+          "publishedAt": "2026-11-17T13:31:43",
+          "source": "ScoutQuest",
+          "title": "Nomura expects Ather Energy's capacity to jump nearly 3x to 11 lakh scooters per year by FY29. Nomura projects sales jumping to 3.9 lakh units in FY27, driven by an expected 50-60% growth.",
+          "url": "https://sqst.in/IN5IA"
+        },
+        {
+          "publishedAt": "2026-11-17T13:21:53",
+          "source": "ScoutQuest",
+          "title": "Ather Energy achieved Q2 EBITDA breakeven, with margins improving to positive 0.8%, significantly outperforming peers. Growth drivers include the Konark mass-market scooter brand and capacity expansion to 4 lakh units per year.",
+          "url": "https://sqst.in/AESAF"
+        },
+        {
+          "publishedAt": "2026-11-17T08:51:37",
+          "source": "BSE",
+          "title": "Ather Energy allotted 2,27,882 equity shares of face value INR 1 each under its ESOP 2025 Plan. Post-allotment, the company's paid-up equity share capital increased to INR 39,71,14,323 consisting of 39,71,14,323 equity shares.",
+          "url": "https://www.bseindia.com/stockinfo/AnnPdfOpen.aspx?Pname=3917acbc-517f-4f16-a346-e35c24a8d9ea.pdf"
+        },
+        {
+          "publishedAt": "2026-10-30T15:27:21",
+          "source": "ScoutQuest",
+          "title": "Ather Energy Q2 wholesale volumes rose 42% YoY to 93,000 units, with customer inquiries crossing 10 lakh. Preorders hit 1.8 lakh; new launches include Konarc scooter, Bedrock battery packs, and upcoming Ather Node charging.",
+          "url": "https://sqst.in/DpHVr"
+        },
+        {
+          "publishedAt": "2026-10-27T10:14:54",
+          "source": "Business Today",
+          "title": "Eight brokerages project up to 33% upside for Ather Energy after turning EBITDA positive in the September quarter. Axis Capital sets the highest target at Rs 2,100, while Avendus Spark targets Rs 1,770, suggesting 12.4% upside.",
+          "url": "https://www.businesstoday.in/markets/stocks/story/ather-energy-shares-buy-hold-or-sell-target-prices-after-ebitda-turns-positive-in-q2-563822-2026-10-27"
+        },
+        {
+          "publishedAt": "2026-10-27T08:58:54",
+          "source": "Livesquawk",
+          "title": "Nomura maintains Buy on Ather Energy with a target price of ₹2,070, keeping it as top two-wheeler pick. Q2 EBITDA margin hit 0.8% against estimated -2.6%, with ASPs, margins, and bookings beating expectations.",
+          "url": null
+        },
+        {
+          "publishedAt": "2026-10-27T08:58:42",
+          "source": "Livesquawk",
+          "title": "HSBC maintains Buy on Ather Energy, raising target price to ₹1,800 following a surprise Q2 EBITDA breakeven. Long-term scalability confidence improved, though a muted response to the Konarc model remains a key near-term risk.",
+          "url": null
+        },
+        {
+          "publishedAt": "2026-10-27T08:00:20",
+          "source": "Inc42",
+          "title": "Electric two-wheeler maker Ather Energy turned its maiden profit in Q2 FY27. The company plans accelerated investments in manufacturing capabilities as demand continues to outpace production.",
+          "url": "https://inc42.com/buzz/ather-turns-profitable-paytm-q2-pat-rockets-more/"
+        },
+        {
+          "publishedAt": "2026-10-26T20:27:00",
+          "source": "CNBC TV18",
+          "title": "Tata Consumer Products and Mankind Pharma beat Street estimates, delivering strong quarterly performances. Ather Energy turned profitable in a milestone quarter, while public sector banks continued improving asset quality.",
+          "url": "https://www.cnbctv18.com/market/earnings/earnings-central-ather-energy-tata-consumer-bom-dcb-tamilnad-bank-mankind-pharma-jbm-auto-20019694.htm"
+        },
+        {
+          "publishedAt": "2026-10-26T15:26:58",
+          "source": "ScoutQuest",
+          "title": "Ather Energy's Q2 FY27 revenue grew 63% to INR 1,464.3 Cr, turning profitable with INR 1.3 Cr net profit. The company is investing Rs 122 Cr across Hosur and AURIC to reach 11.4L annual capacity by Q2 FY28.",
+          "url": "https://sqst.in/tqUcT"
+        }
+      ],
+      "dividends": [],
+      "results": [
+        {
+          "date": "2026-10-26",
+          "title": "Quarterly Result"
+        },
+        {
+          "date": "2026-08-03",
+          "title": "Quarterly Result"
+        },
+        {
+          "date": "2026-05-04",
+          "title": "Annual Result"
+        },
+        {
+          "date": "2026-02-02",
+          "title": "Quarterly Result"
+        },
+        {
+          "date": "2025-11-10",
+          "title": "Quarterly Result"
+        },
+        {
+          "date": "2025-08-04",
+          "title": "Quarterly Result"
+        }
+      ],
+      "notes": [
+        {
+          "heading": "Price",
+          "text": "Last is +217.81% from the 52-week low and −7.40% from the 52-week high."
+        },
+        {
+          "heading": "Results",
+          "text": "In Sep '26, revenue is ₹1,527 crore and profit is ₹2 crore, a net margin of 0.1%. In Sep '25 those figures were ₹941 crore, ₹-154 crore, and −16.4%. The latest full year, 2026, has revenue of ₹3,823 crore and profit of ₹-517 crore. The year before, revenue was ₹2,305 crore and profit was ₹-812 crore."
+        },
+        {
+          "heading": "Growth",
+          "text": "Trailing one-year revenue growth is 127.00%, three-year revenue CAGR is 28.00%, trailing one-year profit growth is 101.00%, three-year profit CAGR is 19.00%."
+        },
+        {
+          "heading": "Valuation",
+          "text": "The industry P/E is 30.17. Dividend yield is 0.00%. Debt to equity is 0.22. ROE is −5.46%."
+        },
+        {
+          "heading": "Shareholding",
+          "text": "From Dec '25 to Sep '26, foreign institutions went from 17.46% to 15.09% and mutual funds went from 18.04% to 18.06%."
+        },
+        {
+          "heading": "Peers",
+          "text": "Groww lists 5 peers. P/E on that list runs from 18.38 (Hero MotoCorp) to 53.96 (TVS Motor Company). The industry P/E is 30.17."
+        },
+        {
+          "heading": "Calendar",
+          "text": "The latest results date on file is 26 Oct 2026, a quarterly result. 10 headlines are saved. The newest, from ScoutQuest on 17 Nov 2026, reads: Nomura expects Ather Energy's capacity to jump nearly 3x to 11 lakh scooters per year by FY29. Nomura projects sales jumping to 3.9 lakh units in FY27, driven by an expected 50-60% growth."
+        }
+      ]
+    }
+  ],
+  "firstPrint": {
+    "date": "2026-11-04",
+    "last": 1840
+  },
+  "highlight": "offwhite",
+  "comment": null,
+  "pe": null
+}

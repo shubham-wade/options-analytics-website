@@ -1,0 +1,368 @@
+{
+  "symbol": "KPITTECH",
+  "name": "KPIT Technologies",
+  "isin": "INE04I401011",
+  "industry": "Information Technology",
+  "exchange": "NSE",
+  "searchId": "kpit-engineering-ltd",
+  "snapshots": [
+    {
+      "date": "2026-11-25",
+      "savedAt": "2026-11-25T11:52:11.551Z",
+      "price": {
+        "last": 516,
+        "change": 0,
+        "changePercent": 0,
+        "open": 530.9,
+        "high": 538.8,
+        "low": 516,
+        "previousClose": 525.5,
+        "volume": 931901,
+        "average": 526.04,
+        "averageSource": "kite",
+        "yearHigh": 1284.9,
+        "yearLow": 470.1,
+        "source": "kite"
+      },
+      "fundamentals": {
+        "marketCapCrore": 14469,
+        "pe": 27.12,
+        "industryPe": 18.78,
+        "eps": 19.46,
+        "pb": 3.92,
+        "roe": 14.49,
+        "debtToEquity": 0.21,
+        "bookValue": 134.55,
+        "dividendYield": 1.41,
+        "faceValue": 10
+      },
+      "holding": {
+        "quarter": "Sep '26",
+        "promoter": 38.6,
+        "mutualFunds": 14.51,
+        "insurance": 8.97,
+        "foreignInstitutions": 9.1,
+        "retailAndOthers": 28.82
+      },
+      "holdings": [
+        {
+          "quarter": "Sep '25",
+          "promoter": 39.44,
+          "mutualFunds": 13.16,
+          "insurance": 10.74,
+          "foreignInstitutions": 14.31,
+          "retailAndOthers": 22.35
+        },
+        {
+          "quarter": "Dec '25",
+          "promoter": 39.42,
+          "mutualFunds": 13.26,
+          "insurance": 12.09,
+          "foreignInstitutions": 13.57,
+          "retailAndOthers": 21.66
+        },
+        {
+          "quarter": "Mar '26",
+          "promoter": 39.42,
+          "mutualFunds": 12.09,
+          "insurance": 12.56,
+          "foreignInstitutions": 13.25,
+          "retailAndOthers": 22.67
+        },
+        {
+          "quarter": "Jun '26",
+          "promoter": 38.6,
+          "mutualFunds": 11.91,
+          "insurance": 11.7,
+          "foreignInstitutions": 13.22,
+          "retailAndOthers": 24.57
+        },
+        {
+          "quarter": "Sep '26",
+          "promoter": 38.6,
+          "mutualFunds": 14.51,
+          "insurance": 8.97,
+          "foreignInstitutions": 9.1,
+          "retailAndOthers": 28.82
+        }
+      ],
+      "years": [
+        {
+          "year": "2022",
+          "revenue": 2477.195,
+          "profit": 276.243,
+          "netWorth": 1325.114
+        },
+        {
+          "year": "2023",
+          "revenue": 3405.23,
+          "profit": 386.863,
+          "netWorth": 1663.294
+        },
+        {
+          "year": "2024",
+          "revenue": 4931.808,
+          "profit": 598.513,
+          "netWorth": 2162.967
+        },
+        {
+          "year": "2025",
+          "revenue": 6009.667,
+          "profit": 839.6,
+          "netWorth": 2912.158
+        },
+        {
+          "year": "2026",
+          "revenue": 6540.669,
+          "profit": 637.37,
+          "netWorth": 3548.881
+        }
+      ],
+      "quarters": [
+        {
+          "quarter": "Sep '25",
+          "revenue": 1611.29,
+          "profit": 169.09
+        },
+        {
+          "quarter": "Dec '25",
+          "revenue": 1651.6,
+          "profit": 133.41
+        },
+        {
+          "quarter": "Mar '26",
+          "revenue": 1723.06,
+          "profit": 162.97
+        },
+        {
+          "quarter": "Jun '26",
+          "revenue": 1683.33,
+          "profit": 116.41
+        },
+        {
+          "quarter": "Sep '26",
+          "revenue": 1699.1,
+          "profit": 120.66
+        }
+      ],
+      "accounts": "consolidated",
+      "profile": {
+        "foundedYear": 2018,
+        "businessSummary": "KPIT Technologies Limited is a global technology company specializing in embedded software, AI, and digital solutions for the automotive and mobility ecosystem."
+      },
+      "growth": {
+        "revenueOneYear": 5,
+        "revenueThreeYear": 24,
+        "profitOneYear": -29,
+        "profitThreeYear": 18
+      },
+      "peers": [
+        {
+          "symbol": "TATAELXSI",
+          "name": "Tata Elxsi",
+          "marketCapCrore": 23894.51,
+          "pe": 35.65,
+          "pb": 8.2
+        },
+        {
+          "symbol": "TANLA",
+          "name": "Tanla Platforms",
+          "marketCapCrore": 9024.42,
+          "pe": 16.28,
+          "pb": 3.31
+        },
+        {
+          "symbol": "INTELLECT",
+          "name": "Intellect Design Arena",
+          "marketCapCrore": 8144.76,
+          "pe": 23.06,
+          "pb": 2.44
+        },
+        {
+          "symbol": "SONATSOFTW",
+          "name": "Sonata Software",
+          "marketCapCrore": 6434.35,
+          "pe": 14.01,
+          "pb": 3.21
+        },
+        {
+          "symbol": "MASTEK",
+          "name": "Mastek",
+          "marketCapCrore": 4506.18,
+          "pe": 10.58,
+          "pb": 1.41
+        },
+        {
+          "symbol": "63MOONS",
+          "name": "63 Moons Technologies",
+          "marketCapCrore": 4200.06,
+          "pe": null,
+          "pb": 1.2
+        },
+        {
+          "symbol": "MOSCHIP",
+          "name": "Moschip Technologies",
+          "marketCapCrore": 3154.38,
+          "pe": null,
+          "pb": 7.81
+        }
+      ],
+      "news": [
+        {
+          "publishedAt": "2026-11-23T15:43:39",
+          "source": "BSE",
+          "title": "KPIT Technologies officials will participate in the Kotak Midcap Conference 2026 in Mumbai on November 27, 2026. The company affirmed that no unpublished price sensitive information will be shared during the conference.",
+          "url": "https://www.bseindia.com/stockinfo/AnnPdfOpen.aspx?Pname=24d59434-af12-4d7e-8c5f-f4d4a92c4905.pdf"
+        },
+        {
+          "publishedAt": "2026-11-12T16:32:19",
+          "source": "BSE",
+          "title": "KPIT Technologies officials will participate in Avendus Spark and JM Financial investor conferences on November 16 and 18. The company will reiterate Q2 earnings data without sharing any unpublished price-sensitive information.",
+          "url": "https://www.bseindia.com/stockinfo/AnnPdfOpen.aspx?Pname=f7320672-e51f-4047-b49e-e53cbe71a0ad.pdf"
+        },
+        {
+          "publishedAt": "2026-10-29T11:51:14",
+          "source": "ET NOW",
+          "title": "KPIT Technologies' Sachin Tikekar expects revenue and profitability improvements in H2. This follows a sharp business decline from two major clients, with the company focused on building.",
+          "url": "https://x.com/ETNOWlive/status/2115690404087796144"
+        },
+        {
+          "publishedAt": "2026-10-29T07:48:27",
+          "source": "CNBC TV 18",
+          "title": "JPMorgan upgraded KPIT Technologies to Neutral from Underweight with a target of ₹520, citing attractive valuations after recent underperformance. Q2 revenue rose 0.5% QoQ with EBITDA margin expanding to 17.7%, amid expectations of stronger second-half growth.",
+          "url": "https://www.cnbctv18.com/market/kpit-technologies-share-price-target-jpmorgan-upgrade-h2-growth-seen-improving-despite-client-headwinds-20022006.htm"
+        },
+        {
+          "publishedAt": "2026-10-28T20:40:52",
+          "source": "ScoutQuest",
+          "title": "KPIT expects H2 FY26 to outperform H1, supported by fixed-price contracts contributing 70.6% to revenue. Management navigates European OEM headwinds and client concentration while expanding into Energy-tech and Deep-tech verticals.",
+          "url": "https://sqst.in/fICLi"
+        },
+        {
+          "publishedAt": "2026-10-28T15:10:37",
+          "source": "The Hindu BusinessLine",
+          "title": "KPIT Technologies Q2 net profit declined 28% to ₹120.7 crore, largely due to fair market value changes in investments. The company's revenue grew 6.5% annually to ₹1,691.0 crore in the September quarter.",
+          "url": "https://www.thehindubusinessline.com/companies/kpit-technologies-net-profit-declines-28-to-12061-crore-in-q2/article71635109.ece"
+        },
+        {
+          "publishedAt": "2026-10-28T14:26:45",
+          "source": "Zee Business",
+          "title": "HUL posted slightly weak results with 7% volume growth, while Adani Ports and Info Edge delivered strong performances. City Union Bank reported strong results with improving asset quality, whereas KPIT Technologies posted mixed quarterly earnings.",
+          "url": "https://x.com/ZeeBusiness/status/2115367154862399935"
+        },
+        {
+          "publishedAt": "2026-10-28T13:22:23",
+          "source": "Livesquawk",
+          "title": "KPIT Tech reported Q2 FY27 performance in line with expectations. Management noted the results reflect the early impact of its renewed strategy.",
+          "url": null
+        },
+        {
+          "publishedAt": "2026-10-28T13:18:26",
+          "source": "ScoutQuest",
+          "title": "KPIT Technologies Q2 rupee revenue rose 6.5% YoY to INR 16,909.7 MN, while PAT declined to INR 1,206.6 MN. EBITDA margin contracted to 17.8%, though the company closed $213 million in TCV and expects near-term margin expansion.",
+          "url": "https://sqst.in/YFOlY"
+        },
+        {
+          "publishedAt": "2026-10-28T13:04:21",
+          "source": "ET NOW",
+          "title": "KPIT Technologies reported a 3.4% QoQ increase in Q2 net profit to ₹121 Cr versus ₹117 Cr.",
+          "url": "https://x.com/ETNOWlive/status/2115346414117245271"
+        }
+      ],
+      "dividends": [
+        {
+          "exDate": "2026-08-12",
+          "amount": 5.25,
+          "kind": "Final"
+        },
+        {
+          "exDate": "2026-02-04",
+          "amount": 2.25,
+          "kind": "Interim"
+        },
+        {
+          "exDate": "2025-07-28",
+          "amount": 6,
+          "kind": "Final"
+        },
+        {
+          "exDate": "2025-02-04",
+          "amount": 2.5,
+          "kind": "Interim"
+        }
+      ],
+      "results": [
+        {
+          "date": "2026-10-28",
+          "title": "Quarterly Result"
+        },
+        {
+          "date": "2026-07-29",
+          "title": "Quarterly Result"
+        },
+        {
+          "date": "2026-05-06",
+          "title": "Annual Result"
+        },
+        {
+          "date": "2026-01-29",
+          "title": "Quarterly Result"
+        },
+        {
+          "date": "2025-11-10",
+          "title": "Quarterly Result"
+        },
+        {
+          "date": "2025-07-30",
+          "title": "Quarterly Result"
+        }
+      ],
+      "notes": [
+        {
+          "heading": "Price",
+          "text": "Last is +9.76% from the 52-week low and −59.84% from the 52-week high."
+        },
+        {
+          "heading": "Results",
+          "text": "In Sep '26, revenue is ₹1,699 crore and profit is ₹121 crore, a net margin of 7.1%. In Sep '25 those figures were ₹1,611 crore, ₹169 crore, and 10.5%. The latest full year, 2026, has revenue of ₹6,541 crore and profit of ₹637 crore. The year before, revenue was ₹6,010 crore and profit was ₹840 crore."
+        },
+        {
+          "heading": "Growth",
+          "text": "Trailing one-year revenue growth is 5.00%, three-year revenue CAGR is 24.00%, trailing one-year profit growth is −29.00%, three-year profit CAGR is 18.00%."
+        },
+        {
+          "heading": "Valuation",
+          "text": "P/E is 27.12 and the industry P/E is 18.78. Dividend yield is 1.41%. Debt to equity is 0.21. ROE is 14.49%."
+        },
+        {
+          "heading": "Shareholding",
+          "text": "From Sep '25 to Sep '26, foreign institutions went from 14.31% to 9.10% and mutual funds went from 13.16% to 14.51%."
+        },
+        {
+          "heading": "Peers",
+          "text": "Groww lists 7 peers. P/E on that list runs from 10.58 (Mastek) to 35.65 (Tata Elxsi). This company’s P/E is 27.12. The industry P/E is 18.78."
+        },
+        {
+          "heading": "Dividend",
+          "text": "The latest dividend on file is ₹5.25 a share (Final), ex date 12 Aug 2026."
+        },
+        {
+          "heading": "Calendar",
+          "text": "The latest results date on file is 28 Oct 2026, a quarterly result. 10 headlines are saved. The newest, from BSE on 23 Nov 2026, reads: KPIT Technologies officials will participate in the Kotak Midcap Conference 2026 in Mumbai on November 27, 2026. The company affirmed that no unpublished price sensitive information will be shared during the conference."
+        }
+      ]
+    }
+  ],
+  "firstPrint": {
+    "date": "2026-11-02",
+    "last": 531.95
+  },
+  "highlight": "red",
+  "comment": "1. Highly affected due to the EU Auto market decline.\n2. Growth slowed down.\n",
+  "pe": {
+    "median": 44.1,
+    "high": 86.35,
+    "samples": 388,
+    "asOf": "2026-11-25"
+  }
+}

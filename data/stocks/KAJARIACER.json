@@ -7,33 +7,33 @@
   "searchId": "kajaria-ceramics-ltd",
   "snapshots": [
     {
-      "date": "2026-10-30",
-      "savedAt": "2026-10-30T18:16:55.875Z",
+      "date": "2026-11-25",
+      "savedAt": "2026-11-25T11:51:54.887Z",
       "price": {
-        "last": 1109.2,
-        "change": 7.1,
-        "changePercent": 0.64,
-        "open": 1104,
-        "high": 1130,
-        "low": 1094.9,
-        "previousClose": 1102.1,
-        "volume": 501219,
-        "average": 1112.1,
-        "averageSource": "bars",
+        "last": 1206,
+        "change": 0,
+        "changePercent": 0,
+        "open": 1204.5,
+        "high": 1209.5,
+        "low": 1172.5,
+        "previousClose": 1200.9,
+        "volume": 844848,
+        "average": 1193.2,
+        "averageSource": "kite",
         "yearHigh": 1275,
         "yearLow": 869.6,
-        "source": "groww"
+        "source": "kite"
       },
       "fundamentals": {
-        "marketCapCrore": 17320,
-        "pe": 28.65,
-        "industryPe": 25.83,
+        "marketCapCrore": 18903,
+        "pe": 31.27,
+        "industryPe": 27.15,
         "eps": 38.47,
-        "pb": 5.78,
+        "pb": 6.31,
         "roe": 20.1,
         "debtToEquity": 0.14,
         "bookValue": 190.75,
-        "dividendYield": 1.29,
+        "dividendYield": 1.18,
         "faceValue": 1
       },
       "holding": {
@@ -160,40 +160,46 @@
         {
           "symbol": "SOMANYCERA",
           "name": "Somany Ceramics",
-          "marketCapCrore": 2296.31,
-          "pe": 22.75,
-          "pb": 2.73
+          "marketCapCrore": 2268.42,
+          "pe": 17.42,
+          "pb": 2.53
         },
         {
           "symbol": "ORIENTBELL",
           "name": "Orient Bell",
-          "marketCapCrore": 539.87,
-          "pe": 25.56,
-          "pb": 1.64
+          "marketCapCrore": 525.34,
+          "pe": 17.33,
+          "pb": 1.51
         },
         {
           "symbol": "EXXARO",
           "name": "Exxaro Tiles",
-          "marketCapCrore": 280.53,
-          "pe": 69.67,
-          "pb": 1
+          "marketCapCrore": 272.92,
+          "pe": 46.92,
+          "pb": 0.96
         },
         {
           "symbol": "MURUDCERA",
           "name": "Murudeshwar Ceramics",
-          "marketCapCrore": 162.75,
-          "pe": 16.8,
-          "pb": 0.43
+          "marketCapCrore": 157.72,
+          "pe": 19.59,
+          "pb": 0.41
         },
         {
           "symbol": "REGENCERAM",
           "name": "Regency Ceramics",
-          "marketCapCrore": 87.25,
+          "marketCapCrore": 76.25,
           "pe": null,
           "pb": 0
         }
       ],
       "news": [
+        {
+          "publishedAt": "2026-11-18T08:32:54",
+          "source": "ScoutQuest",
+          "title": "Nuvama maintains a Buy rating on Kajaria Ceramics and raises its target price.",
+          "url": "https://sqst.in/shareMessage?msgId=910726737649002953"
+        },
         {
           "publishedAt": "2026-10-30T16:09:44",
           "source": "ScoutQuest",
@@ -247,12 +253,6 @@
           "source": "BSE",
           "title": "Kajaria Ceramics denied media reports regarding its potential acquisition of Asian Granito India Limited, clarifying no such plans exist. The company confirmed it is not in discussions or negotiations for the acquisition, remaining focused on core strategic growth.",
           "url": "https://www.bseindia.com/stockinfo/AnnPdfOpen.aspx?Pname=273a8931-dc3c-4b7b-b7b5-e206a5369477.pdf"
-        },
-        {
-          "publishedAt": "2026-10-08T21:00:22",
-          "source": "NSE Bulk Trades",
-          "title": "PI Opportunities AIF V LLP bought 11,28,464 shares of Kajaria Ceramics Ltd. The transaction was executed at an average trade price of Rs 1,211 per share.",
-          "url": "https://www.nseindia.com/report-detail/display-bulk-and-block-deals"
         }
       ],
       "dividends": [
@@ -275,11 +275,6 @@
           "exDate": "2025-09-12",
           "amount": 4,
           "kind": "Final"
-        },
-        {
-          "exDate": "2024-11-04",
-          "amount": 5,
-          "kind": "Interim"
         }
       ],
       "results": [
@@ -311,7 +306,7 @@
       "notes": [
         {
           "heading": "Price",
-          "text": "Last is +27.55% from the 52-week low and −13.00% from the 52-week high."
+          "text": "Last is +38.68% from the 52-week low and −5.41% from the 52-week high."
         },
         {
           "heading": "Results",
@@ -323,7 +318,7 @@
         },
         {
           "heading": "Valuation",
-          "text": "P/E is 28.65 and the industry P/E is 25.83. Dividend yield is 1.29%. Debt to equity is 0.14. ROE is 20.10%."
+          "text": "P/E is 31.27 and the industry P/E is 27.15. Dividend yield is 1.18%. Debt to equity is 0.14. ROE is 20.10%."
         },
         {
           "heading": "Shareholding",
@@ -331,7 +326,7 @@
         },
         {
           "heading": "Peers",
-          "text": "Groww lists 5 peers. P/E on that list runs from 16.80 (Murudeshwar Ceramics) to 69.67 (Exxaro Tiles). This company’s P/E is 28.65. The industry P/E is 25.83."
+          "text": "Groww lists 5 peers. P/E on that list runs from 17.33 (Orient Bell) to 46.92 (Exxaro Tiles). This company’s P/E is 31.27. The industry P/E is 27.15."
         },
         {
           "heading": "Dividend",
@@ -339,17 +334,21 @@
         },
         {
           "heading": "Calendar",
-          "text": "The latest results date on file is 24 Oct 2026, a quarterly result. 10 headlines are saved. The newest, from ScoutQuest on 30 Oct 2026, reads: Kajaria Ceramics acquired a 19.8% stake in Sunsure Solarpark Fourty Three for Rs 1.2 crore. The investment aims to secure solar and wind power supply for its Gailpur and Malootana plants."
+          "text": "The latest results date on file is 24 Oct 2026, a quarterly result. 10 headlines are saved. The newest, from ScoutQuest on 18 Nov 2026, reads: Nuvama maintains a Buy rating on Kajaria Ceramics and raises its target price."
         }
       ]
     }
   ],
-  "highlight": "red",
+  "firstPrint": {
+    "date": "2026-10-30",
+    "last": 1109.2
+  },
+  "highlight": "offwhite",
   "comment": null,
   "pe": {
-    "median": 44.22,
+    "median": 43.87,
     "high": 65.27,
-    "samples": 110,
-    "asOf": "2026-10-30"
+    "samples": 111,
+    "asOf": "2026-11-25"
   }
 }

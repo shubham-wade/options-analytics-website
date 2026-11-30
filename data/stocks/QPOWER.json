@@ -7,32 +7,32 @@
   "searchId": "quality-power-electrical-equipments-ltd",
   "snapshots": [
     {
-      "date": "2026-10-30",
-      "savedAt": "2026-10-30T18:17:00.484Z",
+      "date": "2026-11-25",
+      "savedAt": "2026-11-25T11:52:00.988Z",
       "price": {
-        "last": 1395.3,
-        "change": -35.5,
-        "changePercent": -2.48,
-        "open": 1435,
-        "high": 1474,
-        "low": 1381,
-        "previousClose": 1430.8,
-        "volume": 378297,
-        "average": 1410.75,
-        "averageSource": "bars",
+        "last": 1473.9,
+        "change": 0,
+        "changePercent": 0,
+        "open": 1479,
+        "high": 1500,
+        "low": 1437,
+        "previousClose": 1468.5,
+        "volume": 350874,
+        "average": 1462.27,
+        "averageSource": "kite",
         "yearHigh": 1681,
         "yearLow": 581,
-        "source": "groww"
+        "source": "kite"
       },
       "fundamentals": {
-        "marketCapCrore": 11088,
-        "pe": 56.79,
-        "industryPe": 41.74,
-        "eps": 25.21,
-        "pb": 20.46,
-        "roe": 22.39,
+        "marketCapCrore": 11373,
+        "pe": 50.92,
+        "industryPe": 41.84,
+        "eps": 28.84,
+        "pb": 18.66,
+        "roe": 24.84,
         "debtToEquity": 0.07,
-        "bookValue": 69.99,
+        "bookValue": 78.72,
         "dividendYield": 0.07,
         "faceValue": 10
       },
@@ -120,11 +120,6 @@
       ],
       "quarters": [
         {
-          "quarter": "Jun '25",
-          "revenue": 194.08,
-          "profit": 37.06
-        },
-        {
           "quarter": "Sep '25",
           "revenue": 218.88,
           "profit": 35.2
@@ -143,6 +138,11 @@
           "quarter": "Jun '26",
           "revenue": 256.38,
           "profit": 45.63
+        },
+        {
+          "quarter": "Sep '26",
+          "revenue": 293.61,
+          "profit": 63.73
         }
       ],
       "accounts": "consolidated",
@@ -151,122 +151,122 @@
         "businessSummary": "Quality Power Electrical Equipments Limited manufactures high voltage electrical equipment and components."
       },
       "growth": {
-        "revenueOneYear": 32,
+        "revenueOneYear": 34,
         "revenueThreeYear": 54,
-        "profitOneYear": 23,
+        "profitOneYear": 81,
         "profitThreeYear": 66
       },
       "peers": [
         {
-          "symbol": "SCHNEIDER",
-          "name": "Schneider Electric Infrastructure",
-          "marketCapCrore": 27005.15,
-          "pe": 146.87,
-          "pb": 40.31
-        },
-        {
           "symbol": "HONAUT",
           "name": "Honeywell Automation India",
-          "marketCapCrore": 26963.9,
-          "pe": 47.7,
-          "pb": 5.78
+          "marketCapCrore": 26283.88,
+          "pe": 46.5,
+          "pb": 5.64
+        },
+        {
+          "symbol": "SCHNEIDER",
+          "name": "Schneider Electric Infrastructure",
+          "marketCapCrore": 24123.99,
+          "pe": 149.7,
+          "pb": 29.48
         },
         {
           "symbol": "TDPOWERSYS",
           "name": "TD Power Systems",
-          "marketCapCrore": 23118.6,
-          "pe": 84.12,
-          "pb": 13.24
+          "marketCapCrore": 19457.3,
+          "pe": 57.48,
+          "pb": 10.03
         },
         {
           "symbol": "TRITURBINE",
           "name": "Triveni Turbine",
-          "marketCapCrore": 14928.86,
-          "pe": 44.43,
-          "pb": 10.32
+          "marketCapCrore": 14453.59,
+          "pe": 48.52,
+          "pb": 9.66
         },
         {
           "symbol": "ATLANTAELE",
           "name": "Atlanta Electricals",
-          "marketCapCrore": 12814.82,
-          "pe": 58.93,
-          "pb": 13.79
+          "marketCapCrore": 11018.52,
+          "pe": 49.07,
+          "pb": 10.93
         },
         {
           "symbol": "INOXWIND",
           "name": "Inox Wind",
-          "marketCapCrore": 10206.97,
-          "pe": 24.51,
-          "pb": 1.6
+          "marketCapCrore": 9297.92,
+          "pe": 25.5,
+          "pb": 1.37
         },
         {
           "symbol": "SPECTRUM",
           "name": "Spectrum Electrical Industries",
-          "marketCapCrore": 6877.36,
-          "pe": 132.53,
-          "pb": 27.77
+          "marketCapCrore": 7211.34,
+          "pe": 116,
+          "pb": 13.1
         }
       ],
       "news": [
         {
-          "publishedAt": "2026-10-28T19:40:31",
-          "source": "BSE",
-          "title": "Quality Power Electrical Equipments scheduled its Q2 FY27 earnings conference call on November 2, 2026, at 12:30 PM IST. The call will discuss unaudited financial results for the quarter and half-year ended September 30, 2026.",
-          "url": "https://www.bseindia.com/stockinfo/AnnPdfOpen.aspx?Pname=8d1314d0-aed8-42f8-8708-b58b5695e1dc.pdf"
-        },
-        {
-          "publishedAt": "2026-10-23T15:55:11",
-          "source": "ScoutQuest",
-          "title": "Quality Power issued a valuation report addendum for its proposed share swap with WINWIN Specialty Insulators, keeping valuations unchanged. Quality Power is valued at Rs 1456.4 per share under SEBI ICDR, while WINWIN stands at Rs 141.9 per share.",
-          "url": "https://sqst.in/fSBGY"
-        },
-        {
-          "publishedAt": "2026-10-20T15:04:20",
-          "source": "ScoutQuest",
-          "title": "Quality Power started manufacturing at its new Global Coil Factory in Sangli, Maharashtra, effective 20 October 2026. The plant will manufacture high-voltage reactors and specialised coil products for HVAC, HVDC, FACTS, and renewable energy.",
-          "url": "https://sqst.in/xHyu5"
-        },
-        {
-          "publishedAt": "2026-10-19T19:46:51",
-          "source": "ScoutQuest",
-          "title": "Quality Power held an EGM approving a proposed ₹700 crore QIP and a preferential share issue. Management also proposed an unsecured promoter bridge loan of up to ₹175 crore at 9% per annum.",
-          "url": "https://sqst.in/jDu74"
-        },
-        {
-          "publishedAt": "2026-10-17T16:05:02",
-          "source": "ScoutQuest",
-          "title": "Quality Power subsidiary Endoks Energy started manufacturing at its new PCS plant in Niğde, Türkiye. The facility will produce converters and inverters for utility-scale BESS and grid applications with progressive ramp-up.",
-          "url": "https://sqst.in/WZDeL"
-        },
-        {
-          "publishedAt": "2026-10-09T21:13:02",
-          "source": "ScoutQuest",
-          "title": "Quality Power issued an EGM notice corrigendum, revising 90-day VWAP to Rs. 1,238.5 and maximum equity shares to 10,17,123. Floor price of Rs. 1,456.4 and issue price of Rs. 1,460 remain unchanged for allotment to Winwin Speciality Insulators shareholders.",
-          "url": "https://sqst.in/xAtAB"
-        },
-        {
-          "publishedAt": "2026-09-26T21:54:39",
-          "source": "BSE",
-          "title": "Quality Power Electrical Equipments Ltd will hold its 1st EGM for FY 2026-27 on October 19, 2026 via video conferencing to discuss special business matters. Key agenda includes issuance of equity shares for acquisition of Winwin Speciality Insulators and raising capital via QIP up to ₹700 crore.",
-          "url": "https://www.bseindia.com/stockinfo/AnnPdfOpen.aspx?Pname=f53856e5-4b95-4f1c-8c2f-e9ea0fc5a4b8.pdf"
-        },
-        {
-          "publishedAt": "2026-09-23T22:52:36",
-          "source": "ScoutQuest",
-          "title": "Quality Power plans to acquire 100% of Winwin Insulators for ₹272.34 Cr. Part payment via 10.2L shares at ₹1,460 each; EGM set for Oct 19, 2026.",
-          "url": "https://sqst.in/tfs8E"
-        },
-        {
-          "publishedAt": "2026-09-21T07:46:45",
+          "publishedAt": "2026-11-07T17:42:39",
           "source": "Livesquawk",
-          "title": "Quality Power to discuss fundraising via preferential issue or QIP on Sept 23.",
+          "title": "Quality Power Electrical Equipments highlighted manufacturing growth and capital-raising plans for expansion in its Q2 FY27 earnings call. The company reported progress on setting up new manufacturing plants in Sangli and Turkey.",
           "url": null
         },
         {
-          "publishedAt": "2026-09-20T21:11:08",
+          "publishedAt": "2026-11-07T17:37:00",
+          "source": "ScoutQuest",
+          "title": "Consolidated order book crossed ₹2,000 crore for the first time, while a proposed QIP is targeted for November. Manufacturing commenced at Sangli coil plant and Turkey PCS facility, with billing potentially starting this quarter.",
+          "url": "https://sqst.in/fjZyo"
+        },
+        {
+          "publishedAt": "2026-11-07T15:11:12",
           "source": "BSE",
-          "title": "Quality Power Electrical Equipments Ltd announces a board meeting on Sep 23, 2026, to discuss equity issuance and related matters. Trading window closure for insiders and relatives is effective immediately until 48 hours post-meeting outcome.",
-          "url": "https://www.bseindia.com/stockinfo/AnnPdfOpen.aspx?Pname=c7d3aab1-a7f6-482a-a829-17fb42c6caa9.pdf"
+          "title": "Quality Power Electrical Equipments submitted its monitoring agency report by Brickwork Ratings on IPO proceeds utilization for September quarter. The company's IPO totaled 858.7 crore, comprising a fresh issue of 225 crore and an OFS of 633.7 crore.",
+          "url": "https://www.bseindia.com/stockinfo/AnnPdfOpen.aspx?Pname=479c03f6-8320-475a-bef7-6b33e3bf40da.pdf"
+        },
+        {
+          "publishedAt": "2026-11-06T18:16:20",
+          "source": "BSE",
+          "title": "Ashish Kumar Bhardwaj resigned as Nominee Director, Joint MD, and CMO of JV Sukrut Electric Company. Consequently, he ceases to be Senior Management Personnel of Quality Power Electrical Equipments from November 6, 2026.",
+          "url": "https://www.bseindia.com/stockinfo/AnnPdfOpen.aspx?Pname=619a83f7-c8f3-47ec-a720-d64bdd909797.pdf"
+        },
+        {
+          "publishedAt": "2026-11-04T11:48:50",
+          "source": "ScoutQuest",
+          "title": "Quality Power expects its order book to reach Rs 2,500 crore, supported by high return ratios and minimal debt. PE cooled below 50x as DII stake dropped to 6%, while operations began at its new Sangli facility.",
+          "url": "https://sqst.in/mwCu6"
+        },
+        {
+          "publishedAt": "2026-11-03T16:09:17",
+          "source": "ScoutQuest",
+          "title": "Quality Power reiterated EBIT margin guidance at around 20%, with a possible revision in Q3. Ideal order book visibility stands at 15-18 months; company is actively pursuing data center orders.",
+          "url": "https://sqst.in/nRXZP"
+        },
+        {
+          "publishedAt": "2026-11-03T12:13:50",
+          "source": "ScoutQuest",
+          "title": "Quality Power posted strong Q2 with 30-32% H1 growth and EBITDA margins of 23-24%, beating 20% guidance. Management plans a 9x capacity ramp-up at Sangli and may revise guidance post-Q3 despite minor near-term margin dips.",
+          "url": "https://sqst.in/QyKdt"
+        },
+        {
+          "publishedAt": "2026-11-03T12:10:35",
+          "source": "Livesquawk",
+          "title": "Quality Power maintains its EBITDA margin outlook of approximately 20%. The company plans to provide an updated outlook in Q3.",
+          "url": null
+        },
+        {
+          "publishedAt": "2026-11-02T14:25:39",
+          "source": "ScoutQuest",
+          "title": "Quality Power targets ~50% FY28 revenue growth and plans a Rs 700 crore QIP in November 2026. Proceeds will fund the WinWin Specialty acquisition, US manufacturing setup, and working capital needs.",
+          "url": "https://sqst.in/mVYTg"
+        },
+        {
+          "publishedAt": "2026-10-31T20:56:31",
+          "source": "CNBC TV 18",
+          "title": "Quality Power Q2 PAT surged 80.1% YoY to ₹63.4 crore, while revenue rose 34.1% to ₹294 crore. EBITDA increased 70.3% to ₹84 crore, while the consolidated order book reached approximately ₹2,010 crore.",
+          "url": "https://www.cnbctv18.com/market/earnings/quality-power-q2-results-revenue-rises-34-pat-jumps-80-to-rs63-crore-20024149.htm"
         }
       ],
       "dividends": [
@@ -315,19 +315,19 @@
       "notes": [
         {
           "heading": "Price",
-          "text": "Last is +140.15% from the 52-week low and −17.00% from the 52-week high."
+          "text": "Last is +153.68% from the 52-week low and −12.32% from the 52-week high."
         },
         {
           "heading": "Results",
-          "text": "In Jun '26, revenue is ₹256 crore and profit is ₹46 crore, a net margin of 17.8%. In Jun '25 those figures were ₹194 crore, ₹37 crore, and 19.1%. The latest full year, 2026, has revenue of ₹1,007 crore and profit of ₹182 crore. The year before, revenue was ₹392 crore and profit was ₹100 crore."
+          "text": "In Sep '26, revenue is ₹294 crore and profit is ₹64 crore, a net margin of 21.7%. In Sep '25 those figures were ₹219 crore, ₹35 crore, and 16.1%. The latest full year, 2026, has revenue of ₹1,007 crore and profit of ₹182 crore. The year before, revenue was ₹392 crore and profit was ₹100 crore."
         },
         {
           "heading": "Growth",
-          "text": "Trailing one-year revenue growth is 32.00%, three-year revenue CAGR is 54.00%, trailing one-year profit growth is 23.00%, three-year profit CAGR is 66.00%."
+          "text": "Trailing one-year revenue growth is 34.00%, three-year revenue CAGR is 54.00%, trailing one-year profit growth is 81.00%, three-year profit CAGR is 66.00%."
         },
         {
           "heading": "Valuation",
-          "text": "P/E is 56.79 and the industry P/E is 41.74. Dividend yield is 0.07%. Debt to equity is 0.07. ROE is 22.39%."
+          "text": "P/E is 50.92 and the industry P/E is 41.84. Dividend yield is 0.07%. Debt to equity is 0.07. ROE is 24.84%."
         },
         {
           "heading": "Shareholding",
@@ -335,7 +335,7 @@
         },
         {
           "heading": "Peers",
-          "text": "Groww lists 7 peers. P/E on that list runs from 24.51 (Inox Wind) to 146.87 (Schneider Electric Infrastructure). This company’s P/E is 56.79. The industry P/E is 41.74."
+          "text": "Groww lists 7 peers. P/E on that list runs from 25.50 (Inox Wind) to 149.70 (Schneider Electric Infrastructure). This company’s P/E is 50.92. The industry P/E is 41.84."
         },
         {
           "heading": "Dividend",
@@ -343,17 +343,21 @@
         },
         {
           "heading": "Calendar",
-          "text": "The latest results date on file is 31 Oct 2026, Result. 10 headlines are saved. The newest, from BSE on 28 Oct 2026, reads: Quality Power Electrical Equipments scheduled its Q2 FY27 earnings conference call on November 2, 2026, at 12:30 PM IST. The call will discuss unaudited financial results for the quarter and half-year ended September 30, 2026."
+          "text": "The latest results date on file is 31 Oct 2026, Result. 10 headlines are saved. The newest, from Livesquawk on 7 Nov 2026, reads: Quality Power Electrical Equipments highlighted manufacturing growth and capital-raising plans for expansion in its Q2 FY27 earnings call. The company reported progress on setting up new manufacturing plants in Sangli and Turkey."
         }
       ]
     }
   ],
-  "highlight": "red",
+  "firstPrint": {
+    "date": "2026-10-30",
+    "last": 1395.3
+  },
+  "highlight": "offwhite",
   "comment": null,
   "pe": {
-    "median": 68.66,
+    "median": 69.41,
     "high": 113.32,
-    "samples": 415,
-    "asOf": "2026-10-30"
+    "samples": 431,
+    "asOf": "2026-11-25"
   }
 }

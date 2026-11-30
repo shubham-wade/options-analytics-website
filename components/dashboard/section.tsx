@@ -1,7 +1,7 @@
 "use client";
 
 import { ChevronDown } from "lucide-react";
-import { useState, type ReactNode } from "react";
+import { useState, type CSSProperties, type ReactNode } from "react";
 import { Card, CardContent, CardHeader } from "@/components/ui/card";
 
 export function Section({
@@ -10,16 +10,20 @@ export function Section({
   aside,
   children,
   contentClassName,
+  className,
+  style,
 }: {
   title: ReactNode;
   defaultOpen?: boolean;
   aside?: ReactNode;
   children: ReactNode;
   contentClassName?: string;
+  className?: string;
+  style?: CSSProperties;
 }) {
   const [open, setOpen] = useState(defaultOpen);
   return (
-    <Card>
+    <Card className={className} style={style}>
       <CardHeader className="flex-row items-center justify-between gap-3">
         <button
           type="button"

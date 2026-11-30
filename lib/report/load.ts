@@ -1,9 +1,8 @@
 import "server-only";
 
-import { mkdir, readdir, readFile, writeFile } from "node:fs/promises";
-import path from "node:path";
 import { refreshFlowBook } from "@/lib/flows/book";
-import { isTradingDay } from "@/lib/flows/fii-dii";
+import { listJsonFiles, readJsonSoft, writeJson } from "@/lib/storage/json-file";
+import { flowBookFile, reportFile, reportsDir } from "@/lib/storage/paths";
 import { addCalendarDays } from "@/lib/pnl/daily";
 import {
   buildFuturesRead,
@@ -18,7 +17,7 @@ import {
   summarizeChain,
   vixPrint,
 } from "@/lib/report/parse";
-import { REPORT_RETRY_MS, latestReportDate, liveCaptureAllowed, pendingReportDates, reportReady, resolveReportDate } from "@/lib/report/sessions";
+import { REPORT_RETRY_MS, isReportSession, latestReportDate, liveCaptureAllowed, pendingReportDates, reportReady, resolveReportDate } from "@/lib/report/sessions";
 import type { MarketReport, SectorMove } from "@/lib/report/types";
 
 const HEADERS = {
@@ -65,12 +64,12 @@ async function runEnsure(now: Date): Promise<void> {
 
 export async function loadMarketReport(now = new Date(), refresh = false, requested: string | null = null): Promise<MarketReport> {
   const asOf = resolveReportDate(requested, latestReportDate(now));
-  const cachePath = path.join(process.cwd(), "data", "reports", `${asOf}.json`);
+  const cachePath = reportFile(asOf);
   const live = liveCaptureAllowed(now, asOf);
-  const cached = await readCache(cachePath);
+  const cached = await readJsonSoft<MarketReport>(cachePath);
   if (!refresh && cached?.asOf === asOf && keepCached(cached, live, now)) {
     const filled = applySavedCash(cached, await readCashEntries());
-    if (filled !== cached) await writeFile(cachePath, `${JSON.stringify(filled, null, 2)}\n`, "utf8");
+    if (filled !== cached) await writeJson(cachePath, filled);
     return filled;
   }
   if (asOf === latestReportDate(now)) {
@@ -89,8 +88,7 @@ export async function loadMarketReport(now = new Date(), refresh = false, reques
   const mode = report.contributors && report.chains.length > 0 ? "live" : live ? "live" : "archive";
   report.settled = reportReady(report, mode);
   report.lastAttemptAt = now.toISOString();
-  await mkdir(path.dirname(cachePath), { recursive: true });
-  await writeFile(cachePath, `${JSON.stringify(report, null, 2)}\n`, "utf8");
+  await writeJson(cachePath, report);
   return report;
 }
 
@@ -128,7 +126,7 @@ async function fetchMarketReport(asOf: string, live: boolean): Promise<MarketRep
   if (sectors.length === 0) gaps.push("Sector index changes were not in the NSE index feed.");
   const contributors = indexContributors(constituents);
   if (!contributors && live) gaps.push("NIFTY 50 stock weights and point contributions were not available.");
-  if (!live) gaps.push("NIFTY stock weights and the option chain are kept for the latest session. An older date uses the saved close, cash, and derivatives files.");
+  if (!live) gaps.push("NIFTY stock weights and the option chain come from the live board. This copy uses the archived close and derivatives files.");
 
   const todayBook = todayOi ? parseParticipantOi(todayOi) : null;
   const previousBook = previousOi ? parseParticipantOi(previousOi) : null;
@@ -206,7 +204,7 @@ function keepCached(cached: MarketReport, live: boolean, now: Date): boolean {
 
 async function savedReportDates(): Promise<string[]> {
   try {
-    const names = await readdir(path.join(process.cwd(), "data", "reports"));
+    const names = await listJsonFiles(reportsDir());
     return names.filter((name) => /^\d{4}-\d{2}-\d{2}\.json$/.test(name)).map((name) => name.slice(0, 10));
   } catch {
     return [];
@@ -215,7 +213,7 @@ async function savedReportDates(): Promise<string[]> {
 
 function previousTradingDay(iso: string): string {
   let date = addCalendarDays(iso, -1);
-  while (!isTradingDay(date)) date = addCalendarDays(date, -1);
+  while (!isReportSession(date)) date = addCalendarDays(date, -1);
   return date;
 }
 
@@ -269,13 +267,8 @@ function parseVolatility(csv: string | null): MarketReportVolatility {
 type MarketReportVolatility = { daily: number | null; note: string } | null;
 
 async function readCashEntries(): Promise<Record<string, { fii: number; dii: number }>> {
-  try {
-    const raw = await readFile(path.join(process.cwd(), "lib", "flows", "fii-dii.json"), "utf8");
-    const parsed = JSON.parse(raw) as { entries?: Record<string, { fii: number; dii: number }> };
-    return parsed.entries ?? {};
-  } catch {
-    return {};
-  }
+  const parsed = await readJsonSoft<{ entries?: Record<string, { fii: number; dii: number }> }>(flowBookFile());
+  return parsed?.entries ?? {};
 }
 
 async function readJson(url: string): Promise<unknown> {
@@ -295,13 +288,4 @@ function numberField(value: unknown): number | null {
   if (typeof value !== "string") return null;
   const parsed = Number(value);
   return Number.isFinite(parsed) ? parsed : null;
-}
-
-async function readCache(file: string): Promise<import("@/lib/report/types").MarketReport | null> {
-  try {
-    const raw = await readFile(file, "utf8");
-    return JSON.parse(raw) as import("@/lib/report/types").MarketReport;
-  } catch {
-    return null;
-  }
 }

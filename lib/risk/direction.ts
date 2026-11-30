@@ -86,3 +86,10 @@ function withShares(base: DirectionMix, bullishShare: number, basis: "delta" | "
     basis,
   };
 }
+
+/** The side shown on the bar, once that side is past 60. Exactly 60 stays unmarked. */
+export function directionTilt(bullishPercent: number | null, bearishPercent: number | null): "bullish" | "bearish" | null {
+  if ((bullishPercent ?? 0) > 60) return "bullish";
+  if ((bearishPercent ?? 0) > 60) return "bearish";
+  return null;
+}

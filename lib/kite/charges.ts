@@ -1,4 +1,4 @@
-import { isCompleteOrder, type PublicPendingOrder } from "@/lib/kite/orders";
+import { isExecutedFill, type PublicPendingOrder } from "@/lib/kite/orders";
 import type { VirtualContractParam } from "kiteconnect";
 
 interface ChargeClient {
@@ -34,7 +34,7 @@ function cacheBucket(): Map<string, ChargeCache> {
 export function chargeRequests(orders: PublicPendingOrder[]): VirtualContractParam[] {
   const requests: VirtualContractParam[] = [];
   for (const order of orders) {
-    if (!isCompleteOrder(order)) continue;
+    if (!isExecutedFill(order)) continue;
     const variety = order.variety.toLowerCase();
     const product = order.product.toUpperCase();
     const side = order.side.toUpperCase();
@@ -80,7 +80,7 @@ export function applyChargeTotals(orders: PublicPendingOrder[], totals: Record<s
 
 export function summarizeCharges(orders: PublicPendingOrder[] | null): ChargeSummary {
   if (!orders) return { total: null, complete: false, count: 0 };
-  const completed = orders.filter(isCompleteOrder);
+  const completed = orders.filter(isExecutedFill);
   if (completed.length === 0) return { total: 0, complete: true, count: 0 };
   const known = completed.filter((order) => order.charges != null);
   if (known.length === 0) return { total: null, complete: false, count: completed.length };

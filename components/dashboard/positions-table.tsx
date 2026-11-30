@@ -6,10 +6,13 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Switch } from "@/components/ui/switch";
-import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow, TableCaption } from "@/components/ui/table";
+import { Table, TableBody, TableCaption, TableCell, TableFooter, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { formatInr, formatNumber, formatPercentPoints, pnlClass } from "@/lib/format";
 import { alignPrice, needsLimitPrice, parseOrderCommand, positionOrderIntent, quantityFitsLot } from "@/lib/kite/order-actions";
+import { openBookKey, openBookMatches, openPositionBooks, type OpenPositionBook } from "@/lib/kite/order-pnl";
+import type { PublicPendingOrder } from "@/lib/kite/orders";
 import type { PublicPortfolio, PublicPosition } from "@/lib/kite/portfolio";
+import { heldQuantityPnl, sumNullable } from "@/lib/pricing/pnl";
 import type { PositionGreeks } from "@/lib/scenario/engine";
 import { isNseRegularSession } from "@/lib/time";
 import type { QuoteQuality } from "@/lib/kite/types";
@@ -50,20 +53,48 @@ function limitPrice(position: PublicPosition): string {
   return String(alignPrice(price, position.tickSize ?? 0.05));
 }
 
+function markPrice(position: PublicPosition): number | null {
+  return position.quote.ltp ?? position.brokerLastPrice;
+}
+
+function heldFromAverage(position: PublicPosition, averagePrice: number | null): number | null {
+  return heldQuantityPnl({
+    quantity: position.quantity,
+    multiplier: position.multiplier,
+    averagePrice,
+    markPrice: markPrice(position),
+  });
+}
+
+function heldRow(
+  position: PublicPosition,
+  openBooks: Map<string, OpenPositionBook | null> | null,
+): { average: number | null; pnl: number | null } {
+  if (position.quantity === 0) return { average: position.averagePrice, pnl: null };
+  if (!openBooks) return { average: position.averagePrice, pnl: heldFromAverage(position, position.averagePrice) };
+  const book = openBooks.get(openBookKey(position.exchange, position.tradingSymbol, position.product));
+  if (!openBookMatches(book, position.quantity)) return { average: null, pnl: null };
+  return { average: book.price, pnl: heldFromAverage(position, book.price) };
+}
+
 export function PositionsTable({
   portfolio,
+  orders,
   greeks,
   excludedIds,
   onToggleExcluded,
   onPlaced,
 }: {
   portfolio: PublicPortfolio;
+  /** Null while today's orders are still loading. Held P&L then uses the broker average. */
+  orders: PublicPendingOrder[] | null;
   greeks: PositionGreeks[];
   excludedIds: string[];
   onToggleExcluded: (id: string) => void;
   onPlaced?: () => void;
 }) {
   const byId = new Map(greeks.map((row) => [row.id, row]));
+  const openBooks = orders ? openPositionBooks(orders, portfolio.carries) : null;
   const excluded = new Set(excludedIds);
   const [draft, setDraft] = useState<TradeDraft | null>(null);
   const [busy, setBusy] = useState(false);
@@ -150,14 +181,16 @@ export function PositionsTable({
     );
   }
 
+  const heldRows = portfolio.positions.map((position) => heldRow(position, openBooks));
+  const heldTotal = sumNullable(heldRows.map((row) => row.pnl));
+
   return (
     <div className="space-y-3">
       {message ? <p className="text-sm text-rose-700 dark:text-rose-400">{message}</p> : null}
       {sent ? <p className="text-sm text-emerald-700 dark:text-emerald-400">{sent}</p> : null}
     <Table>
       <TableCaption>
-        Quantity is the signed net quantity from Kite, already in option units. Lot size is not applied again. Greeks
-        are model values, not broker fields. Exit closes the position. Add increases it by one lot. Neither is sent until you confirm. Turning off “In model” leaves that contract out of the scenario only.
+        Held P&L is the quantity still open, marked from the price of the lots that are still open. A trade that was closed and opened again uses only the new fills. Profit already booked on quantity that was exited is not in that figure. Broker net still includes it. Quantity is the signed net quantity from Kite, already in option units. Greeks are model values, not broker fields.
       </TableCaption>
       <TableHeader>
         <TableRow>
@@ -172,15 +205,17 @@ export function PositionsTable({
           <TableHead className="text-right">Gamma</TableHead>
           <TableHead className="text-right">Theta/day</TableHead>
           <TableHead className="text-right">Vega</TableHead>
-          <TableHead className="text-right">Day P&L</TableHead>
+          <TableHead className="text-right">Held P&L</TableHead>
           <TableHead className="text-right">Broker uPnL</TableHead>
           <TableHead className="text-right">Broker net</TableHead>
           <TableHead>In model</TableHead>
         </TableRow>
       </TableHeader>
       <TableBody>
-        {portfolio.positions.map((position) => {
+        {portfolio.positions.map((position, index) => {
           const greek = byId.get(position.id);
+          const held = heldRows[index]?.pnl ?? null;
+          const average = heldRows[index]?.average ?? null;
           return (
             <Fragment key={position.id}>
             <TableRow className={excluded.has(position.id) ? "opacity-50" : undefined}>
@@ -205,7 +240,7 @@ export function PositionsTable({
               </TableCell>
               <TableCell className="text-right font-mono tabular">{formatNumber(position.quantity, 0)}</TableCell>
               <TableCell>{position.product}</TableCell>
-              <TableCell className="text-right font-mono tabular">{formatNumber(position.averagePrice)}</TableCell>
+              <TableCell className="text-right font-mono tabular">{formatNumber(average)}</TableCell>
               <TableCell className="text-right font-mono tabular">{formatNumber(position.quote.ltp ?? position.brokerLastPrice)}</TableCell>
               <TableCell className="text-right font-mono tabular">{formatPercentPoints(greek?.iv)}</TableCell>
               <TableCell className="text-right font-mono tabular">{formatNumber(greek?.delta, 2)}</TableCell>
@@ -214,8 +249,8 @@ export function PositionsTable({
                 {formatNumber(greek?.thetaPerDay)}
               </TableCell>
               <TableCell className="text-right font-mono tabular">{formatNumber(greek?.vegaPerPoint)}</TableCell>
-              <TableCell className={`text-right font-mono tabular ${pnlClass(position.brokerDayPnl)}`}>
-                {formatInr(position.brokerDayPnl)}
+              <TableCell className={`text-right font-mono tabular ${pnlClass(held)}`}>
+                {formatInr(held)}
               </TableCell>
               <TableCell className={`text-right font-mono tabular ${pnlClass(position.brokerUnrealised)}`}>
                 {formatInr(position.brokerUnrealised)}
@@ -286,6 +321,16 @@ export function PositionsTable({
           );
         })}
       </TableBody>
+      <TableFooter>
+        <TableRow>
+          <TableCell colSpan={11}>Held on the open quantity</TableCell>
+          <TableCell className={`text-right font-mono tabular ${pnlClass(heldTotal.total)}`}>
+            {formatInr(heldTotal.total)}
+            {heldTotal.complete ? "" : " partial"}
+          </TableCell>
+          <TableCell colSpan={3} />
+        </TableRow>
+      </TableFooter>
     </Table>
     </div>
   );

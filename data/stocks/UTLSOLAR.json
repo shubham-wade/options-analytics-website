@@ -7,32 +7,32 @@
   "searchId": "fujiyama-power-systems-ltd",
   "snapshots": [
     {
-      "date": "2026-10-30",
-      "savedAt": "2026-10-30T18:17:07.358Z",
+      "date": "2026-11-25",
+      "savedAt": "2026-11-25T11:52:07.425Z",
       "price": {
-        "last": 365.2,
-        "change": -15.7,
-        "changePercent": -4.12,
-        "open": 383.2,
-        "high": 383.2,
-        "low": 361,
-        "previousClose": 380.9,
-        "volume": 134904,
-        "average": 367.99,
-        "averageSource": "bars",
+        "last": 276.35,
+        "change": 0,
+        "changePercent": 0,
+        "open": 294,
+        "high": 303.95,
+        "low": 274.6,
+        "previousClose": 295.2,
+        "volume": 359655,
+        "average": 281.66,
+        "averageSource": "kite",
         "yearHigh": 494.25,
         "yearLow": 172,
-        "source": "groww"
+        "source": "kite"
       },
       "fundamentals": {
-        "marketCapCrore": 11706,
-        "pe": 39.76,
-        "industryPe": 52.37,
-        "eps": 9.58,
-        "pb": 9.2,
-        "roe": 23.88,
-        "debtToEquity": 0.41,
-        "bookValue": 41.4,
+        "marketCapCrore": 9072,
+        "pe": 24.91,
+        "industryPe": 52.74,
+        "eps": 11.85,
+        "pb": 6.19,
+        "roe": 33.29,
+        "debtToEquity": 0.63,
+        "bookValue": 47.7,
         "dividendYield": 0,
         "faceValue": 1
       },
@@ -120,11 +120,6 @@
       ],
       "quarters": [
         {
-          "quarter": "Jun '25",
-          "revenue": 597.79,
-          "profit": 67.59
-        },
-        {
           "quarter": "Sep '25",
           "revenue": 569.77,
           "profit": 62.9
@@ -143,6 +138,11 @@
           "quarter": "Jun '26",
           "revenue": 1348.04,
           "profit": 57.8
+        },
+        {
+          "quarter": "Sep '26",
+          "revenue": 1308.89,
+          "profit": 132.86
         }
       ],
       "accounts": "standalone",
@@ -151,63 +151,99 @@
         "businessSummary": "Fujiyama Power Systems Limited manufactures power backup solutions, including UPS systems, inverters, and solar products."
       },
       "growth": {
-        "revenueOneYear": null,
+        "revenueOneYear": 119,
         "revenueThreeYear": 59,
-        "profitOneYear": null,
+        "profitOneYear": 97,
         "profitThreeYear": 132
       },
       "peers": [
         {
           "symbol": "AMBER",
           "name": "Amber Enterprises India",
-          "marketCapCrore": 21989.45,
-          "pe": 177.94,
-          "pb": 5.03
+          "marketCapCrore": 24116.45,
+          "pe": 269.85,
+          "pb": 5.52
         },
         {
           "symbol": "EMMVEE",
           "name": "Emmvee Photovoltaic Power",
-          "marketCapCrore": 16882.83,
-          "pe": 11.9,
-          "pb": 3.85
+          "marketCapCrore": 18073.67,
+          "pe": 12.74,
+          "pb": 4.12
         },
         {
           "symbol": "PGEL",
           "name": "PG Electroplast",
-          "marketCapCrore": 15398.86,
-          "pe": 71.03,
-          "pb": 4.89
+          "marketCapCrore": 16745.18,
+          "pe": 77.24,
+          "pb": 5.32
         },
         {
           "symbol": "CROMPTON",
           "name": "Crompton Greaves Consumer Electricals",
-          "marketCapCrore": 12884.74,
+          "marketCapCrore": 14108.17,
           "pe": null,
-          "pb": 4.25
+          "pb": 4.65
         },
         {
           "symbol": "VGUARD",
           "name": "V-Guard Industries",
-          "marketCapCrore": 12458.63,
-          "pe": 30.3,
-          "pb": 4.86
+          "marketCapCrore": 12992.15,
+          "pe": 31.59,
+          "pb": 5.07
         },
         {
           "symbol": "WHIRLPOOL",
           "name": "Whirlpool Of India",
-          "marketCapCrore": 10449.8,
-          "pe": 41.45,
-          "pb": 2.51
+          "marketCapCrore": 10243.63,
+          "pe": 43.53,
+          "pb": 2.43
         },
         {
-          "symbol": "TTKPRESTIG",
-          "name": "TTK Prestige",
-          "marketCapCrore": 7215.39,
-          "pe": 37.98,
-          "pb": 3.65
+          "symbol": "EUREKAFORB",
+          "name": "Eureka Forbes",
+          "marketCapCrore": 7300.42,
+          "pe": 38.02,
+          "pb": 1.54
         }
       ],
       "news": [
+        {
+          "publishedAt": "2026-11-20T18:06:55",
+          "source": "BSE",
+          "title": "Fujiyama Power Systems management will attend analyst and institutional investor meetings from November 25 to December 8, 2026. The meetings will be held across Mumbai, Chennai, and Singapore through physical and virtual interactions.",
+          "url": "https://www.bseindia.com/stockinfo/AnnPdfOpen.aspx?Pname=8c885fc0-aa22-4e11-9adc-0d4b9d7e8b90.pdf"
+        },
+        {
+          "publishedAt": "2026-11-11T10:08:08",
+          "source": "ScoutQuest",
+          "title": "Motilal Oswal reiterates Buy on Fujiyama Power Systems with a target price of INR 500, CMP at 357. Expects FY26-28 revenue, EBITDA, and PAT CAGR of 57%, 57%, and 59%, led by strong volume growth.",
+          "url": "https://sqst.in/2Pixf"
+        },
+        {
+          "publishedAt": "2026-11-11T09:13:00",
+          "source": "Livesquawk",
+          "title": "Fujiyama Power will update its guidance post-Q3 results, citing evolving market conditions. The revision is driven by ALMM 2 implementation, DCR cell shortages, and awaited PM Surya Ghar 2.0 details.",
+          "url": null
+        },
+        {
+          "publishedAt": "2026-11-11T09:12:19",
+          "source": "Livesquawk",
+          "title": "Fujiyama Power expects sustainable EBITDA margins of 18% to 19%, consistent with previous guidance. The company evaluates ingot wafers ahead of ALMM List 3 (June 2028) and advanced batteries like sodium-ion.",
+          "url": null
+        },
+        {
+          "publishedAt": "2026-11-05T18:57:04",
+          "source": "Livesquawk",
+          "title": "UTL Solar reported Q2 EBITDA of 2.3B rupees, up from 1.1B rupees year-on-year. Q2 EBITDA margin contracted to 17.1% compared to 18.2% in the previous year.",
+          "url": null
+        },
+        {
+          "publishedAt": "2026-11-02T18:08:51",
+          "source": "BSE",
+          "title": "Fujiyama Power Systems' board will meet on November 05, 2026, to consider and approve Q2 financial results. The trading window for designated persons will remain closed until November 07, 2026, reopening on November 08.",
+          "url": "https://www.bseindia.com/stockinfo/AnnPdfOpen.aspx?Pname=9c6f88ea-765e-4db7-b25e-f68c614a2fe3.pdf"
+        },
         {
           "publishedAt": "2026-10-21T18:07:43",
           "source": "ScoutQuest",
@@ -231,46 +267,14 @@
           "source": "ScoutQuest",
           "title": "Fujiyama Power Systems approved raising up to Rs 1,200 crore via QIP to meet minimum public shareholding requirements. The company allotted 4,11,587 shares under ESOP 2023 at Rs 398.4 each, raising paid-up capital to Rs 30.8 crore.",
           "url": "https://sqst.in/UAhLG"
-        },
-        {
-          "publishedAt": "2026-10-14T15:38:34",
-          "source": "ScoutQuest",
-          "title": "Fujiyama Power Systems and its executives paid a total penalty of INR 9,00,000 in a BIS seizure case. Seized goods worth INR 2.6 crores will be released, with no material impact on company financials or operations.",
-          "url": "https://sqst.in/Cbk5L"
-        },
-        {
-          "publishedAt": "2026-10-12T16:55:44",
-          "source": "BSE",
-          "title": "Fujiyama Power Systems' Board will meet on October 15, 2026, to consider and approve a fund-raising proposal. The capital raise aims to meet minimum public shareholding requirements via equity issuance, including a potential QIP.",
-          "url": "https://www.bseindia.com/stockinfo/AnnPdfOpen.aspx?Pname=bfb4003d-9e1c-4dde-b0e7-0485c300cdf2.pdf"
-        },
-        {
-          "publishedAt": "2026-09-23T18:07:13",
-          "source": "BSE",
-          "title": "Fujiyama Power Systems Ltd announces Analyst/Investor meetings from Sept 28 to Oct 2, 2026 in Singapore. No sensitive information will be shared; details available at utlsolarfujiyama.com/investor-relations.",
-          "url": "https://www.bseindia.com/stockinfo/AnnPdfOpen.aspx?Pname=a0955f63-081a-40da-863a-c4bfd46a305e.pdf"
-        },
-        {
-          "publishedAt": "2026-09-04T17:35:36",
-          "source": "BSE",
-          "title": "Fujiyama Power Systems invests Rs. 5.0 cr in ZEPL via 833 CCDs for backward integration. ZEPL manufactures solar panel components; acquisition aims to enhance value chain synergies.",
-          "url": "https://www.bseindia.com/stockinfo/AnnPdfOpen.aspx?Pname=ba583d8c-2389-4ad2-873d-81986474aec3.pdf"
-        },
-        {
-          "publishedAt": "2026-09-02T17:15:00",
-          "source": "BSE",
-          "title": "Fujiyama Power Systems Ltd's 9th AGM is scheduled for Sep 25, 2026 at 4:30 PM via VC/OAVM. Key agenda includes adoption of financial statements, director reappointment, and auditor appointments.",
-          "url": "https://www.bseindia.com/stockinfo/AnnPdfOpen.aspx?Pname=e0521477-165e-42b9-8e5c-acf08950443e.pdf"
-        },
-        {
-          "publishedAt": "2026-08-24T19:50:19",
-          "source": "ScoutQuest",
-          "title": "Fujiyama Power Systems approved director rotation flexibility and re-appointed Mr. Sunil Kumar as director. Board approved ₹5 crore lithium battery capacity hike at Ratlam and ₹20 crore tubular facility at Hathras.",
-          "url": "https://sqst.in/SHSWe"
         }
       ],
       "dividends": [],
       "results": [
+        {
+          "date": "2026-11-05",
+          "title": "Quarterly Result"
+        },
         {
           "date": "2026-08-13",
           "title": "Quarterly Result"
@@ -291,19 +295,19 @@
       "notes": [
         {
           "heading": "Price",
-          "text": "Last is +112.33% from the 52-week low and −26.11% from the 52-week high."
+          "text": "Last is +60.67% from the 52-week low and −44.09% from the 52-week high."
         },
         {
           "heading": "Results",
-          "text": "In Jun '26, revenue is ₹1,348 crore and profit is ₹58 crore, a net margin of 4.3%. In Jun '25 those figures were ₹598 crore, ₹68 crore, and 11.3%. The latest full year, 2026, has revenue of ₹2,660 crore and profit of ₹304 crore. The year before, revenue was ₹1,550 crore and profit was ₹156 crore."
+          "text": "In Sep '26, revenue is ₹1,309 crore and profit is ₹133 crore, a net margin of 10.2%. In Sep '25 those figures were ₹570 crore, ₹63 crore, and 11.0%. The latest full year, 2026, has revenue of ₹2,660 crore and profit of ₹304 crore. The year before, revenue was ₹1,550 crore and profit was ₹156 crore."
         },
         {
           "heading": "Growth",
-          "text": "Three-year revenue CAGR is 59.00%, three-year profit CAGR is 132.00%."
+          "text": "Trailing one-year revenue growth is 119.00%, three-year revenue CAGR is 59.00%, trailing one-year profit growth is 97.00%, three-year profit CAGR is 132.00%."
         },
         {
           "heading": "Valuation",
-          "text": "P/E is 39.76 and the industry P/E is 52.37. Dividend yield is 0.00%. Debt to equity is 0.41. ROE is 23.88%."
+          "text": "P/E is 24.91 and the industry P/E is 52.74. Dividend yield is 0.00%. Debt to equity is 0.63. ROE is 33.29%."
         },
         {
           "heading": "Shareholding",
@@ -311,16 +315,25 @@
         },
         {
           "heading": "Peers",
-          "text": "Groww lists 7 peers. P/E on that list runs from 11.90 (Emmvee Photovoltaic Power) to 177.94 (Amber Enterprises India). This company’s P/E is 39.76. The industry P/E is 52.37."
+          "text": "Groww lists 7 peers. P/E on that list runs from 12.74 (Emmvee Photovoltaic Power) to 269.85 (Amber Enterprises India). This company’s P/E is 24.91. The industry P/E is 52.74."
         },
         {
           "heading": "Calendar",
-          "text": "The latest results date on file is 13 Aug 2026, a quarterly result. 10 headlines are saved. The newest, from ScoutQuest on 21 Oct 2026, reads: Fujiyama Power Systems received machinery for its announced 1.2 GW DCR solar cell plant in Ratlam, Madhya Pradesh. China's proposed export curbs will not impact capex or timeline, with commissioning on track for Q1 FY2027-28."
+          "text": "The latest results date on file is 5 Nov 2026, a quarterly result. 10 headlines are saved. The newest, from BSE on 20 Nov 2026, reads: Fujiyama Power Systems management will attend analyst and institutional investor meetings from November 25 to December 8, 2026. The meetings will be held across Mumbai, Chennai, and Singapore through physical and virtual interactions."
         }
       ]
     }
   ],
-  "highlight": "red",
+  "firstPrint": {
+    "date": "2026-10-30",
+    "last": 365.2
+  },
+  "highlight": "offwhite",
   "comment": null,
-  "pe": null
+  "pe": {
+    "median": 32.16,
+    "high": 48.83,
+    "samples": 161,
+    "asOf": "2026-11-25"
+  }
 }

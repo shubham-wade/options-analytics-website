@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { NSE_HOLIDAYS, SEEDED_DAILY_PNL, buildDailySeries, progressSummary, signedProgressSeries } from "@/lib/pnl/daily";
+import { CAPITAL_BASE_LAKH, NSE_HOLIDAYS, SEEDED_DAILY_PNL, buildDailySeries, progressSummary, signedProgressSeries } from "@/lib/pnl/daily";
 
 describe("daily P&L season", () => {
   const series = buildDailySeries(SEEDED_DAILY_PNL);
@@ -33,11 +33,37 @@ describe("daily P&L season", () => {
     expect(series.find((point) => point.date === "2026-10-28")?.pnl).toBe(-20.5);
     expect(series.find((point) => point.date === "2026-10-29")?.pnl).toBe(-19.65);
     expect(series.find((point) => point.date === "2026-10-30")?.pnl).toBe(-19.65);
+    expect(series.find((point) => point.date === "2026-11-02")?.pnl).toBe(-19.91);
+    expect(series.find((point) => point.date === "2026-11-03")?.pnl).toBe(-20.08);
+    expect(series.find((point) => point.date === "2026-11-04")?.pnl).toBe(-20.33);
+    expect(series.find((point) => point.date === "2026-11-05")?.pnl).toBe(-21.59);
+    expect(series.find((point) => point.date === "2026-11-06")?.pnl).toBe(-23.1);
+    expect(series.find((point) => point.date === "2026-11-08")?.pnl).toBe(-23.38);
+    expect(series.some((point) => point.date === "2026-11-07")).toBe(false);
+    expect(series.find((point) => point.date === "2026-11-09")?.pnl).toBe(-23.01);
+    expect(series.some((point) => point.date === "2026-11-10")).toBe(false);
+    expect(series.find((point) => point.date === "2026-11-11")?.pnl).toBe(-23.47);
+    expect(series.find((point) => point.date === "2026-11-12")?.pnl).toBe(-23);
+    expect(series.find((point) => point.date === "2026-11-13")?.pnl).toBe(-22.79);
+    expect(series.some((point) => point.date === "2026-11-14" || point.date === "2026-11-15")).toBe(false);
+    expect(series.find((point) => point.date === "2026-11-16")?.pnl).toBe(-22.5);
+    expect(series.find((point) => point.date === "2026-11-17")?.pnl).toBe(-22.23);
+    expect(series.find((point) => point.date === "2026-11-18")?.pnl).toBe(-22.4);
+    expect(series.find((point) => point.date === "2026-11-19")?.pnl).toBe(-22.07);
+    expect(series.find((point) => point.date === "2026-11-20")?.pnl).toBe(-22.88);
+    expect(series.some((point) => point.date === "2026-11-21" || point.date === "2026-11-22")).toBe(false);
+    expect(series.find((point) => point.date === "2026-11-23")?.pnl).toBe(-24.84);
+    expect(series.some((point) => point.date === "2026-11-24")).toBe(false);
+    expect(series.find((point) => point.date === "2026-11-25")?.pnl).toBe(-22.36);
+    expect(series.find((point) => point.date === "2026-11-26")?.pnl).toBe(-21.92);
+    expect(series.find((point) => point.date === "2026-11-27")?.pnl).toBe(-22.34);
+    expect(series.some((point) => point.date === "2026-11-28" || point.date === "2026-11-29")).toBe(false);
+    expect(series.find((point) => point.date === "2026-11-30")?.pnl).toBe(-21.67);
     const progress = progressSummary(series);
-    expect(progress.latest).toBe(-19.65);
-    expect(progress.asOf).toBe("2026-10-30");
-    expect(progress.change).toBeCloseTo(1.3);
-    expect(progress.count).toBe(20);
+    expect(progress.latest).toBe(-21.67);
+    expect(progress.asOf).toBe("2026-11-30");
+    expect(progress.change).toBeCloseTo(-0.72);
+    expect(progress.count).toBe(40);
   });
 
   it("keeps losses on the red series and gains on the green series", () => {
@@ -50,7 +76,7 @@ describe("daily P&L season", () => {
       { date: "2026-10-21", pnl: 4 },
     ]);
     expect(crossed.filter((point) => point.crossing)).toEqual([
-      { x: 1 / 3, date: "2026-10-19", pnl: 0, loss: 0, gain: 0, crossing: true },
+      { x: 1 / 3, date: "2026-10-19", pnl: 0, loss: 0, gain: 0, capital: null, adjustment: null, crossing: true },
     ]);
     const gapped = signedProgressSeries([
       { date: "2026-10-19", pnl: -2 },
@@ -58,5 +84,70 @@ describe("daily P&L season", () => {
       { date: "2026-10-21", pnl: 4 },
     ]);
     expect(gapped.some((point) => point.crossing)).toBe(false);
+  });
+
+  it("moves capital by the P&L change since 2 Nov, including earlier days", () => {
+    const signed = signedProgressSeries(series);
+    const october1 = signed.find((point) => point.date === "2026-10-01" && !point.crossing);
+    const november2 = signed.find((point) => point.date === "2026-11-02" && !point.crossing);
+    const november3 = signed.find((point) => point.date === "2026-11-03" && !point.crossing);
+    const november6 = signed.find((point) => point.date === "2026-11-06" && !point.crossing);
+    const november8 = signed.find((point) => point.date === "2026-11-08" && !point.crossing);
+    const november9 = signed.find((point) => point.date === "2026-11-09" && !point.crossing);
+    const november11 = signed.find((point) => point.date === "2026-11-11" && !point.crossing);
+    const november12 = signed.find((point) => point.date === "2026-11-12" && !point.crossing);
+    const november13 = signed.find((point) => point.date === "2026-11-13" && !point.crossing);
+    const november16 = signed.find((point) => point.date === "2026-11-16" && !point.crossing);
+    const november17 = signed.find((point) => point.date === "2026-11-17" && !point.crossing);
+    const november18 = signed.find((point) => point.date === "2026-11-18" && !point.crossing);
+    const november19 = signed.find((point) => point.date === "2026-11-19" && !point.crossing);
+    const november20 = signed.find((point) => point.date === "2026-11-20" && !point.crossing);
+    const november23 = signed.find((point) => point.date === "2026-11-23" && !point.crossing);
+    const november25 = signed.find((point) => point.date === "2026-11-25" && !point.crossing);
+    const november26 = signed.find((point) => point.date === "2026-11-26" && !point.crossing);
+    const november27 = signed.find((point) => point.date === "2026-11-27" && !point.crossing);
+    const november30 = signed.find((point) => point.date === "2026-11-30" && !point.crossing);
+    expect(october1?.capital).toBeCloseTo(74.61, 2);
+    expect(november2?.capital).toBe(CAPITAL_BASE_LAKH);
+    expect(november3?.capital).toBeCloseTo(75.48, 2);
+    expect(november6?.capital).toBeCloseTo(72.46, 2);
+    expect(november8?.capital).toBeCloseTo(72.18, 2);
+    expect(november9?.capital).toBeCloseTo(72.05, 2);
+    expect(november11?.capital).toBeCloseTo(71.59, 2);
+    expect(november12?.capital).toBeCloseTo(72.06, 2);
+    expect(november13?.capital).toBeCloseTo(72.27, 2);
+    expect(november16?.capital).toBeCloseTo(72.56, 2);
+    expect(november17?.capital).toBeCloseTo(72.83, 2);
+    expect(november18?.capital).toBeCloseTo(72.66, 2);
+    expect(november19?.capital).toBeCloseTo(72.99, 2);
+    expect(november20?.capital).toBeCloseTo(72.18, 2);
+    expect(november23?.capital).toBeCloseTo(70.22, 2);
+    expect(november25?.capital).toBeCloseTo(72.7, 2);
+    expect(november26?.capital).toBeCloseTo(73.14, 2);
+    expect(november27?.capital).toBeCloseTo(72.72, 2);
+    expect(november30?.capital).toBeCloseTo(73.39, 2);
+    expect(november9?.adjustment).toBe(-0.5);
+    expect(november25?.adjustment).toBeNull();
+    expect(november26?.adjustment).toBeNull();
+    expect(november27?.adjustment).toBeNull();
+    expect(november30?.adjustment).toBeNull();
+    expect(november8?.adjustment).toBeNull();
+  });
+
+  it("keeps a capital removal in the total and still applies the next P&L change", () => {
+    const signed = signedProgressSeries(
+      [
+        { date: "2026-11-02", pnl: -19.91 },
+        { date: "2026-11-06", pnl: -23.8 },
+        { date: "2026-11-09", pnl: -24.3 },
+        { date: "2026-11-10", pnl: -24.5 },
+      ],
+      { "2026-11-09": -1 },
+    );
+    expect(signed.find((point) => point.date === "2026-11-06")?.capital).toBeCloseTo(71.76, 2);
+    expect(signed.find((point) => point.date === "2026-11-09")?.capital).toBeCloseTo(70.26, 2);
+    expect(signed.find((point) => point.date === "2026-11-09")?.adjustment).toBe(-1);
+    expect(signed.find((point) => point.date === "2026-11-10")?.capital).toBeCloseTo(70.06, 2);
+    expect(signed.find((point) => point.date === "2026-11-10")?.adjustment).toBeNull();
   });
 });

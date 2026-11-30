@@ -1,6 +1,7 @@
+import { type CSSProperties } from "react";
 import { Section } from "@/components/dashboard/section";
 import { formatNumber } from "@/lib/format";
-import { directionMix, type DirectionPosition } from "@/lib/risk/direction";
+import { directionMix, directionTilt, type DirectionPosition } from "@/lib/risk/direction";
 import type { PositionGreeks } from "@/lib/scenario/engine";
 
 export function DirectionMix({
@@ -25,9 +26,29 @@ export function DirectionMix({
         : "text-muted-foreground";
   const bullishWidth = `${(mix.bullishShare ?? 0) * 100}%`;
   const bearishWidth = `${(1 - (mix.bullishShare ?? 0)) * 100}%`;
+  const tilt = directionTilt(mix.bullishPercent, mix.bearishPercent);
+  const tiltStyle: CSSProperties | undefined = tilt
+    ? { ["--nrl-mix" as string]: tilt === "bullish" ? "#34d399" : "#fb7185" }
+    : undefined;
 
   return (
-    <Section title="Directional mix" aside={<p className={`text-sm font-medium ${stanceClass}`}>{stance}</p>}>
+    <Section
+      title="Directional mix"
+      className={tilt ? "nrl-mix-tilt" : undefined}
+      style={tiltStyle}
+      aside={
+        <p className="flex items-center gap-2">
+          {tilt ? (
+            <span
+              className={`nrl-mix-tag rounded-full px-2 py-0.5 text-xs font-medium ${tilt === "bullish" ? "bg-emerald-500/20 text-emerald-800 dark:text-emerald-200" : "bg-rose-500/20 text-rose-800 dark:text-rose-200"}`}
+            >
+              Above 60%
+            </span>
+          ) : null}
+          <span className={`text-sm font-medium ${stanceClass}`}>{stance}</span>
+        </p>
+      }
+    >
         <div
           className="flex h-3 overflow-hidden rounded-full bg-muted"
           role="img"

@@ -128,16 +128,30 @@ export interface StockChange {
   text: string;
 }
 
-/** User highlight on a saved file. Green to red. Not a buy or sell call. */
-export const STOCK_HIGHLIGHTS = ["green", "lime", "amber", "orange", "red"] as const;
+/** Sort order on the list. Off-white is fifth. Red stays last for a later rejected mark. Not a buy or sell call. */
+export const STOCK_HIGHLIGHTS = ["green", "lime", "amber", "orange", "offwhite", "red"] as const;
 export type StockHighlight = (typeof STOCK_HIGHLIGHTS)[number];
+/** Click order. Off-white is the resting colour. The next click is green, and red is the last stop. */
+export const HIGHLIGHT_CYCLE = ["offwhite", "green", "lime", "amber", "orange", "red"] as const;
+export const DEFAULT_HIGHLIGHT: StockHighlight = "offwhite";
 export const HIGHLIGHT_HEX: Record<StockHighlight, string> = {
   green: "#10b981",
   lime: "#a3e635",
   amber: "#fbbf24",
   orange: "#f97316",
+  offwhite: "#f3efe6",
   red: "#f43f5e",
 };
+
+/** Owner scores for the three qualitative points. Kept across snapshot saves. Not a buy or sell call. */
+export const QUALITATIVE_IDS = ["business", "management", "concall"] as const;
+export type QualitativeId = (typeof QUALITATIVE_IDS)[number];
+
+export interface QualitativeMark {
+  /** 0 to 10. Null leaves the point out of the combined score. */
+  score: number | null;
+  note: string;
+}
 
 /** Trailing P/E across listed history. Current P/E stays on the latest snapshot. */
 export interface StockPeHistory {
@@ -154,13 +168,17 @@ export interface StockFile {
   industry: string | null;
   exchange: "NSE";
   searchId: string;
-  /** Newest reading last. */
+  /** Latest reading only. A save replaces it. */
   snapshots: StockSnapshot[];
+  /** First saved last price. Kept when later saves replace the snapshot. Used by the paper range lines. */
+  firstPrint?: { date: string; last: number | null } | null;
   highlight?: StockHighlight | null;
   /** Owner notes on this file. Kept across snapshot saves. Not a buy or sell call. */
   comment?: string | null;
   /** Median and all-time high trailing P/E from listed history. Kept across snapshot saves. */
   pe?: StockPeHistory | null;
+  /** Owner scores for business, management, and the recent concall. Kept across snapshot saves. */
+  ratings?: Partial<Record<QualitativeId, QualitativeMark>> | null;
 }
 
 export interface StockSummary {
@@ -177,4 +195,7 @@ export interface StockSummary {
   peMedian: number | null;
   readings: number;
   highlight?: StockHighlight | null;
+  /** Combined checklist score, averaged over the points that have a number. Not a buy or sell call. */
+  ratingScore?: number | null;
+  ratingScored?: number;
 }

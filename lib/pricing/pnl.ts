@@ -93,6 +93,25 @@ export function kiteDayPnl(input: {
   return daySellValue - dayBuyValue + marked - previous;
 }
 
+/**
+ * P&L still sitting in the open quantity.
+ * It is signed quantity × multiplier × (live price − average).
+ * Profit already booked on quantity that was exited is not included.
+ */
+export function heldQuantityPnl(input: {
+  quantity: number;
+  multiplier: number;
+  averagePrice: number | null;
+  markPrice: number | null;
+}): number | null {
+  const { quantity, multiplier, averagePrice, markPrice } = input;
+  if (!Number.isFinite(quantity) || quantity === 0) return null;
+  if (!Number.isFinite(multiplier) || multiplier <= 0) return null;
+  if (averagePrice == null || markPrice == null || !Number.isFinite(averagePrice) || !Number.isFinite(markPrice)) return null;
+  if (averagePrice <= 0 || markPrice <= 0) return null;
+  return quantity * multiplier * (markPrice - averagePrice);
+}
+
 /** Change from the previous close for a quantity held as typed. No intraday round-trip is known. */
 export function markedFromClosePnl(quantity: number, current: number | null, previousClose: number | null): number | null {
   if (!Number.isFinite(quantity) || quantity === 0) return null;

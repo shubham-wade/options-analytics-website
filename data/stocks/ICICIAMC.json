@@ -7,33 +7,33 @@
   "searchId": "icici-prudential-asset-management-company-ltd",
   "snapshots": [
     {
-      "date": "2026-10-30",
-      "savedAt": "2026-10-30T18:16:54.109Z",
+      "date": "2026-11-25",
+      "savedAt": "2026-11-25T11:51:53.562Z",
       "price": {
-        "last": 2706.9,
-        "change": -35,
-        "changePercent": -1.28,
-        "open": 2765,
-        "high": 2765,
-        "low": 2687,
-        "previousClose": 2741.9,
-        "volume": 307257,
-        "average": 2716.49,
-        "averageSource": "bars",
+        "last": 2967.3,
+        "change": 0,
+        "changePercent": 0,
+        "open": 2963,
+        "high": 2976,
+        "low": 2930,
+        "previousClose": 2933,
+        "volume": 298383,
+        "average": 2957.57,
+        "averageSource": "kite",
         "yearHigh": 3611,
         "yearLow": 2530,
-        "source": "groww"
+        "source": "kite"
       },
       "fundamentals": {
-        "marketCapCrore": 135484,
-        "pe": 38.28,
-        "industryPe": 19.62,
+        "marketCapCrore": 144902,
+        "pe": 40.94,
+        "industryPe": 21.75,
         "eps": 71.61,
-        "pb": 25.37,
+        "pb": 27.13,
         "roe": 66.27,
         "debtToEquity": 0,
         "bookValue": 108.05,
-        "dividendYield": 3.73,
+        "dividendYield": 3.49,
         "faceValue": 1
       },
       "holding": {
@@ -160,54 +160,72 @@
         {
           "symbol": "HDFCAMC",
           "name": "HDFC Asset Management Company",
-          "marketCapCrore": 99450.51,
-          "pe": 33.4,
-          "pb": 11.54
+          "marketCapCrore": 115212.21,
+          "pe": 38.69,
+          "pb": 13.37
         },
         {
           "symbol": "SBIFUNDS",
           "name": "SBI Funds Management",
-          "marketCapCrore": 95394.82,
-          "pe": 31.24,
-          "pb": 12.62
+          "marketCapCrore": 106943.63,
+          "pe": 35.03,
+          "pb": 14.15
         },
         {
           "symbol": "NAM-INDIA",
           "name": "Nippon Life India Asset Management",
-          "marketCapCrore": 59175.08,
-          "pe": 36.6,
-          "pb": 12.41
+          "marketCapCrore": 66254.98,
+          "pe": 40.97,
+          "pb": 13.89
         },
         {
           "symbol": "360ONE",
           "name": "360 One Wam",
-          "marketCapCrore": 43741.39,
-          "pe": 35.09,
-          "pb": 3.51
+          "marketCapCrore": 51040.83,
+          "pe": 40.94,
+          "pb": 4.09
         },
         {
           "symbol": "ABSLAMC",
           "name": "Aditya Birla Sun Life AMC",
-          "marketCapCrore": 24456.53,
-          "pe": 24.77,
-          "pb": 6.3
+          "marketCapCrore": 26898.84,
+          "pe": 27.25,
+          "pb": 6.93
         },
         {
           "symbol": "CAMS",
           "name": "Computer Age Management Services",
-          "marketCapCrore": 17279.3,
-          "pe": 35.19,
-          "pb": 13.08
+          "marketCapCrore": 17967.69,
+          "pe": 35.39,
+          "pb": 12.47
         },
         {
           "symbol": "UTIAMC",
           "name": "UTI Asset Management Company",
-          "marketCapCrore": 10574.36,
-          "pe": 20.63,
-          "pb": 2.4
+          "marketCapCrore": 10728.72,
+          "pe": 20.93,
+          "pb": 2.43
         }
       ],
       "news": [
+        {
+          "publishedAt": "2026-11-23T10:23:06",
+          "source": "BSE",
+          "title": "ICICI Prudential AMC approved re-appointing Independent Director Preeti Reddy for a second five-year term starting April 1, 2027. The board also approved appointing Prof. Sadhu Trilochan Sastry as an Independent Director for five years starting January 1, 2027.",
+          "url": "https://www.bseindia.com/stockinfo/AnnPdfOpen.aspx?Pname=c60d83a3-4b2e-487f-8865-79210de9470d.pdf"
+        },
+        {
+          "publishedAt": "2026-11-19T12:59:26",
+          "source": "ScoutQuest",
+          "title": "SEBI approved the transfer of ICICI Securities' PMS business to ICICI Prudential AMC via a slump sale. The transfer is structured as a going concern under a business transfer agreement between the two entities.",
+          "url": "https://sqst.in/WUJlV"
+        },
+        {
+          "publishedAt": "2026-11-13T17:29:21",
+          "source": "BSE",
+          "title": "ICICI Prudential AMC Senior Management Personnel Abhijit Shah has opted for early retirement, accepted by the company. He will cease to be a Senior Management Personnel effective from close of business hours on November 27, 2026.",
+          "url": "https://www.bseindia.com/stockinfo/AnnPdfOpen.aspx?Pname=b9dd73cb-1fc4-4dc4-9f0b-7169d0f022cf.pdf"
+        },
         {
           "publishedAt": "2026-10-30T19:12:46",
           "source": "BSE",
@@ -249,24 +267,6 @@
           "source": "Business Today",
           "title": "HCL Technologies, RBL Bank, and ICICI Prudential AMC are scheduled to report their Q2 earnings results on Monday. HCL Tech is seen reporting 2% sequential constant currency revenue growth and margin expansion, with FY27 guidance in focus.",
           "url": "https://www.businesstoday.in/markets/stocks/story/hcl-tech-rbl-bank-icici-pru-amc-q2-results-today-earnings-preview-560909-2026-10-12"
-        },
-        {
-          "publishedAt": "2026-10-05T22:16:00",
-          "source": "BSE",
-          "title": "ICICI Prudential AMC accepted the resignation of Non-Executive Director Sidharatha Mishra effective October 5, 2026, and approved appointing Anindya Banerjee as Non-Executive (Additional) Director effective October 6, 2026, subject to shareholders' approval. Anindya Banerjee, who has been with ICICI Group since 1998 and serves as the Group Chief Financial Officer of ICICI Bank, is affirmed not debarred from holding the office of Director by SEBI or any other authority.",
-          "url": "https://www.bseindia.com/stockinfo/AnnPdfOpen.aspx?Pname=7a3a8d01-1237-4632-92e5-b0cfc8eba6e3.pdf"
-        },
-        {
-          "publishedAt": "2026-09-28T10:49:59",
-          "source": "BSE",
-          "title": "ICICI AMC board meeting on Oct 12, 2026, to review Q2 & H1 results. Interim dividend declaration and trading window closure from Oct 1-14, 2026.",
-          "url": "https://www.bseindia.com/stockinfo/AnnPdfOpen.aspx?Pname=0004c0a1-7ddb-4455-ba82-035d296f1280.pdf"
-        },
-        {
-          "publishedAt": "2026-09-10T16:37:46",
-          "source": "BSE",
-          "title": "ICICI Prudential AMC schedules investor/analyst meet on Sept 16, 2026. No sensitive info to be shared; details available on company's website.",
-          "url": "https://www.bseindia.com/stockinfo/AnnPdfOpen.aspx?Pname=6d1074ba-6de0-47ef-bf39-12d3e34f91bb.pdf"
         }
       ],
       "dividends": [
@@ -307,7 +307,7 @@
       "notes": [
         {
           "heading": "Price",
-          "text": "Last is +6.99% from the 52-week low and −25.04% from the 52-week high."
+          "text": "Last is +17.28% from the 52-week low and −17.83% from the 52-week high."
         },
         {
           "heading": "Results",
@@ -319,7 +319,7 @@
         },
         {
           "heading": "Valuation",
-          "text": "P/E is 38.28 and the industry P/E is 19.62. Dividend yield is 3.73%. Debt to equity is 0.00. ROE is 66.27%."
+          "text": "P/E is 40.94 and the industry P/E is 21.75. Dividend yield is 3.49%. Debt to equity is 0.00. ROE is 66.27%."
         },
         {
           "heading": "Shareholding",
@@ -327,7 +327,7 @@
         },
         {
           "heading": "Peers",
-          "text": "Groww lists 7 peers. P/E on that list runs from 20.63 (UTI Asset Management Company) to 36.60 (Nippon Life India Asset Management). This company’s P/E is 38.28. The industry P/E is 19.62."
+          "text": "Groww lists 7 peers. P/E on that list runs from 20.93 (UTI Asset Management Company) to 40.97 (Nippon Life India Asset Management). This company’s P/E is 40.94. The industry P/E is 21.75."
         },
         {
           "heading": "Dividend",
@@ -335,17 +335,21 @@
         },
         {
           "heading": "Calendar",
-          "text": "The latest results date on file is 12 Oct 2026, a quarterly result. 10 headlines are saved. The newest, from BSE on 30 Oct 2026, reads: ICICI Prudential AMC approved the appointment of Chockalingam Narayanan as Senior Management Personnel, effective November 13, 2026. He serves as Head – Equities Alternates and brings over 21 years of fund management and investment research experience."
+          "text": "The latest results date on file is 12 Oct 2026, a quarterly result. 10 headlines are saved. The newest, from BSE on 23 Nov 2026, reads: ICICI Prudential AMC approved re-appointing Independent Director Preeti Reddy for a second five-year term starting April 1, 2027. The board also approved appointing Prof. Sadhu Trilochan Sastry as an Independent Director for five years starting January 1, 2027."
         }
       ]
     }
   ],
-  "highlight": "red",
+  "firstPrint": {
+    "date": "2026-10-30",
+    "last": 2706.9
+  },
+  "highlight": "offwhite",
   "comment": null,
   "pe": {
-    "median": 31.77,
+    "median": 31.94,
     "high": 43.8,
-    "samples": 213,
-    "asOf": "2026-10-30"
+    "samples": 229,
+    "asOf": "2026-11-25"
   }
 }

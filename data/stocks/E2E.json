@@ -1,0 +1,343 @@
+{
+  "symbol": "E2E",
+  "name": "E2E Networks",
+  "isin": "INE255Z01027",
+  "industry": "Information Technology",
+  "exchange": "NSE",
+  "searchId": "ee-networks-ltd",
+  "snapshots": [
+    {
+      "date": "2026-11-25",
+      "savedAt": "2026-11-25T11:52:10.408Z",
+      "price": {
+        "last": 453.25,
+        "change": 0,
+        "changePercent": 0,
+        "open": 460,
+        "high": 464.45,
+        "low": 443.05,
+        "previousClose": 452.45,
+        "volume": 2006358,
+        "average": 455,
+        "averageSource": "kite",
+        "yearHigh": 765,
+        "yearLow": 183.36,
+        "source": "kite"
+      },
+      "fundamentals": {
+        "marketCapCrore": 9281,
+        "pe": 79.06,
+        "industryPe": 20.29,
+        "eps": 5.71,
+        "pb": 5.15,
+        "roe": 6.5,
+        "debtToEquity": 0.28,
+        "bookValue": 87.6,
+        "dividendYield": 0,
+        "faceValue": 1
+      },
+      "holding": {
+        "quarter": "Sep '26",
+        "promoter": 39.4,
+        "mutualFunds": 2.8,
+        "insurance": 2.84,
+        "foreignInstitutions": 2.53,
+        "retailAndOthers": 52.43
+      },
+      "holdings": [
+        {
+          "quarter": "Dec '25",
+          "promoter": 40.3,
+          "mutualFunds": 4.29,
+          "insurance": 1.28,
+          "foreignInstitutions": 0.97,
+          "retailAndOthers": 53.16
+        },
+        {
+          "quarter": "Feb '26",
+          "promoter": 39.45,
+          "mutualFunds": 4.23,
+          "insurance": 2.36,
+          "foreignInstitutions": 1.42,
+          "retailAndOthers": 52.53
+        },
+        {
+          "quarter": "Mar '26",
+          "promoter": 39.45,
+          "mutualFunds": 4.19,
+          "insurance": 2.39,
+          "foreignInstitutions": 0.91,
+          "retailAndOthers": 53.06
+        },
+        {
+          "quarter": "Jun '26",
+          "promoter": 39.45,
+          "mutualFunds": 3.55,
+          "insurance": 2.52,
+          "foreignInstitutions": 1.28,
+          "retailAndOthers": 53.2
+        },
+        {
+          "quarter": "Sep '26",
+          "promoter": 39.4,
+          "mutualFunds": 2.8,
+          "insurance": 2.84,
+          "foreignInstitutions": 2.53,
+          "retailAndOthers": 52.43
+        }
+      ],
+      "years": [
+        {
+          "year": "2022",
+          "revenue": 52.2285,
+          "profit": 6.451,
+          "netWorth": 38.4587
+        },
+        {
+          "year": "2023",
+          "revenue": 66.9619,
+          "profit": 9.9099,
+          "netWorth": 49.4001
+        },
+        {
+          "year": "2024",
+          "revenue": 96.0974,
+          "profit": 21.8668,
+          "netWorth": 70.8512
+        },
+        {
+          "year": "2025",
+          "revenue": 203.3876,
+          "profit": 47.4943,
+          "netWorth": 1592.7737
+        },
+        {
+          "year": "2026",
+          "revenue": 279.5865,
+          "profit": -15.5659,
+          "netWorth": 1685.0518
+        }
+      ],
+      "quarters": [
+        {
+          "quarter": "Sep '25",
+          "revenue": 52.1,
+          "profit": -13.46
+        },
+        {
+          "quarter": "Dec '25",
+          "revenue": 75.24,
+          "profit": -5.7
+        },
+        {
+          "quarter": "Mar '26",
+          "revenue": 101.12,
+          "profit": 6.44
+        },
+        {
+          "quarter": "Jun '26",
+          "revenue": 168.18,
+          "profit": 43.88
+        },
+        {
+          "quarter": "Sep '26",
+          "revenue": 233.69,
+          "profit": 72.71
+        }
+      ],
+      "accounts": "standalone",
+      "profile": {
+        "foundedYear": 2009,
+        "businessSummary": "E2E Networks Limited is an Indian cloud computing provider offering accelerated cloud infrastructure, including GPU and CPU cloud servers, catering primarily to startups and SME businesses."
+      },
+      "growth": {
+        "revenueOneYear": 3.57,
+        "revenueThreeYear": 61,
+        "profitOneYear": 26.6,
+        "profitThreeYear": null
+      },
+      "peers": [
+        {
+          "symbol": "BBOX",
+          "name": "Black Box",
+          "marketCapCrore": 15186.51,
+          "pe": 62.51,
+          "pb": 10.73
+        },
+        {
+          "symbol": "CYIENT",
+          "name": "Cyient",
+          "marketCapCrore": 12889.46,
+          "pe": 31.91,
+          "pb": 2.53
+        },
+        {
+          "symbol": "ZENSARTECH",
+          "name": "Zensar Technologies",
+          "marketCapCrore": 12060.67,
+          "pe": 15.37,
+          "pb": 2.48
+        },
+        {
+          "symbol": "BSOFT",
+          "name": "Birlasoft",
+          "marketCapCrore": 8530.13,
+          "pe": 13.84,
+          "pb": 1.95
+        },
+        {
+          "symbol": "JAYKAY",
+          "name": "Jaykay Enterprises",
+          "marketCapCrore": 2724.51,
+          "pe": 13.64,
+          "pb": 3.49
+        },
+        {
+          "symbol": "DSSL",
+          "name": "Dynacons Systems & Solutions",
+          "marketCapCrore": 1310.2,
+          "pe": 14.23,
+          "pb": 3.6
+        },
+        {
+          "symbol": "GENESYS",
+          "name": "Genesys International Corporation",
+          "marketCapCrore": 1109.28,
+          "pe": 43.43,
+          "pb": 1.32
+        }
+      ],
+      "news": [
+        {
+          "publishedAt": "2026-11-24T13:10:14",
+          "source": "BSE",
+          "title": "E2E Networks officials will participate in the in-person Kotak Midcap Conference in Mumbai on November 27, 2026. No unpublished price-sensitive information will be shared, reiterating only previously disclosed earnings call information.",
+          "url": "https://www.bseindia.com/stockinfo/AnnPdfOpen.aspx?Pname=65b5edd0-4edf-409b-a7c1-38dbb1303da8.pdf"
+        },
+        {
+          "publishedAt": "2026-11-20T18:15:35",
+          "source": "ScoutQuest",
+          "title": "Jarvis Labs AI Inc. became E2E Networks' wholly owned subsidiary following a USD 40,000 investment for a 100% stake. Incorporated on June 5, 2026, the US entity is yet to commence business and has reported nil turnover.",
+          "url": "https://sqst.in/29ama"
+        },
+        {
+          "publishedAt": "2026-11-16T13:33:33",
+          "source": "ScoutQuest",
+          "title": "E2E Networks approved granting 78,564 stock options under its Employees Stock Option Scheme - 2021. Each option represents one share (face value Rs 1), exercisable within two years from vesting.",
+          "url": "https://sqst.in/Tvvs2"
+        },
+        {
+          "publishedAt": "2026-11-13T16:57:04",
+          "source": "BSE",
+          "title": "ICRA upgraded E2E Networks' long-term bank facilities rating to [ICRA] A (Positive) from [ICRA] A- (Stable). The upgrade is driven by 375% YoY revenue growth in H1 FY2027, robust GPU demand, and expanding operating margins.",
+          "url": "https://www.bseindia.com/stockinfo/AnnPdfOpen.aspx?Pname=78842165-5b5d-47ef-80fa-6c78576eaba8.pdf"
+        },
+        {
+          "publishedAt": "2026-11-12T14:06:28",
+          "source": "ScoutQuest",
+          "title": "E2E Networks secured 12.8 MW additional data centre capacity, raising total capacity by 88% to 27.4 MW. The capacity expansion supports growing demand for AI computing and GPU cloud services.",
+          "url": "https://sqst.in/cbpOi"
+        },
+        {
+          "publishedAt": "2026-11-04T11:00:00",
+          "source": "The Economic Times",
+          "title": "E2E Networks plans a 5.4 MW expansion, scaling its AI infrastructure capacity by nearly 59% to 14.6 MW. The Indian cloud provider is expanding from 9.2 MW and has launched its new Blaze AI service.",
+          "url": "https://cio.economictimes.indiatimes.com/news/data-center/e2e-networks-plans-5-4-mw-blackwell-expansion-launches-blaze-ai-service/135518407"
+        },
+        {
+          "publishedAt": "2026-11-02T16:48:35",
+          "source": "BSE",
+          "title": "E2E Networks launched Blaze, a global pay-per-token AI inference service for open models powered by NVIDIA GPU infrastructure. Blaze runs on NVIDIA DSX OS, as E2E expands its India-hosted AI factory capacity to 14.6 MW.",
+          "url": "https://www.bseindia.com/stockinfo/AnnPdfOpen.aspx?Pname=0a8891cc-4a7d-45be-bf8b-ac10283b3282.pdf"
+        },
+        {
+          "publishedAt": "2026-10-26T16:58:14",
+          "source": "Livesquawk",
+          "title": "E2E Networks plans to expand its AI factory capacity by 5.4 MW. The expansion will increase total capacity by nearly 59% to approximately 14.6 MW.",
+          "url": null
+        },
+        {
+          "publishedAt": "2026-10-26T14:16:24",
+          "source": "ScoutQuest",
+          "title": "E2E Networks plans to add 5.4 MW to its 9.2 MW capacity for NVIDIA HGX B300 and Blackwell GPUs. The expansion will be funded through internal accruals and debt, depending on actual infrastructure deployment.",
+          "url": "https://sqst.in/cimcI"
+        },
+        {
+          "publishedAt": "2026-10-16T22:43:19",
+          "source": "ScoutQuest",
+          "title": "E2E Networks noted non-compliance with Regulation 29 for failing to submit prior intimation for its board meeting. NSE and BSE each imposed a Rs 10,000 fine plus taxes, which the company has paid.",
+          "url": "https://sqst.in/kQPSO"
+        }
+      ],
+      "dividends": [],
+      "results": [
+        {
+          "date": "2026-10-16",
+          "title": "Quarterly Result"
+        },
+        {
+          "date": "2026-07-21",
+          "title": "Quarterly Result"
+        },
+        {
+          "date": "2026-04-20",
+          "title": "Quarterly & Annual Result"
+        },
+        {
+          "date": "2026-01-15",
+          "title": "Quarterly Result"
+        },
+        {
+          "date": "2025-11-11",
+          "title": "Quarterly Result"
+        },
+        {
+          "date": "2025-07-22",
+          "title": "Quarterly Result"
+        }
+      ],
+      "notes": [
+        {
+          "heading": "Price",
+          "text": "Last is +147.19% from the 52-week low and −40.75% from the 52-week high."
+        },
+        {
+          "heading": "Results",
+          "text": "In Sep '26, revenue is ₹234 crore and profit is ₹73 crore, a net margin of 31.1%. In Sep '25 those figures were ₹52 crore, ₹-13 crore, and −25.8%. The latest full year, 2026, has revenue of ₹280 crore and profit of ₹-16 crore. The year before, revenue was ₹203 crore and profit was ₹47 crore."
+        },
+        {
+          "heading": "Growth",
+          "text": "Trailing one-year revenue growth is 3.57%, three-year revenue CAGR is 61.00%, trailing one-year profit growth is 26.60%."
+        },
+        {
+          "heading": "Valuation",
+          "text": "P/E is 79.06 and the industry P/E is 20.29. Dividend yield is 0.00%. Debt to equity is 0.28. ROE is 6.50%."
+        },
+        {
+          "heading": "Shareholding",
+          "text": "From Dec '25 to Sep '26, foreign institutions went from 0.97% to 2.53% and mutual funds went from 4.29% to 2.80%."
+        },
+        {
+          "heading": "Peers",
+          "text": "Groww lists 7 peers. P/E on that list runs from 13.64 (Jaykay Enterprises) to 62.51 (Black Box). This company’s P/E is 79.06. The industry P/E is 20.29."
+        },
+        {
+          "heading": "Calendar",
+          "text": "The latest results date on file is 16 Oct 2026, a quarterly result. 10 headlines are saved. The newest, from BSE on 24 Nov 2026, reads: E2E Networks officials will participate in the in-person Kotak Midcap Conference in Mumbai on November 27, 2026. No unpublished price-sensitive information will be shared, reiterating only previously disclosed earnings call information."
+        }
+      ]
+    }
+  ],
+  "firstPrint": {
+    "date": "2026-11-02",
+    "last": 506
+  },
+  "highlight": "red",
+  "comment": "It's a falling knife.\nTrading at a higher PE of 100+.\nCan be revisited if the stock touches 440-450/-.",
+  "pe": {
+    "median": 218.4,
+    "high": 316,
+    "samples": 22,
+    "asOf": "2026-11-25"
+  }
+}

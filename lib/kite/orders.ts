@@ -86,6 +86,12 @@ export function isCompleteOrder(order: PublicPendingOrder): boolean {
   return order.status === "COMPLETE";
 }
 
+/** A finished order that traded. A cancel or reject still keeps the quantity that filled. */
+export function isExecutedFill(order: PublicPendingOrder): boolean {
+  if (order.status === "COMPLETE") return true;
+  return (order.status === "CANCELLED" || order.status === "REJECTED") && order.filledQuantity > 0;
+}
+
 export function mapOrders(orders: KiteOrderSnapshot[]): PublicPendingOrder[] {
   const mapped = orders.flatMap((order) => {
     if (!order?.order_id || !order.tradingsymbol) return [];

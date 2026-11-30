@@ -1,5 +1,5 @@
-import { readFile, writeFile } from "node:fs/promises";
-import path from "node:path";
+import { readJson, writeJson } from "@/lib/storage/json-file";
+import { flowBookFile } from "@/lib/storage/paths";
 import {
   buildFlowSeries,
   expectedFlowDate,
@@ -11,7 +11,6 @@ import {
   type FlowPoint,
 } from "@/lib/flows/fii-dii";
 
-const FILE = path.join(process.cwd(), "lib", "flows", "fii-dii.json");
 const RETRY_MS = 10 * 60 * 1000;
 const NSE_URL = "https://www.nseindia.com/api/fiidiiTradeReact";
 
@@ -44,8 +43,8 @@ export async function refreshFlowBook(now = new Date(), options?: { force?: bool
 }
 
 async function readFlowBook(): Promise<FlowBook> {
-  const raw = await readFile(FILE, "utf8");
-  const parsed = JSON.parse(raw) as FlowBook;
+  const parsed = await readJson<FlowBook>(flowBookFile());
+  if (!parsed) throw new Error("The FII/DII cash file is missing.");
   return {
     updatedAt: parsed.updatedAt ?? null,
     lastAttemptAt: parsed.lastAttemptAt ?? null,
@@ -56,8 +55,7 @@ async function readFlowBook(): Promise<FlowBook> {
 
 async function writeFlowBook(book: FlowBook): Promise<void> {
   const entries = Object.fromEntries(Object.entries(book.entries).sort(([left], [right]) => left.localeCompare(right)));
-  const body = { ...book, entries };
-  await writeFile(FILE, `${JSON.stringify(body, null, 2)}\n`, "utf8");
+  await writeJson(flowBookFile(), { ...book, entries });
 }
 
 async function fetchNseFlows(): Promise<unknown> {

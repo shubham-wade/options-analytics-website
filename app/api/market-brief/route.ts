@@ -1,30 +1,23 @@
-import { readdir, readFile } from "node:fs/promises";
-import path from "node:path";
 import { NextResponse } from "next/server";
 import { marketBriefFrom } from "@/lib/report/brief";
 import { latestReportDate } from "@/lib/report/sessions";
 import type { MarketReport } from "@/lib/report/types";
+import { listJsonFiles, readJsonSoft } from "@/lib/storage/json-file";
+import { reportFile, reportsDir } from "@/lib/storage/paths";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
 export async function GET() {
-  const latest = latestReportDate(new Date());
-  const file = await newestReport(latest);
-  if (!file) return NextResponse.json({ brief: null }, { headers: { "Cache-Control": "no-store" } });
-  try {
-    const report = JSON.parse(file) as MarketReport;
-    return NextResponse.json({ brief: marketBriefFrom(report) }, { headers: { "Cache-Control": "no-store" } });
-  } catch {
-    return NextResponse.json({ brief: null }, { headers: { "Cache-Control": "no-store" } });
-  }
+  const report = await newestReport(latestReportDate(new Date()));
+  const brief = report ? marketBriefFrom(report) : null;
+  return NextResponse.json({ brief }, { headers: { "Cache-Control": "no-store" } });
 }
 
-async function newestReport(latest: string): Promise<string | null> {
-  const dir = path.join(process.cwd(), "data", "reports");
+async function newestReport(latest: string): Promise<MarketReport | null> {
   let names: string[] = [];
   try {
-    names = await readdir(dir);
+    names = await listJsonFiles(reportsDir());
   } catch {
     return null;
   }
@@ -35,5 +28,5 @@ async function newestReport(latest: string): Promise<string | null> {
     .reverse();
   const chosen = dates.find((date) => date === latest) ?? dates[0];
   if (!chosen) return null;
-  return readFile(path.join(dir, `${chosen}.json`), "utf8");
+  return readJsonSoft<MarketReport>(reportFile(chosen));
 }

@@ -93,3 +93,18 @@ export function assessQuote(quote: KiteQuote | undefined, now: Date): PremiumObs
     warnings,
   };
 }
+
+/** Index prints use the last price. A bid-ask mid is not the index. */
+export function indexLevel(quote: KiteQuote | undefined, now: Date): { price: number | null; change: number | null; quality: QuoteQuality } {
+  const assessed = assessQuote(quote, now);
+  const price = assessed.ltp ?? assessed.price;
+  const netChange = typeof quote?.net_change === "number" && Number.isFinite(quote.net_change) ? quote.net_change : null;
+  let change: number | null = null;
+  if (price !== null && assessed.previousClose !== null) {
+    const delta = price - assessed.previousClose;
+    change = Number.isFinite(delta) ? delta : null;
+  } else {
+    change = netChange;
+  }
+  return { price, change, quality: assessed.quality };
+}

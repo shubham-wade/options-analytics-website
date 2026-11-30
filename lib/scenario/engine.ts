@@ -419,7 +419,7 @@ function priceScenarios(input: ScenarioRequest, withSideViews: boolean): Scenari
     return {
       id: position.id,
       tradingSymbol: position.tradingSymbol,
-      side: position.quantity < 0 ? "short" : "long",
+      side: (position.quantity < 0 ? "short" : "long") as "long" | "short",
       quantity: position.quantity,
       cells,
     };

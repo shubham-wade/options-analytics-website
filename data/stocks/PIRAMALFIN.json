@@ -7,33 +7,33 @@
   "searchId": "dewan-housing-finance-corporation-ltd",
   "snapshots": [
     {
-      "date": "2026-10-30",
-      "savedAt": "2026-10-30T18:16:57.649Z",
+      "date": "2026-11-25",
+      "savedAt": "2026-11-25T11:51:57.339Z",
       "price": {
-        "last": 1817,
-        "change": -47.8,
-        "changePercent": -2.56,
-        "open": 1851.3,
-        "high": 1864.8,
-        "low": 1800.5,
-        "previousClose": 1864.8,
-        "volume": 170841,
-        "average": 1825.88,
-        "averageSource": "bars",
+        "last": 1982.8,
+        "change": 0,
+        "changePercent": 0,
+        "open": 1991,
+        "high": 2044.8,
+        "low": 1972.7,
+        "previousClose": 1970.2,
+        "volume": 209792,
+        "average": 1994.28,
+        "averageSource": "kite",
         "yearHigh": 2326.4,
-        "yearLow": 1260,
-        "source": "groww"
+        "yearLow": 1416.5,
+        "source": "kite"
       },
       "fundamentals": {
-        "marketCapCrore": 44090,
-        "pe": 23.09,
-        "industryPe": 16.15,
-        "eps": 80.68,
-        "pb": 1.42,
+        "marketCapCrore": 46756,
+        "pe": 24.49,
+        "industryPe": 17.83,
+        "eps": 80.48,
+        "pb": 1.51,
         "roe": 1.87,
         "debtToEquity": 2.77,
-        "bookValue": 1307.6,
-        "dividendYield": 0.57,
+        "bookValue": 1304.3,
+        "dividendYield": 0.53,
         "faceValue": 2
       },
       "holding": {
@@ -158,108 +158,108 @@
       },
       "peers": [
         {
+          "symbol": "LICHSGFIN",
+          "name": "LIC Housing Finance",
+          "marketCapCrore": 33295.31,
+          "pe": 5.65,
+          "pb": 0.76
+        },
+        {
           "symbol": "BAJFINANCE",
           "name": "Bajaj Finance",
-          "marketCapCrore": 585675.52,
-          "pe": 26.54,
-          "pb": 4.75
+          "marketCapCrore": 695287.14,
+          "pe": 31.51,
+          "pb": 5.15
         },
         {
           "symbol": "BAJAJHLDNG",
           "name": "Bajaj Holdings & Investment",
-          "marketCapCrore": 112959.35,
-          "pe": 12.56,
-          "pb": 1.54
+          "marketCapCrore": 128414.19,
+          "pe": 13.6,
+          "pb": 1.74
         },
         {
           "symbol": "TATAINVEST",
           "name": "Tata Investment Corporation",
-          "marketCapCrore": 28993.63,
-          "pe": 67.26,
-          "pb": 0.99
-        },
-        {
-          "symbol": "LICHSGFIN",
-          "name": "LIC Housing Finance",
-          "marketCapCrore": 28289.74,
-          "pe": 4.93,
-          "pb": 0.68
+          "marketCapCrore": 29666.55,
+          "pe": 74.41,
+          "pb": 0.95
         },
         {
           "symbol": "CHOLAHLDNG",
           "name": "Cholamandalam Financial Holdings",
-          "marketCapCrore": 25645.71,
-          "pe": 4.26,
-          "pb": 1.66
+          "marketCapCrore": 25485.16,
+          "pe": 4.03,
+          "pb": 1.49
         },
         {
           "symbol": "IFCI",
           "name": "IFCI",
-          "marketCapCrore": 15705.16,
-          "pe": 36.2,
-          "pb": 1.76
+          "marketCapCrore": 15856.04,
+          "pe": 36.1,
+          "pb": 1.39
         }
       ],
       "news": [
+        {
+          "publishedAt": "2026-11-23T13:17:15",
+          "source": "ScoutQuest",
+          "title": "Piramal Finance shares have declined for the seventh consecutive session. Nomura and Emkay project up to a 26% potential upside for the stock.",
+          "url": "https://sqst.in/shareMessage?msgId=912610233889963704"
+        },
+        {
+          "publishedAt": "2026-11-23T09:14:57",
+          "source": "ScoutQuest",
+          "title": "Nomura maintained Buy on Piramal Finance with target Rs 2,550, citing AI productivity gains and 20-25% AUM CAGR target. MK2 maintained Add with target Rs 2,100, citing AI transformation and expecting AUM to cross Rs 2 lakh crore by FY30.",
+          "url": "https://sqst.in/277eW"
+        },
+        {
+          "publishedAt": "2026-11-23T07:28:08",
+          "source": "ScoutQuest",
+          "title": "Piramal Finance outlined AI-driven lending changes at Analyst Day, targeting FY28 RoA between 2.5% and 3%. Citi noted the RoA target remains achievable despite potential impacts from an RBI circular.",
+          "url": "https://sqst.in/shareMessage?msgId=912522374969406551"
+        },
+        {
+          "publishedAt": "2026-11-19T13:59:27",
+          "source": "BSE",
+          "title": "Piramal Finance completed a timely monthly interest payment of Rs 404.3 lakh on its NCDs due November 19, 2026. The payment corresponds to an NCD issue size of Rs 50,000 lakh with a record date of November 4, 2026.",
+          "url": "https://www.bseindia.com/stockinfo/AnnPdfOpen.aspx?Pname=3ccbdc26-234a-4668-9bd0-8b575bbd8221.pdf"
+        },
+        {
+          "publishedAt": "2026-11-19T11:19:46",
+          "source": "ScoutQuest",
+          "title": "Piramal Finance has crossed the significant milestone of ₹1 lakh crore in retail assets under management (AUM).",
+          "url": "https://sqst.in/xYdlc"
+        },
+        {
+          "publishedAt": "2026-11-19T09:29:35",
+          "source": "ScoutQuest",
+          "title": "Piramal Finance reported FY26 PAT of ₹1,506 Cr, surging 210% YoY, with retail AUM crossing ₹1 lakh Cr. Its legacy book fell 96% to ₹1,673 Cr, while retail 90+ DPD held at 0.7% and opex-to-AUM reached 3.5%.",
+          "url": "https://sqst.in/sKLpr"
+        },
+        {
+          "publishedAt": "2026-11-16T16:54:24",
+          "source": "Livesquawk",
+          "title": "Piramal Finance aims to double its Assets Under Management to ₹1.5 lakh crore by March 2028. The company targets achieving a return on Assets Under Management above 3%.",
+          "url": null
+        },
+        {
+          "publishedAt": "2026-11-10T12:04:38",
+          "source": "ScoutQuest",
+          "title": "Piramal Finance posted 67% YoY PAT growth and 24% YoY AUM growth in Q2 FY27, with RoAUM at 2.0%. Retail AUM reached ₹97,462 Cr, comprising 86% of total AUM, driven by strong expansion in housing and LAP.",
+          "url": "https://sqst.in/37yAL"
+        },
+        {
+          "publishedAt": "2026-11-03T14:15:06",
+          "source": "BSE",
+          "title": "Piramal Finance completed timely annual interest payments on multiple Non-Convertible Debentures due on November 3, 2026. The company also executed a full redemption of matured NCDs worth Rs 13,134.8 lakh on its due date.",
+          "url": "https://www.bseindia.com/stockinfo/AnnPdfOpen.aspx?Pname=dc766763-34d6-4705-af67-ffbff861fd84.pdf"
+        },
         {
           "publishedAt": "2026-10-30T15:05:25",
           "source": "ScoutQuest",
           "title": "Piramal Finance Q2 consolidated PAT surged 67% YoY as total AUM grew 24%, led by 86% retail loan share. Management targets 25% AUM and 50% PAT growth in FY27, while incremental debt cost fell to 8.5%.",
           "url": "https://sqst.in/Uf4MZ"
-        },
-        {
-          "publishedAt": "2026-10-21T11:46:32",
-          "source": "BSE",
-          "title": "Piramal Finance fixed December 3, 2026, as record date for partial redemption of NCDs payable on December 18, 2026. NCD face value reduces to Rs 6,66,000 from Rs 10,00,000; interest payments are due on December 21, 2026.",
-          "url": "https://www.bseindia.com/stockinfo/AnnPdfOpen.aspx?Pname=0a558d19-2229-4ab1-a2dd-de91b5dbd951.pdf"
-        },
-        {
-          "publishedAt": "2026-10-19T18:48:14",
-          "source": "BSE",
-          "title": "Piramal Finance amended its PFL Employee ESOP Trust deed to reflect changes in the composition of its trustees. Arvind Agarwal stepped down as trustee, while Kuttikrishnan Krishna Pisharody was appointed as a new trustee.",
-          "url": "https://www.bseindia.com/stockinfo/AnnPdfOpen.aspx?Pname=8dc75849-f64f-470b-b125-b35ae9c5f6a0.pdf"
-        },
-        {
-          "publishedAt": "2026-10-19T15:33:20",
-          "source": "BSE",
-          "title": "Piramal Finance posted a standalone net profit of Rs 529.3 crore for Q2, up from Rs 277.7 crore YoY. Total income grew to Rs 3,683.1 crore from Rs 2,869.9 crore in the same period last year.",
-          "url": "https://www.bseindia.com/stockinfo/AnnPdfOpen.aspx?Pname=070c9067-f3bf-42b1-b6c8-52a52d5e2d50.pdf"
-        },
-        {
-          "publishedAt": "2026-10-13T10:32:56",
-          "source": "ScoutQuest",
-          "title": "Piramal Finance retail AUM rose 32% YoY to USD 9.6 Bn, with mortgages comprising 67% of the book. Consolidated PAT hit $159 Mn in FY26, while opex to AUM declined to 3.5% with 0.7% 90+ DPD.",
-          "url": "https://sqst.in/YS9cu"
-        },
-        {
-          "publishedAt": "2026-10-12T16:54:26",
-          "source": "BSE",
-          "title": "Piramal Finance will hold a board meeting on October 19, 2026, to approve Q2 and half-year financial results. The trading window for dealing in company securities remains closed for all designated persons.",
-          "url": "https://www.bseindia.com/stockinfo/AnnPdfOpen.aspx?Pname=6c6fc476-8f71-4643-b9f2-1160655023d3.pdf"
-        },
-        {
-          "publishedAt": "2026-10-08T11:58:37",
-          "source": "BSE",
-          "title": "Piramal Finance approved the allotment of secured, rated, redeemable NCDs worth Rs 525 crore on a private placement basis. The 52,500 debentures will be listed on the Wholesale Debt Market segments of NSE and BSE.",
-          "url": "https://www.bseindia.com/stockinfo/AnnPdfOpen.aspx?Pname=18668be4-e0dc-4540-a579-1d60596e6b4f.pdf"
-        },
-        {
-          "publishedAt": "2026-10-05T11:58:59",
-          "source": "ScoutQuest",
-          "title": "Piramal Finance has allotted 82,94,000 warrants on a preferential basis to Promoter Group entity Nithyam Realty Private Limited. The total aggregate consideration is Rs. 1750,03,40,000, with 25% amounting to Rs. 437,50,85,000 received on allotment.",
-          "url": "https://sqst.in/ssmVC"
-        },
-        {
-          "publishedAt": "2026-09-28T18:24:47",
-          "source": "Livesquawk",
-          "title": "Piramal Finance approves ₹2,000 crore NCD issuance via private placement.",
-          "url": null
-        },
-        {
-          "publishedAt": "2026-09-24T21:55:12",
-          "source": "ScoutQuest",
-          "title": "Piramal Finance projects Rs. 200 crore FY26 insurance commission income, split Rs. 140 crore life, Rs. 60 crore non-life. FY27 net profit growth guidance ~50% YoY; IRDAI policies may impact FY28 RoA by 18-24bps.",
-          "url": "https://sqst.in/gi1n5"
         }
       ],
       "dividends": [
@@ -290,7 +290,7 @@
       "notes": [
         {
           "heading": "Price",
-          "text": "Last is +44.21% from the 52-week low and −21.90% from the 52-week high."
+          "text": "Last is +39.98% from the 52-week low and −14.77% from the 52-week high."
         },
         {
           "heading": "Results",
@@ -302,7 +302,7 @@
         },
         {
           "heading": "Valuation",
-          "text": "P/E is 23.09 and the industry P/E is 16.15. Dividend yield is 0.57%. Debt to equity is 2.77. ROE is 1.87%."
+          "text": "P/E is 24.49 and the industry P/E is 17.83. Dividend yield is 0.53%. Debt to equity is 2.77. ROE is 1.87%."
         },
         {
           "heading": "Shareholding",
@@ -310,7 +310,7 @@
         },
         {
           "heading": "Peers",
-          "text": "Groww lists 6 peers. P/E on that list runs from 4.26 (Cholamandalam Financial Holdings) to 67.26 (Tata Investment Corporation). This company’s P/E is 23.09. The industry P/E is 16.15."
+          "text": "Groww lists 6 peers. P/E on that list runs from 4.03 (Cholamandalam Financial Holdings) to 74.41 (Tata Investment Corporation). This company’s P/E is 24.49. The industry P/E is 17.83."
         },
         {
           "heading": "Dividend",
@@ -318,17 +318,21 @@
         },
         {
           "heading": "Calendar",
-          "text": "The latest results date on file is 19 Oct 2026, a quarterly result. 10 headlines are saved. The newest, from ScoutQuest on 30 Oct 2026, reads: Piramal Finance Q2 consolidated PAT surged 67% YoY as total AUM grew 24%, led by 86% retail loan share. Management targets 25% AUM and 50% PAT growth in FY27, while incremental debt cost fell to 8.5%."
+          "text": "The latest results date on file is 19 Oct 2026, a quarterly result. 10 headlines are saved. The newest, from ScoutQuest on 23 Nov 2026, reads: Piramal Finance shares have declined for the seventh consecutive session. Nomura and Emkay project up to a 26% potential upside for the stock."
         }
       ]
     }
   ],
-  "highlight": "red",
+  "firstPrint": {
+    "date": "2026-10-30",
+    "last": 1817
+  },
+  "highlight": "offwhite",
   "comment": null,
   "pe": {
-    "median": 30.06,
+    "median": 29.81,
     "high": 51.52,
-    "samples": 243,
-    "asOf": "2026-10-30"
+    "samples": 259,
+    "asOf": "2026-11-25"
   }
 }

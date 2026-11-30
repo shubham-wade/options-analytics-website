@@ -1,0 +1,304 @@
+{
+  "asOf": "2026-11-13",
+  "generatedAt": "2026-11-13T15:10:42.257Z",
+  "nifty": null,
+  "bankNifty": null,
+  "vix": null,
+  "sectors": [],
+  "contributors": {
+    "points": -155.06796016194994,
+    "pullers": [
+      {
+        "symbol": "BHARTIARTL",
+        "weight": 5.451214236036575,
+        "percentChange": 0.4770992366412214,
+        "points": 6.579779431415792
+      },
+      {
+        "symbol": "HINDUNILVR",
+        "weight": 1.4978569793924943,
+        "percentChange": 0.957446808510643,
+        "points": 3.6282262951525586
+      },
+      {
+        "symbol": "EICHERMOT",
+        "weight": 0.890723176199893,
+        "percentChange": 1.3379255530533847,
+        "points": 3.014977422396455
+      },
+      {
+        "symbol": "BSE",
+        "weight": 1.366016464763636,
+        "percentChange": 0.73162620552045,
+        "points": 2.5284510483937157
+      },
+      {
+        "symbol": "ITC",
+        "weight": 2.3422216893654957,
+        "percentChange": 0.33444816053511306,
+        "points": 1.9818289731387138
+      },
+      {
+        "symbol": "ASIANPAINT",
+        "weight": 0.9804091500891279,
+        "percentChange": 0.5322294500295683,
+        "points": 1.3201267184019172
+      },
+      {
+        "symbol": "BAJFINANCE",
+        "weight": 2.6019020698156763,
+        "percentChange": 0.17937219730941703,
+        "points": 1.1807431592822708
+      },
+      {
+        "symbol": "ONGC",
+        "weight": 0.7457368377048346,
+        "percentChange": 0.22271714922048996,
+        "points": 0.4201928121377988
+      },
+      {
+        "symbol": "NESTLEIND",
+        "weight": 0.7731940620260165,
+        "percentChange": 0.18240939011816593,
+        "points": 0.3568166115010651
+      },
+      {
+        "symbol": "APOLLOHOSP",
+        "weight": 0.7494294316339528,
+        "percentChange": 0.1291837933059307,
+        "points": 0.24493347316887773
+      }
+    ],
+    "draggers": [
+      {
+        "symbol": "HDFCBANK",
+        "weight": 10.658808413671734,
+        "percentChange": -1.021789979071766,
+        "points": -27.553683054481187
+      },
+      {
+        "symbol": "M&M",
+        "weight": 2.5970929169017576,
+        "percentChange": -1.9417475728155338,
+        "points": -12.758206347032793
+      },
+      {
+        "symbol": "SHRIRAMFIN",
+        "weight": 1.2025434595524622,
+        "percentChange": -3.3672046224347434,
+        "points": -10.24423783743656
+      },
+      {
+        "symbol": "ICICIBANK",
+        "weight": 9.750058297998299,
+        "percentChange": -0.40251572327044594,
+        "points": -9.928860876536898
+      },
+      {
+        "symbol": "TCS",
+        "weight": 2.1324392780333743,
+        "percentChange": -1.4289223714379335,
+        "points": -7.708940120128159
+      },
+      {
+        "symbol": "INFY",
+        "weight": 3.477150266239663,
+        "percentChange": -0.8425990271021582,
+        "points": -7.412313441673526
+      },
+      {
+        "symbol": "AXISBANK",
+        "weight": 3.302388752239907,
+        "percentChange": -0.8861419316404863,
+        "points": -7.403564209247819
+      },
+      {
+        "symbol": "TITAN",
+        "weight": 1.7396028771205583,
+        "percentChange": -1.5644364981003274,
+        "points": -6.885213632529214
+      },
+      {
+        "symbol": "GRASIM",
+        "weight": 1.0053211309950152,
+        "percentChange": -2.5971941314327935,
+        "points": -6.605696062393645
+      },
+      {
+        "symbol": "HINDALCO",
+        "weight": 1.1935762481425063,
+        "percentChange": -2.1161825726141057,
+        "points": -6.390173717533851
+      }
+    ]
+  },
+  "cash": {
+    "today": {
+      "date": "2026-11-13",
+      "fii": 5736.55,
+      "dii": -2253.58,
+      "combined": 3482.9700000000003
+    },
+    "fiveDay": {
+      "sessions": 5,
+      "fii": 47092.520000000004,
+      "dii": -30160.510000000002,
+      "combined": 16932.010000000002
+    },
+    "month": {
+      "label": "November 2026",
+      "sessions": 9,
+      "fii": 79302.72000000002,
+      "dii": -48388.33,
+      "combined": 30914.390000000007
+    }
+  },
+  "participants": [],
+  "participantAsOf": null,
+  "participantPrevious": null,
+  "futures": null,
+  "chains": [
+    {
+      "expiry": "17-Nov-2026",
+      "callOi": 3115654,
+      "putOi": 2587537,
+      "pcr": 0.8304956198602284,
+      "callOiChange": 359429,
+      "putOiChange": 247573,
+      "atmStrike": 25150,
+      "atmIv": 13.06,
+      "lowerPutIv": 14.3,
+      "upperCallIv": 14.08,
+      "topCalls": [
+        {
+          "strike": 26000,
+          "oi": 232521,
+          "change": 53882
+        },
+        {
+          "strike": 26500,
+          "oi": 201448,
+          "change": 35918
+        },
+        {
+          "strike": 25500,
+          "oi": 163385,
+          "change": 19004
+        }
+      ],
+      "topPuts": [
+        {
+          "strike": 24000,
+          "oi": 178428,
+          "change": 22625
+        },
+        {
+          "strike": 24500,
+          "oi": 144519,
+          "change": 10218
+        },
+        {
+          "strike": 25000,
+          "oi": 125027,
+          "change": 4304
+        }
+      ]
+    },
+    {
+      "expiry": "23-Nov-2026",
+      "callOi": 1218655,
+      "putOi": 1374153,
+      "pcr": 1.127598048668409,
+      "callOiChange": 129819,
+      "putOiChange": 74170,
+      "atmStrike": 25150,
+      "atmIv": 14.085,
+      "lowerPutIv": 14.99,
+      "upperCallIv": 14.25,
+      "topCalls": [
+        {
+          "strike": 26000,
+          "oi": 133874,
+          "change": 17044
+        },
+        {
+          "strike": 25500,
+          "oi": 70307,
+          "change": 8542
+        },
+        {
+          "strike": 23500,
+          "oi": 69989,
+          "change": -162
+        }
+      ],
+      "topPuts": [
+        {
+          "strike": 23000,
+          "oi": 108143,
+          "change": 2811
+        },
+        {
+          "strike": 25000,
+          "oi": 104638,
+          "change": -5658
+        },
+        {
+          "strike": 24000,
+          "oi": 89266,
+          "change": 10390
+        }
+      ]
+    }
+  ],
+  "volatility": null,
+  "portfolio": null,
+  "evidence": {
+    "supportive": [
+      "FII cash flow was net buying."
+    ],
+    "adverse": [
+      "DII cash flow was net selling."
+    ],
+    "inferred": [
+      "Nearest-expiry put-call ratio is 0.83, using put open interest divided by call open interest. A high or low ratio is context, not a signal by itself."
+    ]
+  },
+  "gaps": [
+    "NIFTY 50 open, high, low and close were not in the NSE index feed.",
+    "BANK NIFTY prices were not in the NSE index feed.",
+    "India VIX was not in the NSE index feed.",
+    "Sector index changes were not in the NSE index feed.",
+    "NIFTY 50 stock weights and point contributions were not available.",
+    "Participant-wise derivatives open interest was not available.",
+    "NIFTY option expiries were not listed."
+  ],
+  "settled": false,
+  "lastAttemptAt": "2026-11-13T15:10:41.798Z",
+  "sources": [
+    {
+      "name": "NSE index feed",
+      "detail": "NIFTY 50, BANK NIFTY, India VIX, advances and declines, sector moves. Unofficial site feed."
+    },
+    {
+      "name": "NSE NIFTY 50 constituents",
+      "detail": "Free-float weight at the previous close times today’s price change, scaled by the index divisor implied by those weights. The 50 estimates add up to the index move."
+    },
+    {
+      "name": "NSE participant-wise open interest",
+      "detail": "FII, DII, proprietary and client contracts. End-of-day file."
+    },
+    {
+      "name": "NSE option chain",
+      "detail": "Nearest two NIFTY expiries. Put-call ratio is put open interest divided by call open interest."
+    },
+    {
+      "name": "NSE futures volatility file",
+      "detail": "Daily underlying volatility for NIFTY. Not a 5-, 10- or 20-session realised figure."
+    },
+    {
+      "name": "Saved FII/DII cash file",
+      "detail": "Provisional combined cash-market nets. Five-day and month figures sum the saved sessions only."
+    }
+  ]
+}

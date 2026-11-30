@@ -1,19 +1,31 @@
-import { FLOW_START, expectedPublishedDate, isTradingDay, istDateIso } from "@/lib/flows/fii-dii";
-import { addCalendarDays } from "@/lib/pnl/daily";
+import { FLOW_START, isTradingDay, istDateIso } from "@/lib/flows/fii-dii";
+import { SPECIAL_SESSIONS, addCalendarDays } from "@/lib/pnl/daily";
 import { istParts } from "@/lib/time";
 
 /** Wait this long before trying a session again when a file was not up yet. */
 export const REPORT_RETRY_MS = 15 * 60 * 1000;
 
+/** A regular weekday session, or a named special session such as Muhurat. */
+export function isReportSession(iso: string): boolean {
+  return isTradingDay(iso) || Boolean(SPECIAL_SESSIONS[iso]);
+}
+
+/** The latest session whose close should already be out. Today counts only after 16:00 IST. */
 export function latestReportDate(now = new Date()): string {
-  return expectedPublishedDate(now);
+  const today = istDateIso(now);
+  const parts = istParts(now);
+  const ready = parts.hour * 60 + parts.minute >= 16 * 60;
+  if (isReportSession(today) && ready) return today;
+  let date = addCalendarDays(today, -1);
+  while (!isReportSession(date) && date >= FLOW_START) date = addCalendarDays(date, -1);
+  return date;
 }
 
 /** Trading sessions from the first saved cash date through the latest published session, newest first. */
 export function reportSessions(latest: string): string[] {
   const dates: string[] = [];
   for (let date = latest; date >= FLOW_START; date = addCalendarDays(date, -1)) {
-    if (isTradingDay(date)) dates.push(date);
+    if (isReportSession(date)) dates.push(date);
   }
   return dates;
 }
@@ -25,19 +37,19 @@ export function reportSessions(latest: string): string[] {
 export function liveCaptureAllowed(now: Date, asOf: string): boolean {
   if (asOf !== latestReportDate(now)) return false;
   const today = istDateIso(now);
-  if (!isTradingDay(today)) return true;
+  if (!isReportSession(today)) return true;
   const parts = istParts(now);
   const minutes = parts.hour * 60 + parts.minute;
   return minutes < 9 * 60 + 15 || minutes >= 16 * 60;
 }
 
 export function pendingReportDates(saved: string[], latest: string, limit = 5): string[] {
-  const have = new Set(saved.filter((date) => isTradingDay(date) && date >= FLOW_START && date <= latest));
+  const have = new Set(saved.filter((date) => isReportSession(date) && date >= FLOW_START && date <= latest));
   let newest = "";
   for (const date of have) if (date > newest) newest = date;
   const pending: string[] = [];
   for (let date = newest ? addCalendarDays(newest, 1) : latest; date <= latest && pending.length < limit; date = addCalendarDays(date, 1)) {
-    if (isTradingDay(date) && !have.has(date)) pending.push(date);
+    if (isReportSession(date) && !have.has(date)) pending.push(date);
   }
   return pending;
 }
@@ -64,7 +76,7 @@ export function resolveReportDate(requested: string | null, latest: string): str
     && /^\d{4}-\d{2}-\d{2}$/.test(requested)
     && requested >= FLOW_START
     && requested <= latest
-    && isTradingDay(requested)
+    && isReportSession(requested)
   ) {
     return requested;
   }

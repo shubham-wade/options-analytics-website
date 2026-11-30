@@ -9,6 +9,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { formatCrore, formatInr, formatIst, formatNumber, formatSigned, pnlClass } from "@/lib/format";
 import { flowLabel } from "@/lib/flows/fii-dii";
+import { SPECIAL_SESSIONS } from "@/lib/pnl/daily";
 import { narrateReport } from "@/lib/report/narrate";
 import type { CashSession, IndexContributor, IndexPrint, MarketReport, ParticipantRow } from "@/lib/report/types";
 
@@ -104,7 +105,7 @@ export function MarketReportView() {
                     onClick={() => void load(false, date)}
                     className={`shrink-0 rounded-md px-3 py-1.5 text-left text-sm lg:w-full ${active ? "bg-primary text-primary-foreground" : "text-muted-foreground hover:bg-muted hover:text-foreground"}`}
                   >
-                    {flowLabel(date)} {date.slice(0, 4)}
+                    {sessionLabel(date)}
                   </button>
                 );
               })}
@@ -114,7 +115,7 @@ export function MarketReportView() {
             <div>
               <h2 className="text-xl font-semibold tracking-tight">Daily market intelligence</h2>
               <p className="mt-1 text-sm text-muted-foreground">
-                {report ? `${flowLabel(report.asOf)} ${report.asOf.slice(0, 4)} · built ${formatIst(report.generatedAt)}` : "Opening the latest session."}
+                {report ? `${sessionLabel(report.asOf)} · built ${formatIst(report.generatedAt)}` : "Opening the latest session."}
                 {" "}The session is saved after 16:00 IST. If this machine is off then, it is fetched the next time the site is open. Facts are shown first. Readings of positioning are marked as inference.
               </p>
             </div>
@@ -269,6 +270,12 @@ function IndexCard({ print }: { print: IndexPrint | null }) {
       </CardContent>
     </Card>
   );
+}
+
+function sessionLabel(iso: string): string {
+  const name = SPECIAL_SESSIONS[iso];
+  const label = `${flowLabel(iso)} ${iso.slice(0, 4)}`;
+  return name ? `${label} · ${name}` : label;
 }
 
 function CashLines({ session, pending }: { session: CashSession | null; pending: boolean }) {

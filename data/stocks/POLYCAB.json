@@ -7,33 +7,33 @@
   "searchId": "polycab-india-ltd",
   "snapshots": [
     {
-      "date": "2026-10-30",
-      "savedAt": "2026-10-30T18:16:58.415Z",
+      "date": "2026-11-25",
+      "savedAt": "2026-11-25T11:51:58.418Z",
       "price": {
-        "last": 7787,
-        "change": 42,
-        "changePercent": 0.54,
-        "open": 7700,
-        "high": 7950,
-        "low": 7573.5,
-        "previousClose": 7745,
-        "volume": 346386,
-        "average": 7751.79,
-        "averageSource": "bars",
+        "last": 7379,
+        "change": 0,
+        "changePercent": 0,
+        "open": 7430,
+        "high": 7444,
+        "low": 7270.5,
+        "previousClose": 7430,
+        "volume": 573991,
+        "average": 7377.09,
+        "averageSource": "kite",
         "yearHigh": 10126,
         "yearLow": 6663,
-        "source": "groww"
+        "source": "kite"
       },
       "fundamentals": {
-        "marketCapCrore": 116722,
-        "pe": 36.45,
-        "industryPe": 38.66,
+        "marketCapCrore": 112068,
+        "pe": 34.99,
+        "industryPe": 34.02,
         "eps": 212.49,
-        "pb": 8.91,
+        "pb": 8.56,
         "roe": 24.1,
         "debtToEquity": 0.02,
-        "bookValue": 868.85,
-        "dividendYield": 0.61,
+        "bookValue": 868.83,
+        "dividendYield": 0.63,
         "faceValue": 10
       },
       "holding": {
@@ -109,7 +109,7 @@
           "year": "2025",
           "revenue": 22615.949,
           "profit": 2045.537,
-          "netWorth": 9906.794
+          "netWorth": 9909.824
         },
         {
           "year": "2026",
@@ -160,113 +160,113 @@
         {
           "symbol": "APARINDS",
           "name": "Apar Industries",
-          "marketCapCrore": 66290.82,
-          "pe": 48.14,
-          "pb": 7.78
+          "marketCapCrore": 59407.93,
+          "pe": 43.14,
+          "pb": 6.97
         },
         {
           "symbol": "KEI",
           "name": "KEI Industries",
-          "marketCapCrore": 36632.26,
-          "pe": 34.7,
-          "pb": 5.09
-        },
-        {
-          "symbol": "RRKABEL",
-          "name": "RR Kabel",
-          "marketCapCrore": 24059.24,
-          "pe": 35.8,
-          "pb": 7.92
+          "marketCapCrore": 36354.89,
+          "pe": 34.44,
+          "pb": 5.05
         },
         {
           "symbol": "DIACABS",
           "name": "Diamond Power Infrastructure",
-          "marketCapCrore": 20412.17,
-          "pe": 105.99,
-          "pb": 20.21
+          "marketCapCrore": 21781.75,
+          "pe": 79.87,
+          "pb": 28.51
+        },
+        {
+          "symbol": "RRKABEL",
+          "name": "RR Kabel",
+          "marketCapCrore": 20627.05,
+          "pe": 30.7,
+          "pb": 6.79
         },
         {
           "symbol": "FINCABLES",
           "name": "Finolex Cables",
-          "marketCapCrore": 17849.55,
-          "pe": 22.31,
-          "pb": 2.93
+          "marketCapCrore": 17966.55,
+          "pe": 19.73,
+          "pb": 2.77
         },
         {
           "symbol": "PRECWIRE",
           "name": "Precision Wires India",
-          "marketCapCrore": 7556.37,
-          "pe": 43.28,
-          "pb": 9.78
+          "marketCapCrore": 6910.14,
+          "pe": 37.88,
+          "pb": 7.07
         },
         {
           "symbol": "RAMRAT",
           "name": "Ram Ratna Wires",
-          "marketCapCrore": 5188.34,
-          "pe": 40.6,
-          "pb": 8.95
+          "marketCapCrore": 4758.47,
+          "pe": 33.58,
+          "pb": 7.58
         }
       ],
       "news": [
         {
-          "publishedAt": "2026-10-30T18:50:33",
+          "publishedAt": "2026-11-24T10:47:29",
+          "source": "ScoutQuest",
+          "title": "Polycab India scheduled three one-on-one institutional investor and analyst meetings in early December 2026. Meetings include Enam AMC and Wellington Management in Mumbai, alongside a virtual session with Schonfeld Strategic Advisors.",
+          "url": "https://sqst.in/0R2Kk"
+        },
+        {
+          "publishedAt": "2026-11-23T10:06:32",
+          "source": "ScoutQuest",
+          "title": "ICICI Securities bets on Polycab, while Nomura upgrades Piramal Finance. Goldman Sachs maintains a bearish view on Westlife Food.",
+          "url": "https://sqst.in/8l3Wc"
+        },
+        {
+          "publishedAt": "2026-11-23T07:38:18",
+          "source": "ScoutQuest",
+          "title": "ICICI Securities continues to recommend adding Polycab shares. The target price has been lowered to Rs 8,300 from Rs 9,335.",
+          "url": "https://sqst.in/shareMessage?msgId=912524937064200461"
+        },
+        {
+          "publishedAt": "2026-11-21T13:08:40",
           "source": "NDTV Profit",
-          "title": "NCLAT set aside insolvency proceedings against Polycab India, citing a pre-existing dispute over operational dues. The matter involved alleged dues of Rs 2.8 crore claimed by creditor Asier Metals for aluminium ingots.",
-          "url": "https://www.ndtvprofit.com/business/relief-for-polycab-nclat-sets-aside-insolvency-proceedings-cites-pre-existing-dispute-over-dues-12259657#publisher=newsstand"
+          "title": "Finolex Cables cut copper armoured cable prices by 5% to 6% amid falling global copper costs. Competitors Polycab India and RR Kabel are likely to follow with similar price reductions soon.",
+          "url": "https://www.ndtvprofit.com/business/finolex-cables-cuts-copper-armoured-cable-prices-by-up-to-6-percent-polycab-rr-kabel-may-follow-12357908#publisher=newsstand"
         },
         {
-          "publishedAt": "2026-10-30T11:17:15",
-          "source": "CNBC TV 18",
-          "title": "NCLAT set aside the insolvency petition against Polycab India, bringing relief following NCLT's earlier CIRP admission. MSCI deferred Polycab's index deletion, while markets watch for a possible reversal of its F&O exclusion.",
-          "url": "https://www.cnbctv18.com/market/polycab-india-share-price-nclat-sets-aside-insolvency-petition-asier-metals-fno-exclusion-reversal-criteria-impact-20023124.htm"
-        },
-        {
-          "publishedAt": "2026-10-30T10:48:51",
+          "publishedAt": "2026-11-20T09:45:48",
           "source": "ScoutQuest",
-          "title": "NCLT has set aside insolvency proceedings against Polycab, marking a key technical development for the stock. The stock traded in the green on relief rally, with earlier F&O restrictions expected to be reversed.",
-          "url": "https://sqst.in/X4n6q"
+          "title": "Motilal Oswal maintains Buy on Polycab India with a target of INR 10,000, implying a 33% upside from CMP INR 7,542. FY26-28 revenue and EBITDA CAGRs are estimated at 22% and 21%, with FMEG targeting 8-10% margins by FY30.",
+          "url": "https://sqst.in/dMG1u"
         },
         {
-          "publishedAt": "2026-10-30T10:44:31",
-          "source": "ET NOW",
-          "title": "NCLAT has set aside insolvency proceedings against Polycab India.",
-          "url": "https://x.com/ETNOWlive/status/2116036000703209700"
-        },
-        {
-          "publishedAt": "2026-10-30T10:41:07",
-          "source": "Livesquawk",
-          "title": "NCLAT has set aside the insolvency proceedings involving Polycab India. The ruling effectively overturns the earlier insolvency process decision.",
-          "url": null
-        },
-        {
-          "publishedAt": "2026-10-29T09:28:24",
+          "publishedAt": "2026-11-17T07:35:05",
           "source": "ScoutQuest",
-          "title": "Polycab's MSCI exclusion has been postponed, triggering an expected positive stock reaction. The stock had previously witnessed a sharp downtick following the initial exclusion report.",
-          "url": "https://sqst.in/XCLaJ"
+          "title": "CLSA maintains an Outperform rating on Polycab with a target price of ₹10,240. Growth is supported by premiumisation, exports, EHV, and data centers, despite an expected near-term volume slowdown.",
+          "url": "https://sqst.in/shareMessage?msgId=910349796895801839"
         },
         {
-          "publishedAt": "2026-10-28T10:21:03",
+          "publishedAt": "2026-11-16T11:25:15",
           "source": "BSE",
-          "title": "NCLAT directed MSCI not to delist Polycab India from the MSCI Index until it pronounces its final order. The directive was issued during the hearing of an appeal involving Asier Metals Private Limited against Polycab.",
-          "url": "https://www.bseindia.com/stockinfo/AnnPdfOpen.aspx?Pname=ead5c0dc-e464-4e53-8006-b861205174a9.pdf"
+          "title": "Polycab India scheduled one-on-one investor meetings with GIC and BNP Paribas on November 20, 2026. The company stated that only publicly available corporate and earnings presentations will be shared during the interactions.",
+          "url": "https://www.bseindia.com/stockinfo/AnnPdfOpen.aspx?Pname=a5d2906c-bc39-4fc9-8d6c-821f2f1c8789.pdf"
         },
         {
-          "publishedAt": "2026-10-23T14:33:06",
-          "source": "ScoutQuest",
-          "title": "Polycab India has scheduled seven institutional investor and analyst meetings between October 28 and December 1, 2026. The sessions include one-on-ones, group meets, and conferences, sharing only publicly available corporate and earnings information.",
-          "url": "https://sqst.in/LXgSU"
-        },
-        {
-          "publishedAt": "2026-10-19T16:44:45",
+          "publishedAt": "2026-11-13T13:24:28",
           "source": "Livesquawk",
-          "title": "Polycab India reiterated FY30 EBITDA margin targets of 11-13% for W&C and 8-10% for FMEG. The company expects operations at its EHV plant to commence in FY28.",
+          "title": "Polycab India announces a 3% price reduction on its flexible cables. The price cut becomes effective from November 16 (Monday).",
           "url": null
         },
         {
-          "publishedAt": "2026-10-16T15:09:16",
-          "source": "Financial Express",
-          "title": "Jefferies suggests Polycab stock could rally 33% despite facing emerging market competition.",
-          "url": "https://t.co/6VfHCYE398"
+          "publishedAt": "2026-11-06T22:02:15",
+          "source": "BSE",
+          "title": "Polycab India scheduled an in-person investor meeting with Habrok in Mumbai on November 12, 2026. The company will also meet HSBC Securities and Capital Markets on November 20, 2026.",
+          "url": "https://www.bseindia.com/stockinfo/AnnPdfOpen.aspx?Pname=72c96165-b9ed-4b62-ac86-80cc440b32ff.pdf"
+        },
+        {
+          "publishedAt": "2026-11-03T15:56:47",
+          "source": "ScoutQuest",
+          "title": "Polycab India allotted 3,403 equity shares of face value ₹10 each to employees under its ESOP Scheme 2018. The allotment follows option exercises on November 03, 2026, marking a routine, very small issuance.",
+          "url": "https://sqst.in/nnshM"
         }
       ],
       "dividends": [
@@ -310,7 +310,7 @@
       "notes": [
         {
           "heading": "Price",
-          "text": "Last is +16.87% from the 52-week low and −23.10% from the 52-week high."
+          "text": "Last is +10.75% from the 52-week low and −27.13% from the 52-week high."
         },
         {
           "heading": "Results",
@@ -322,7 +322,7 @@
         },
         {
           "heading": "Valuation",
-          "text": "P/E is 36.45 and the industry P/E is 38.66. Dividend yield is 0.61%. Debt to equity is 0.02. ROE is 24.10%."
+          "text": "P/E is 34.99 and the industry P/E is 34.02. Dividend yield is 0.63%. Debt to equity is 0.02. ROE is 24.10%."
         },
         {
           "heading": "Shareholding",
@@ -330,7 +330,7 @@
         },
         {
           "heading": "Peers",
-          "text": "Groww lists 7 peers. P/E on that list runs from 22.31 (Finolex Cables) to 105.99 (Diamond Power Infrastructure). This company’s P/E is 36.45. The industry P/E is 38.66."
+          "text": "Groww lists 7 peers. P/E on that list runs from 19.73 (Finolex Cables) to 79.87 (Diamond Power Infrastructure). This company’s P/E is 34.99. The industry P/E is 34.02."
         },
         {
           "heading": "Dividend",
@@ -338,17 +338,21 @@
         },
         {
           "heading": "Calendar",
-          "text": "The latest results date on file is 15 Oct 2026, a quarterly result. 10 headlines are saved. The newest, from NDTV Profit on 30 Oct 2026, reads: NCLAT set aside insolvency proceedings against Polycab India, citing a pre-existing dispute over operational dues. The matter involved alleged dues of Rs 2.8 crore claimed by creditor Asier Metals for aluminium ingots."
+          "text": "The latest results date on file is 15 Oct 2026, a quarterly result. 10 headlines are saved. The newest, from ScoutQuest on 24 Nov 2026, reads: Polycab India scheduled three one-on-one institutional investor and analyst meetings in early December 2026. Meetings include Enam AMC and Wellington Management in Mumbai, alongside a virtual session with Schonfeld Strategic Advisors."
         }
       ]
     }
   ],
-  "highlight": "red",
+  "firstPrint": {
+    "date": "2026-10-30",
+    "last": 7787
+  },
+  "highlight": "offwhite",
   "comment": null,
   "pe": {
-    "median": 40.16,
+    "median": 40,
     "high": 62.96,
-    "samples": 395,
-    "asOf": "2026-10-30"
+    "samples": 399,
+    "asOf": "2026-11-25"
   }
 }

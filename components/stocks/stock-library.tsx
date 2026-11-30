@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useEffect, useRef, useState, type CSSProperties, type FormEvent } from "react";
+import { useEffect, useRef, useState, type FormEvent } from "react";
 import { RefreshCw } from "lucide-react";
 import { LabHeader } from "@/components/dashboard/lab-header";
 import { ThemeToggle } from "@/components/theme/theme-toggle";
@@ -11,11 +11,20 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { formatNumber, formatRupee, formatSigned, pnlClass } from "@/lib/format";
 import { StockHighlightPicker } from "@/components/stocks/stock-highlight";
-import { highlightFrameClass, highlightToneStyle, screenerUrl, sortByHighlight, toStockSummary } from "@/lib/stocks/parse";
+import { screenerUrl, sortByHighlight, toStockSummary } from "@/lib/stocks/parse";
+import { ratingStars } from "@/lib/stocks/rating";
 import { cn } from "@/lib/utils";
 import type { StockFile, StockHighlight, StockSummary } from "@/lib/stocks/types";
 
 const HIGHLIGHT_SORT_HOLD_MS = 5000;
+
+function ratingEdge(score: number | null | undefined): string {
+  if (score == null) return "border-l-slate-400";
+  if (score >= 8) return "border-l-emerald-400";
+  if (score >= 7) return "border-l-sky-400";
+  if (score >= 6) return "border-l-amber-400";
+  return "border-l-rose-400";
+}
 
 export function StockLibrary() {
   const router = useRouter();
@@ -132,7 +141,7 @@ export function StockLibrary() {
   }
 
   return (
-    <>
+    <div className="stocks-desk">
       <LabHeader kicker="Stock files" live={false} refreshing={refreshing}>
         <ThemeToggle />
         <Button variant="outline" size="sm" asChild>
@@ -153,7 +162,7 @@ export function StockLibrary() {
       </LabHeader>
       <main className="mx-auto flex max-w-[1440px] flex-col gap-6 px-4 py-6 md:px-6">
         <p className="max-w-3xl text-sm text-muted-foreground">
-          Each NSE symbol is a file under this page. A save stores the latest price, valuation, shareholding, and published results, and replaces the reading if you save again the same day. The next day is a new snapshot, so you can see what moved. Remove on a file page drops that file after a confirm. These files do not say whether a stock is worth buying.
+          Each NSE symbol is a file under this page. A save stores the latest price, valuation, shareholding, and published results, and replaces the previous reading. Refresh does the same for every saved file. Remove on a file page drops that file after a confirm. These files do not say whether a stock is worth buying.
         </p>
         <form onSubmit={(event) => void save(event)} className="flex max-w-md flex-wrap items-center gap-2">
           <Input
@@ -187,11 +196,10 @@ export function StockLibrary() {
             <Card
               key={stock.symbol}
               className={cn(
-                "relative h-full overflow-visible border-2 transition-[border-color,box-shadow] duration-500",
-                highlightFrameClass(stock.highlight),
+                "relative h-full overflow-visible border-l-4",
+                ratingEdge(stock.ratingScore),
                 refreshing && refreshSymbol === stock.symbol && "opacity-70",
               )}
-              style={highlightToneStyle(stock.highlight) as CSSProperties}
             >
               <div className="absolute right-2 top-2 z-10">
                 <StockHighlightPicker
@@ -212,6 +220,15 @@ export function StockLibrary() {
                   <p className="text-2xl font-semibold tabular-nums">{formatRupee(stock.price)}</p>
                   <p className={`text-sm tabular-nums ${pnlClass(stock.changePercent)}`}>
                     {stock.changePercent == null ? "—" : `${formatNumber(stock.changePercent)}% today`}
+                  </p>
+                </CardContent>
+                <CardContent className="flex items-baseline gap-2 pt-0">
+                  <p className="text-lg font-semibold tabular-nums">
+                    {stock.ratingScore == null ? "—" : stock.ratingScore.toFixed(1)}
+                    <span className="ml-1 text-sm font-medium text-muted-foreground">/ 10</span>
+                  </p>
+                  <p className="text-amber-500" aria-label={stock.ratingScore == null ? "No overall rating" : `Overall rating ${stock.ratingScore.toFixed(1)} out of 10`}>
+                    {ratingStars(stock.ratingScore ?? null)}
                   </p>
                 </CardContent>
                 <CardContent className="space-y-1 pt-0 text-xs text-muted-foreground">
@@ -249,6 +266,6 @@ export function StockLibrary() {
         </div>
         {stocks.length === 0 ? <p className="text-sm text-muted-foreground">No stock files yet.</p> : null}
       </main>
-    </>
+    </div>
   );
 }

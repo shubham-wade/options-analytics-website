@@ -7,42 +7,42 @@
   "searchId": "syrma-sgs-technology-ltd",
   "snapshots": [
     {
-      "date": "2026-10-30",
-      "savedAt": "2026-10-30T18:17:04.692Z",
+      "date": "2026-11-25",
+      "savedAt": "2026-11-25T11:52:03.941Z",
       "price": {
-        "last": 1625.3,
-        "change": -43.7,
-        "changePercent": -2.62,
-        "open": 1675,
-        "high": 1686,
-        "low": 1622.3,
-        "previousClose": 1669,
-        "volume": 1509043,
-        "average": 1647.38,
-        "averageSource": "bars",
+        "last": 1434,
+        "change": 0,
+        "changePercent": 0,
+        "open": 1500.3,
+        "high": 1529.1,
+        "low": 1426.2,
+        "previousClose": 1491.1,
+        "volume": 1035317,
+        "average": 1455.71,
+        "averageSource": "kite",
         "yearHigh": 1822.6,
         "yearLow": 634.5,
-        "source": "groww"
+        "source": "kite"
       },
       "fundamentals": {
-        "marketCapCrore": 32172,
-        "pe": 80.1,
-        "industryPe": 73.38,
-        "eps": 20.83,
-        "pb": 11.24,
-        "roe": 11.1,
-        "debtToEquity": 0.14,
-        "bookValue": 148.44,
-        "dividendYield": 0.09,
+        "marketCapCrore": 28751,
+        "pe": 62.57,
+        "industryPe": 57.14,
+        "eps": 23.83,
+        "pb": 9.45,
+        "roe": 13.85,
+        "debtToEquity": 0.27,
+        "bookValue": 157.74,
+        "dividendYield": 0.1,
         "faceValue": 10
       },
       "holding": {
         "quarter": "Sep '26",
-        "promoter": 41.63,
-        "mutualFunds": 8.85,
-        "insurance": 5.59,
-        "foreignInstitutions": 9.66,
-        "retailAndOthers": 34.27
+        "promoter": 41.71,
+        "mutualFunds": 8.87,
+        "insurance": 5.6,
+        "foreignInstitutions": 9.68,
+        "retailAndOthers": 34.14
       },
       "holdings": [
         {
@@ -79,11 +79,11 @@
         },
         {
           "quarter": "Sep '26",
-          "promoter": 41.63,
-          "mutualFunds": 8.85,
-          "insurance": 5.59,
-          "foreignInstitutions": 9.66,
-          "retailAndOthers": 34.27
+          "promoter": 41.71,
+          "mutualFunds": 8.87,
+          "insurance": 5.6,
+          "foreignInstitutions": 9.68,
+          "retailAndOthers": 34.14
         }
       ],
       "years": [
@@ -158,115 +158,115 @@
       },
       "peers": [
         {
-          "symbol": "DIXON",
-          "name": "Dixon Technologies (India)",
-          "marketCapCrore": 70309.47,
-          "pe": 33.77,
-          "pb": 15.03
-        },
-        {
-          "symbol": "CPPLUS",
-          "name": "Aditya Infotech",
-          "marketCapCrore": 48451.74,
-          "pe": 101.52,
-          "pb": 14.35
-        },
-        {
           "symbol": "NETWEB",
           "name": "Netweb Technologies India",
-          "marketCapCrore": 26087.37,
-          "pe": 71.3,
-          "pb": 12.4
+          "marketCapCrore": 23846.49,
+          "pe": 65.17,
+          "pb": 11.33
         },
         {
           "symbol": "KAYNES",
           "name": "Kaynes Technology India",
-          "marketCapCrore": 21380.45,
-          "pe": 61.84,
-          "pb": 4.5
+          "marketCapCrore": 18882.8,
+          "pe": 74.61,
+          "pb": 3.83
         },
         {
           "symbol": "AVALON",
           "name": "Avalon Technologies",
-          "marketCapCrore": 13787.12,
-          "pe": 103.17,
-          "pb": 19.1
-        },
-        {
-          "symbol": "EBGNG",
-          "name": "GNG Electronics",
-          "marketCapCrore": 7868.5,
-          "pe": 55.26,
-          "pb": 10.38
+          "marketCapCrore": 11211.51,
+          "pe": 75.53,
+          "pb": 14.06
         },
         {
           "symbol": "CELLO",
           "name": "Cello World",
-          "marketCapCrore": 7724.69,
-          "pe": 23.82,
-          "pb": 3.37
+          "marketCapCrore": 8480.24,
+          "pe": 26.93,
+          "pb": 3
+        },
+        {
+          "symbol": "CYIENTDLM",
+          "name": "Cyient DLM",
+          "marketCapCrore": 6172.06,
+          "pe": 73.49,
+          "pb": 5.78
+        },
+        {
+          "symbol": "CENTUM",
+          "name": "Centum Electronics",
+          "marketCapCrore": 6120.88,
+          "pe": 89.99,
+          "pb": 13.3
+        },
+        {
+          "symbol": "EBGNG",
+          "name": "GNG Electronics",
+          "marketCapCrore": 5527.85,
+          "pe": 33.28,
+          "pb": 6.49
         }
       ],
       "news": [
         {
-          "publishedAt": "2026-10-30T19:21:49",
-          "source": "CNBC TV 18",
-          "title": "Syrma SGS Technology Q2 net profit jumped 83% YoY to ₹117 crore, with revenue rising 73.6% to ₹1,990 crore. EBITDA grew 67.8% to ₹193 crore, driven by automotive and consumer segments, while margins contracted slightly to 9.7%.",
-          "url": "https://www.cnbctv18.com/market/syrma-sgs-share-price-q2-results-profit-rs117-crore-revenue-20023631.htm"
-        },
-        {
-          "publishedAt": "2026-10-28T08:19:01",
-          "source": "CNBC-AWAAZ",
-          "title": "Six new stocks including Coromandel, Karur Vysya Bank, and Data Patterns enter the F&O segment today. Joined by CUB, Navin Fluorine, and Syrma SGS, the total count of F&O companies rises to 219.",
-          "url": "https://x.com/CNBC_Awaaz/status/2115274608731377983"
-        },
-        {
-          "publishedAt": "2026-10-27T13:30:33",
-          "source": "ScoutQuest",
-          "title": "Syrma SGS reported weak Q2 results as margins dropped 700 basis points due to consumer business headwinds and employee costs. Management plans lower FY27 capex than guided 660 crore rupees and will reassess its consumer business EBITDA breakeven timeline.",
-          "url": "https://sqst.in/PGyvs"
-        },
-        {
-          "publishedAt": "2026-10-26T13:56:47",
-          "source": "BSE",
-          "title": "Syrma SGS Technology will host an earnings conference call on November 2, 2026, at 10:30 AM IST. The call will discuss unaudited financial results for the quarter and half-year ended September 30, 2026.",
-          "url": "https://www.bseindia.com/stockinfo/AnnPdfOpen.aspx?Pname=25503660-79d3-4706-a0f9-b0d0d89aac2c.pdf"
-        },
-        {
-          "publishedAt": "2026-10-20T13:44:42",
+          "publishedAt": "2026-11-25T08:41:20",
           "source": "NDTV Profit",
-          "title": "JPMorgan rates Dixon Technologies and Amber Enterprises Overweight with targets of Rs 16,200 and Rs 8,350, favoring high ROCE and growth. The brokerage is Underweight on Syrma, Avalon, and Cyient DLM, urging investors to evaluate ROCE alongside earnings growth.",
-          "url": "https://www.ndtvprofit.com/markets/cyient-dlm-amber-dixon-technologies-jpmorgans-top-ems-picks-amid-growth-value-debate-12209961#publisher=newsstand"
+          "title": "JPMorgan named Dixon Technologies its top EMS pick, driven by strong quarterly volume guidance and Motorola export orders. Brokerage noted Syrma SGS faces margin dilution risks, while Amber Enterprises remains preferred despite lacking near-term triggers.",
+          "url": "https://www.ndtvprofit.com/markets/dixon-tech-remains-jpmorgans-top-ems-pick-despite-memory-price-concerns-heres-why-12373251#publisher=newsstand"
         },
         {
-          "publishedAt": "2026-10-09T12:00:00",
-          "source": "The Economic Times",
-          "title": "Essencore has partnered with Syrma SGS to strengthen local manufacturing capabilities and expand presence in India. The tie-up is part of Hong Kong-based Essencore's strategy involving initiatives and collaborations with local manufacturers.",
-          "url": "https://economictimes.indiatimes.com/news/company/corporate-trends/essencore-partners-syrma-sgs-to-expand-local-manufacturing-in-india/articleshow/134834839.cms"
-        },
-        {
-          "publishedAt": "2026-10-01T12:08:11",
-          "source": "BSE",
-          "title": "Franklin Templeton Mutual Fund sold 110,190 equity shares, representing a 0.1% stake, in Syrma SGS Technology Ltd via an open market transaction on September 30, 2026. Following the sale, Franklin Templeton Mutual Fund's total holding in the company decreased from 5,918,313 shares (3.1%) to 5,808,123 shares (3.1%).",
-          "url": "https://www.bseindia.com/stockinfo/AnnPdfOpen.aspx?Pname=F04056AB_7A22_4A6B_A71B_B4240EB06F43_120808.pdf"
-        },
-        {
-          "publishedAt": "2026-09-29T10:11:00",
+          "publishedAt": "2026-11-23T16:41:53",
           "source": "Financial Express",
-          "title": "JPMorgan has downgraded Syrma SGS Technology, Avalon Technologies, and Cyient DLM despite 47% EPS growth, arguing that strong earnings growth alone may not justify the premium valuations of the three EMS companies. The brokerage's comparison places revenue growth, earnings growth, return on capital employed (ROCE), and working capital at the centre of the valuation debate.",
-          "url": "https://www.financialexpress.com/market/syrma-cyient-avalon-jpmorgan-downgrades-all-3-despite-47-eps-growthheres-why-4349412/"
+          "title": "Emkay sees up to 39% upside in one EMS stock among Dixon, Syrma, and Kaynes. The brokerage has also assigned a 'Reduce' rating to one stock in the sector.",
+          "url": "https://t.co/A3b7yN144y"
         },
         {
-          "publishedAt": "2026-09-22T15:16:46",
-          "source": "Business Standard",
-          "title": "RBL Bank, Engineers India, Syrma, and JSW Infra rallied up to 7%, hitting 52-week highs before paring gains. Syrma surged 146% YTD, supported by new MedTech facilities, while RBL Bank saw improved asset quality and analyst upgrades.",
-          "url": "https://www.business-standard.com/markets/news/rbl-bank-engineers-india-syrma-jsw-infra-rally-up-to-7-log-52-wk-highs-126092200692_1.html"
-        },
-        {
-          "publishedAt": "2026-09-22T11:03:53",
+          "publishedAt": "2026-11-23T07:35:08",
           "source": "ScoutQuest",
-          "title": "Syrma SGS Technology plans $600M semiconductor capex, contingent on partner deal.",
-          "url": "https://sqst.in/orffr"
+          "title": "CLSA reports strong core EMS demand, projecting Syrma SGS's auto revenue could hit Rs 1,700-1,800 crore. Data centers offer an annual revenue opportunity of Rs 700-800 crore for the company.",
+          "url": "https://sqst.in/shareMessage?msgId=912524140540703469"
+        },
+        {
+          "publishedAt": "2026-11-20T12:09:11",
+          "source": "Financial Express",
+          "title": "Post Q2, Nuvama picks PG Electroplast, Syrma, and Amber as top EMS bets over Dixon and Kaynes.",
+          "url": "https://t.co/1qNQTgNQMU"
+        },
+        {
+          "publishedAt": "2026-11-18T16:27:25",
+          "source": "ScoutQuest",
+          "title": "Syrma SGS invested ₹15.0 crore to acquire ~3.1 lakh rights issue shares in subsidiary Syrma Kaga at ₹496 each. Post-issue, Syrma SGS retains a 60% stake with ~3.1 lakh shares, while partner Kaga infused ₹10.0 crore.",
+          "url": "https://sqst.in/C8XdB"
+        },
+        {
+          "publishedAt": "2026-11-18T08:54:02",
+          "source": "Livesquawk",
+          "title": "HSBC maintains a Buy on Syrma SGS with a target price of Rs 2000, citing its diversified electronics portfolio. The company holds a Rs 74bn order book, targeting 30%-35% EBITDA growth and US$1bn revenue by FY28.",
+          "url": null
+        },
+        {
+          "publishedAt": "2026-11-03T08:36:26",
+          "source": "ET NOW",
+          "title": "HDFC Securities has raised its target price on Syrma SGS Technology.",
+          "url": "https://x.com/ETNOWlive/status/2117453321799893383"
+        },
+        {
+          "publishedAt": "2026-11-02T18:29:28",
+          "source": "BSE",
+          "title": "Syrma SGS Technology made available the audio recording of its conference call held on November 02, 2026. The call discussed unaudited financial results for the quarter and half year ended September 30, 2026.",
+          "url": "https://www.bseindia.com/stockinfo/AnnPdfOpen.aspx?Pname=2de9bd50-126b-4ea9-bb9d-66137022a18a.pdf"
+        },
+        {
+          "publishedAt": "2026-11-02T15:12:25",
+          "source": "ScoutQuest",
+          "title": "Syrma SGS fell 6% despite raising guidance to 40-45%, as implied H2 growth slowed to 25%. The order book stands at 7,420 crores with 10-10.5% margins, supported by higher export and ODM share.",
+          "url": "https://sqst.in/gOS38"
+        },
+        {
+          "publishedAt": "2026-11-02T10:18:00",
+          "source": "ScoutQuest",
+          "title": "Syrma SGS targets over ₹1,000 crore in ODM revenue this year, with exports projected to reach around ₹1,700 crore. The Ellie Master JV is expected to generate ₹150-200 crore next year, while ROCE is targeted to reach 25%.",
+          "url": "https://sqst.in/6pHv8"
         }
       ],
       "dividends": [
@@ -310,7 +310,7 @@
       "notes": [
         {
           "heading": "Price",
-          "text": "Last is +156.15% from the 52-week low and −10.83% from the 52-week high."
+          "text": "Last is +126.00% from the 52-week low and −21.32% from the 52-week high."
         },
         {
           "heading": "Results",
@@ -322,15 +322,15 @@
         },
         {
           "heading": "Valuation",
-          "text": "P/E is 80.10 and the industry P/E is 73.38. Dividend yield is 0.09%. Debt to equity is 0.14. ROE is 11.10%."
+          "text": "P/E is 62.57 and the industry P/E is 57.14. Dividend yield is 0.10%. Debt to equity is 0.27. ROE is 13.85%."
         },
         {
           "heading": "Shareholding",
-          "text": "From Sep '25 to Sep '26, foreign institutions went from 7.41% to 9.66% and mutual funds went from 10.65% to 8.85%."
+          "text": "From Sep '25 to Sep '26, foreign institutions went from 7.41% to 9.68% and mutual funds went from 10.65% to 8.87%."
         },
         {
           "heading": "Peers",
-          "text": "Groww lists 7 peers. P/E on that list runs from 23.82 (Cello World) to 103.17 (Avalon Technologies). This company’s P/E is 80.10. The industry P/E is 73.38."
+          "text": "Groww lists 7 peers. P/E on that list runs from 26.93 (Cello World) to 89.99 (Centum Electronics). This company’s P/E is 62.57. The industry P/E is 57.14."
         },
         {
           "heading": "Dividend",
@@ -338,17 +338,21 @@
         },
         {
           "heading": "Calendar",
-          "text": "The latest results date on file is 30 Oct 2026, a quarterly result. 10 headlines are saved. The newest, from CNBC TV 18 on 30 Oct 2026, reads: Syrma SGS Technology Q2 net profit jumped 83% YoY to ₹117 crore, with revenue rising 73.6% to ₹1,990 crore. EBITDA grew 67.8% to ₹193 crore, driven by automotive and consumer segments, while margins contracted slightly to 9.7%."
+          "text": "The latest results date on file is 30 Oct 2026, a quarterly result. 10 headlines are saved. The newest, from NDTV Profit on 25 Nov 2026, reads: JPMorgan named Dixon Technologies its top EMS pick, driven by strong quarterly volume guidance and Motorola export orders. Brokerage noted Syrma SGS faces margin dilution risks, while Amber Enterprises remains preferred despite lacking near-term triggers."
         }
       ]
     }
   ],
-  "highlight": "red",
+  "firstPrint": {
+    "date": "2026-10-30",
+    "last": 1625.3
+  },
+  "highlight": "offwhite",
   "comment": null,
   "pe": {
-    "median": 65.09,
+    "median": 65.49,
     "high": 104.95,
-    "samples": 220,
-    "asOf": "2026-10-30"
+    "samples": 224,
+    "asOf": "2026-11-25"
   }
 }

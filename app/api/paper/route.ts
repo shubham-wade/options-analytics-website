@@ -1,19 +1,12 @@
 import { NextResponse } from "next/server";
 import { loadPaperDesk, paperBuy, paperSell } from "@/lib/paper/book";
-import { PaperError } from "@/lib/paper/lots";
-import { StockError } from "@/lib/stocks/book";
+import { paperHttpStatus, PaperError } from "@/lib/paper/lots";
+import { stockHttpStatus, StockError } from "@/lib/stocks/book";
 
 export const dynamic = "force-dynamic";
 
 function errorStatus(error: PaperError | StockError): number {
-  if (error instanceof StockError) {
-    if (error.code === "invalid_symbol") return 400;
-    if (error.code === "not_found") return 404;
-    return 502;
-  }
-  if (error.code === "not_found") return 404;
-  if (error.code === "quote") return 502;
-  return 400;
+  return error instanceof StockError ? stockHttpStatus(error) : paperHttpStatus(error);
 }
 
 export async function GET() {

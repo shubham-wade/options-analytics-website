@@ -10,6 +10,7 @@ import { ExpiryPayoffChart } from "@/components/dashboard/payoff-chart";
 import { MarketContext, oiLevels, useMarketBrief } from "@/components/dashboard/market-context";
 import { DecayStrip } from "@/components/dashboard/decay-strip";
 import { DirectionMix } from "@/components/dashboard/direction-mix";
+import { GiftNiftyCard } from "@/components/dashboard/gift-nifty";
 import { ScenarioTable } from "@/components/dashboard/scenario-table";
 import { Section } from "@/components/dashboard/section";
 import { LabHeader } from "@/components/dashboard/lab-header";
@@ -30,6 +31,7 @@ import {
   type ManualEntry,
   type PreparedManualLeg,
 } from "@/lib/manual/book";
+import { exitOnIstDay, manualExitPnl, parseExitPrice, parseStoredExits, type ManualExit } from "@/lib/manual/exit";
 import type { ListedNiftyOption, ManualLookup } from "@/lib/kite/lookup";
 import { parseNiftyOptionSymbol } from "@/lib/kite/positions";
 import { markedFromClosePnl, positionPnl, sumNullable } from "@/lib/pricing/pnl";
@@ -45,6 +47,7 @@ const selectClass =
 interface StoredBook {
   spot: string;
   rows: ManualEntry[];
+  exits: ManualExit[];
   moveText: string;
   horizon: string;
   customDays: string;
@@ -68,6 +71,9 @@ export function ManualLab() {
   const brief = useMarketBrief();
   const [spotText, setSpotText] = useState("");
   const [rows, setRows] = useState<ManualEntry[]>([blankEntry()]);
+  const [exits, setExits] = useState<ManualExit[]>([]);
+  const [exitPrompt, setExitPrompt] = useState<{ id: string; price: string } | null>(null);
+  const [exitError, setExitError] = useState<string | null>(null);
   const [moveText, setMoveText] = useState(DEFAULT_SPOT_MOVES.join(", "));
   const [horizon, setHorizon] = useState("0");
   const [customDays, setCustomDays] = useState("2");
@@ -92,6 +98,7 @@ export function ManualLab() {
     if (stored) {
       setSpotText(stored.spot);
       setRows(stored.rows.length > 0 ? stored.rows : [freshEntry()]);
+      setExits(stored.exits);
       setMoveText(stored.moveText);
       setHorizon(stored.horizon);
       setCustomDays(stored.customDays);
@@ -105,11 +112,11 @@ export function ManualLab() {
 
   useEffect(() => {
     if (!ready) return;
-    const book: StoredBook = { spot: spotText, rows, moveText, horizon, customDays, ivMode, ivPoints, ratePct, divPct };
+    const book: StoredBook = { spot: spotText, rows, exits, moveText, horizon, customDays, ivMode, ivPoints, ratePct, divPct };
     const existing = readStoredBook();
     if (existing && isBlankManualDraft(book.rows, book.spot) && !isBlankManualDraft(existing.rows, existing.spot)) return;
     window.localStorage.setItem(STORAGE_KEY, JSON.stringify(book));
-  }, [ready, spotText, rows, moveText, horizon, customDays, ivMode, ivPoints, ratePct, divPct]);
+  }, [ready, spotText, rows, exits, moveText, horizon, customDays, ivMode, ivPoints, ratePct, divPct]);
 
   const symbolKey = rows
     .map((row) => row.symbol.trim().toUpperCase())
@@ -240,6 +247,10 @@ export function ManualLab() {
   });
   const tradeBook = sumNullable(tradeCandidates.map((candidate) => candidate.pnl));
   const tradeById = new Map(tradeCandidates.map((candidate) => [candidate.id, candidate.pnl]));
+  const exitBooks = exits.map((exit) => ({ exit, pnl: manualExitPnl(exit) }));
+  const todayExits = exitBooks.filter((item) => exitOnIstDay(item.exit.exitedAt, model.now));
+  const tradeCombined = sumNullable([...tradeCandidates.map((candidate) => candidate.pnl), ...exitBooks.map((item) => item.pnl.trade)]);
+  const dayCombined = sumNullable([...dayCandidates.map((candidate) => candidate.pnl), ...todayExits.map((item) => item.pnl.day)]);
   const qualityNotes = [
     ...(live?.warnings ?? []),
     ...model.legs.flatMap((leg) => {
@@ -274,6 +285,42 @@ export function ManualLab() {
       delete next[id];
       return next;
     });
+    setExitPrompt((current) => (current?.id === id ? null : current));
+    setExitError(null);
+  }
+
+  function startExit(row: ManualEntry) {
+    const quantity = Number(row.quantity.trim().replace("−", "-"));
+    if (!row.symbol.trim() || !Number.isFinite(quantity) || quantity === 0) {
+      removeRow(row.id);
+      return;
+    }
+    const quote = liveBySymbol.get(row.symbol.trim().toUpperCase());
+    setExitError(null);
+    setExitPrompt({ id: row.id, price: quote?.price != null ? String(quote.price) : "" });
+  }
+
+  function confirmExit(row: ManualEntry) {
+    if (exitPrompt?.id !== row.id) return;
+    const exitPrice = parseExitPrice(exitPrompt.price);
+    if (exitPrice === null) {
+      setExitError("Enter the premium you exited at.");
+      return;
+    }
+    const quantity = Number(row.quantity.trim().replace("−", "-"));
+    const average = Number(row.average.trim().replace("−", "-"));
+    const quote = liveBySymbol.get(row.symbol.trim().toUpperCase());
+    const exit: ManualExit = {
+      id: crypto.randomUUID(),
+      symbol: row.symbol.trim().toUpperCase(),
+      quantity,
+      average: Number.isFinite(average) && average > 0 ? average : null,
+      exitPrice,
+      previousClose: quote?.previousClose ?? null,
+      exitedAt: new Date().toISOString(),
+    };
+    setExits((current) => [exit, ...current]);
+    removeRow(row.id);
   }
 
   function chooseContract(id: string, expiry: string, strike: string, right: string) {
@@ -338,25 +385,34 @@ export function ManualLab() {
             detail={live?.vix.change != null ? `${formatSigned(live.vix.change, 2)} today` : connected ? "Kite quote" : "Connect Zerodha"}
             className={pnlClass(live?.vix.change)}
           />
+          <GiftNiftyCard />
           <Metric
             label="Trade P&L"
-            value={formatInr(tradeCandidates.length > 0 ? tradeBook.total : null)}
-            detail={tradeCandidates.length === 0 ? "Needs an average and a live price" : "Live price versus the average. This is the model, not the broker."}
-            className={pnlClass(tradeBook.total)}
+            value={formatInr(tradeCandidates.length > 0 || exits.length > 0 ? tradeCombined.total : null)}
+            detail={
+              exits.length > 0
+                ? "Open marks use the live price. An exit uses the price you entered."
+                : tradeCandidates.length === 0
+                  ? "Needs an average and a live price"
+                  : "Live price versus the average. This is the model, not the broker."
+            }
+            className={pnlClass(tradeCombined.total)}
           />
           <Metric
             label="Day's P&L"
-            value={formatInr(dayCandidates.length > 0 ? dayBook.total : null)}
+            value={formatInr(dayCandidates.length > 0 || todayExits.length > 0 ? dayCombined.total : null)}
             detail={
-              !live
-                ? "Connect Zerodha to read the previous close"
-                : dayCandidates.length === 0
-                  ? "Add a contract to mark it from the previous close"
-                  : dayBook.complete
-                    ? "Live price versus the previous close"
-                    : "Previous close is missing for a contract"
+              todayExits.length > 0
+                ? "An exit uses the price you entered against the previous close, and counts on the day you marked it."
+                : !live
+                  ? "Connect Zerodha to read the previous close"
+                  : dayCandidates.length === 0
+                    ? "Add a contract to mark it from the previous close"
+                    : dayBook.complete
+                      ? "Live price versus the previous close"
+                      : "Previous close is missing for a contract"
             }
-            className={pnlClass(dayBook.total)}
+            className={pnlClass(dayCombined.total)}
           />
           <Metric label="Portfolio delta" value={formatNumber(greeks?.delta ?? null, 1)} detail={withScope(greeks && !greeks.complete ? "Partial" : "Model, per point")} />
           <Metric label="Portfolio gamma" value={formatNumber(greeks?.gamma ?? null, 4)} detail={withScope("Per one index point")} />
@@ -465,10 +521,33 @@ export function ManualLab() {
                     />
                     <span className="text-xs text-muted-foreground">In model</span>
                   </div>
-                  <Button type="button" variant="ghost" onClick={() => removeRow(row.id)}>
+                  <Button type="button" variant="ghost" onClick={() => startExit(row)}>
                     Remove
                   </Button>
                 </div>
+                {exitPrompt?.id === row.id ? (
+                  <div className="grid gap-3 md:col-span-6 sm:grid-cols-[minmax(0,16rem)_auto_auto] sm:items-end">
+                    <Field label="Exit price" hint="The premium you actually exited at. The live quote is only a starting figure.">
+                      <Input
+                        value={exitPrompt.price}
+                        inputMode="decimal"
+                        aria-label="Exit price"
+                        autoFocus
+                        onChange={(event) => {
+                          setExitPrompt({ id: row.id, price: event.target.value });
+                          setExitError(null);
+                        }}
+                      />
+                    </Field>
+                    <Button type="button" onClick={() => confirmExit(row)}>
+                      Mark exit
+                    </Button>
+                    <Button type="button" variant="ghost" onClick={() => { setExitPrompt(null); setExitError(null); }}>
+                      Cancel
+                    </Button>
+                    {exitError ? <p className="text-sm text-rose-700 dark:text-rose-400 sm:col-span-3">{exitError}</p> : null}
+                  </div>
+                ) : null}
                 {row.symbol && catalog.length > 0 && !listed ? (
                   <p className="text-xs text-muted-foreground md:col-span-6">
                     Saved contract {row.symbol} is not in the current Zerodha list. Choose a listed expiry, strike and call or put to replace it.
@@ -491,6 +570,37 @@ export function ManualLab() {
             Add contract
           </Button>
       </Section>
+
+      {exitBooks.length > 0 ? (
+        <Card>
+          <CardHeader>
+            <CardTitle>Exited</CardTitle>
+          </CardHeader>
+          <CardContent className="space-y-3">
+            <p className="text-xs text-muted-foreground">
+              Trade P&L uses the exit price you entered, not a later live quote. Day P&L uses that same exit against the previous close, and it counts in the summary on the day you marked it.
+            </p>
+            {exitBooks.map(({ exit, pnl }) => (
+              <div key={exit.id} className="flex flex-wrap items-baseline justify-between gap-3 text-sm">
+                <p>
+                  <span className="font-medium">{exit.symbol}</span>
+                  <span className="text-muted-foreground">
+                    {" "}
+                    · {formatNumber(exit.quantity, 0)} at avg {formatNumber(exit.average)} · exit {formatNumber(exit.exitPrice)}
+                  </span>
+                </p>
+                <div className="flex items-center gap-4">
+                  <span className={`font-mono tabular ${pnlClass(pnl.trade)}`}>Trade {formatInr(pnl.trade)}</span>
+                  <span className={`font-mono tabular ${pnlClass(pnl.day)}`}>Day {formatInr(pnl.day)}</span>
+                  <Button type="button" variant="ghost" onClick={() => setExits((current) => current.filter((item) => item.id !== exit.id))}>
+                    Drop
+                  </Button>
+                </div>
+              </div>
+            ))}
+          </CardContent>
+        </Card>
+      ) : null}
 
       <Card>
         <CardHeader>
@@ -797,7 +907,7 @@ function readStoredBook(): StoredBook | null {
     if (typeof parsed.ivPoints !== "string" || typeof parsed.ratePct !== "string" || typeof parsed.divPct !== "string") return null;
     const rows = parsed.rows.filter(isManualEntry);
     if (parsed.ivMode !== "constant" && parsed.ivMode !== "up" && parsed.ivMode !== "down") return null;
-    return { ...parsed, rows };
+    return { ...parsed, rows, exits: parseStoredExits(parsed.exits) };
   } catch {
     return null;
   }

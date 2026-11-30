@@ -1,6 +1,9 @@
 import {
-  HIGHLIGHT_HEX,
+  DEFAULT_HIGHLIGHT,
+  HIGHLIGHT_CYCLE,
+  QUALITATIVE_IDS,
   STOCK_HIGHLIGHTS,
+  type QualitativeId,
   type StockChange,
   type StockDividend,
   type StockFundamentals,
@@ -18,6 +21,7 @@ import {
   type StockSummary,
   type StockYear,
 } from "@/lib/stocks/types";
+import { rateStock } from "@/lib/stocks/rating";
 
 const MONTHS: Record<string, number> = {
   Jan: 1,
@@ -560,20 +564,44 @@ export function parseHighlight(value: unknown): StockHighlight | null {
   if (typeof value === "string" && (STOCK_HIGHLIGHTS as readonly string[]).includes(value)) {
     return value as StockHighlight;
   }
-  throw new Error("Highlight must be green, lime, amber, orange, red, or empty.");
+  throw new Error("Highlight must be green, lime, amber, orange, off-white, red, or empty.");
 }
 
-/** Next colour on the green-to-red cycle. An empty mark starts at green. */
+/** Owner scores for business, management, and the recent concall. A score is a whole number from 0 to 10, or blank. */
+export function parseQualitativeRatings(value: unknown): Partial<Record<QualitativeId, { score: number | null; note: string }>> {
+  const record = asRecord(value);
+  if (!record) throw new Error("Send a ratings object.");
+  const next: Partial<Record<QualitativeId, { score: number | null; note: string }>> = {};
+  for (const id of QUALITATIVE_IDS) {
+    if (!Object.prototype.hasOwnProperty.call(record, id)) continue;
+    const mark = asRecord(record[id]);
+    if (!mark) throw new Error("Each rating needs a score and a note.");
+    const score = mark.score;
+    if (score != null && (typeof score !== "number" || !Number.isInteger(score) || score < 0 || score > 10)) {
+      throw new Error("A rating score is a whole number from 0 to 10, or blank.");
+    }
+    const note = typeof mark.note === "string" ? mark.note.trim().slice(0, 500) : "";
+    next[id] = { score: score == null ? null : score, note };
+  }
+  if (Object.keys(next).length === 0) throw new Error("Send a business, management, or concall score.");
+  return next;
+}
+
+/** Empty marks use the resting off-white colour. */
+export function shownHighlight(highlight: StockHighlight | null | undefined): StockHighlight {
+  return highlight ?? DEFAULT_HIGHLIGHT;
+}
+
+/** Next colour. Off-white moves to green. Red returns to off-white. */
 export function nextHighlight(current: StockHighlight | null | undefined): StockHighlight {
-  const index = current ? STOCK_HIGHLIGHTS.indexOf(current) : -1;
-  return STOCK_HIGHLIGHTS[(index + 1) % STOCK_HIGHLIGHTS.length];
+  const index = HIGHLIGHT_CYCLE.indexOf(shownHighlight(current));
+  return HIGHLIGHT_CYCLE[(index + 1) % HIGHLIGHT_CYCLE.length];
 }
 
-/** Green first, then lime, amber, orange, red. Unmarked last. */
+/** Green first, then lime, amber, orange, off-white, red. An empty mark ranks with off-white. */
 export function highlightRank(highlight: StockHighlight | null | undefined): number {
-  if (!highlight) return STOCK_HIGHLIGHTS.length;
-  const index = STOCK_HIGHLIGHTS.indexOf(highlight);
-  return index < 0 ? STOCK_HIGHLIGHTS.length : index;
+  const index = STOCK_HIGHLIGHTS.indexOf(shownHighlight(highlight));
+  return index < 0 ? STOCK_HIGHLIGHTS.indexOf(DEFAULT_HIGHLIGHT) : index;
 }
 
 export function sortByHighlight<T extends { symbol: string; highlight?: StockHighlight | null }>(rows: T[]): T[] {
@@ -588,6 +616,17 @@ export function sortByHighlight<T extends { symbol: string; highlight?: StockHig
 export function percentFromHigh(last: number | null | undefined, high: number | null | undefined): number | null {
   if (last == null || high == null || !Number.isFinite(last) || !Number.isFinite(high) || high === 0) return null;
   return round2(((last - high) / high) * 100);
+}
+
+/** First last-price on the file. Later saves keep this and replace the snapshot. */
+export function firstPrintOf(
+  existing: Pick<StockFile, "firstPrint" | "snapshots"> | null | undefined,
+  snapshot: StockSnapshot,
+): { date: string; last: number | null } {
+  if (existing?.firstPrint?.date) return { date: existing.firstPrint.date, last: existing.firstPrint.last ?? null };
+  const earliest = existing?.snapshots.find((row) => row.price.last != null);
+  if (earliest) return { date: earliest.date, last: earliest.price.last };
+  return { date: snapshot.date, last: snapshot.price.last };
 }
 
 export function peStats(snapshots: StockSnapshot[]): { pe: number | null; peHigh: number | null; peMedian: number | null } {
@@ -606,6 +645,7 @@ export function toStockSummary(file: StockFile): StockSummary {
   const latest = file.snapshots[file.snapshots.length - 1];
   const snapshotPe = peStats(file.snapshots);
   const highs = [file.pe?.high, snapshotPe.pe].filter((value): value is number => value != null && Number.isFinite(value));
+  const rating = rateStock(file);
   return {
     symbol: file.symbol,
     name: file.name,
@@ -619,19 +659,7 @@ export function toStockSummary(file: StockFile): StockSummary {
     peHigh: highs.length ? round2(Math.max(...highs)) : snapshotPe.peHigh,
     readings: file.snapshots.length,
     highlight: file.highlight ?? null,
+    ratingScore: rating.score,
+    ratingScored: rating.scored,
   };
-}
-
-export function highlightFrameClass(highlight: StockHighlight | null | undefined): string {
-  if (highlight === "green") return "nrl-highlight-frame border-emerald-500";
-  if (highlight === "lime") return "nrl-highlight-frame border-lime-400";
-  if (highlight === "amber") return "nrl-highlight-frame border-amber-400";
-  if (highlight === "orange") return "nrl-highlight-frame border-orange-500";
-  if (highlight === "red") return "nrl-highlight-frame border-rose-500";
-  return "border-border shadow-none";
-}
-
-export function highlightToneStyle(highlight: StockHighlight | null | undefined): { "--nrl-highlight": string } | undefined {
-  if (!highlight) return undefined;
-  return { "--nrl-highlight": HIGHLIGHT_HEX[highlight] };
 }

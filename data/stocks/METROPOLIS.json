@@ -7,33 +7,33 @@
   "searchId": "metropolis-healthcare-ltd",
   "snapshots": [
     {
-      "date": "2026-10-30",
-      "savedAt": "2026-10-30T18:16:56.919Z",
+      "date": "2026-11-25",
+      "savedAt": "2026-11-25T11:51:56.192Z",
       "price": {
-        "last": 545.65,
-        "change": -8.2,
-        "changePercent": -1.48,
-        "open": 551.2,
-        "high": 556.7,
-        "low": 541.15,
-        "previousClose": 553.85,
-        "volume": 49775,
-        "average": 547.04,
-        "averageSource": "bars",
+        "last": 566.8,
+        "change": 0,
+        "changePercent": 0,
+        "open": 565,
+        "high": 584.95,
+        "low": 563.05,
+        "previousClose": 562.8,
+        "volume": 205325,
+        "average": 567.69,
+        "averageSource": "kite",
         "yearHigh": 609.05,
         "yearLow": 412.25,
-        "source": "groww"
+        "source": "kite"
       },
       "fundamentals": {
-        "marketCapCrore": 11493,
-        "pe": 56.65,
-        "industryPe": 61.5,
-        "eps": 9.78,
-        "pb": 7.65,
-        "roe": 12.56,
-        "debtToEquity": 0.15,
-        "bookValue": 72.41,
-        "dividendYield": 0.9,
+        "marketCapCrore": 11684,
+        "pe": 51.84,
+        "industryPe": 66.05,
+        "eps": 10.86,
+        "pb": 7.12,
+        "roe": 13.66,
+        "debtToEquity": 0.16,
+        "bookValue": 79.1,
+        "dividendYield": 0.89,
         "faceValue": 2
       },
       "holding": {
@@ -120,11 +120,6 @@
       ],
       "quarters": [
         {
-          "quarter": "Jun '25",
-          "revenue": 393.58,
-          "profit": 45.25
-        },
-        {
           "quarter": "Sep '25",
           "revenue": 430.08,
           "profit": 52.89
@@ -143,6 +138,11 @@
           "quarter": "Jun '26",
           "revenue": 455.32,
           "profit": 56.88
+        },
+        {
+          "quarter": "Sep '26",
+          "revenue": 505.31,
+          "profit": 75.48
         }
       ],
       "accounts": "consolidated",
@@ -151,125 +151,130 @@
         "businessSummary": "Metropolis Healthcare Limited is a leading diagnostic chain in India, offering a comprehensive range of clinical laboratory tests and profiles."
       },
       "growth": {
-        "revenueOneYear": 16,
+        "revenueOneYear": 17,
         "revenueThreeYear": 13,
-        "profitOneYear": 26,
+        "profitOneYear": 43,
         "profitThreeYear": 10
       },
       "peers": [
         {
-          "symbol": "VIJAYA",
-          "name": "Vijaya Diagnostic Centre",
-          "marketCapCrore": 15085.56,
-          "pe": 80.48,
-          "pb": 15.76
-        },
-        {
           "symbol": "MOLBIO",
           "name": "Molbio Diagnostics",
-          "marketCapCrore": 15022.11,
-          "pe": 91.54,
-          "pb": 10.97
+          "marketCapCrore": 16671.77,
+          "pe": 117.71,
+          "pb": 11.57
+        },
+        {
+          "symbol": "VIJAYA",
+          "name": "Vijaya Diagnostic Centre",
+          "marketCapCrore": 16187.12,
+          "pe": 79.45,
+          "pb": 15.31
         },
         {
           "symbol": "PARKHOSPS",
           "name": "Park Medi World",
-          "marketCapCrore": 9558.63,
-          "pe": 32.21,
-          "pb": 4.76
+          "marketCapCrore": 10428.97,
+          "pe": 38.26,
+          "pb": 4.86
         },
         {
           "symbol": "THYROCARE",
           "name": "Thyrocare Technologies",
-          "marketCapCrore": 8200.2,
-          "pe": 46.62,
-          "pb": 15.99
-        },
-        {
-          "symbol": "SURAKSHA",
-          "name": "Suraksha Diagnostic",
-          "marketCapCrore": 1664.5,
-          "pe": 47.49,
-          "pb": 6.8
+          "marketCapCrore": 8619.76,
+          "pe": 60.17,
+          "pb": 15.57
         },
         {
           "symbol": "KRSNAA",
           "name": "Krsnaa Diagnostics",
-          "marketCapCrore": 1620.15,
-          "pe": 16.63,
-          "pb": 1.65
+          "marketCapCrore": 1705.63,
+          "pe": 17.39,
+          "pb": 1.64
+        },
+        {
+          "symbol": "SURAKSHA",
+          "name": "Suraksha Diagnostic",
+          "marketCapCrore": 1618.67,
+          "pe": 39.29,
+          "pb": 5.86
         },
         {
           "symbol": "3BBLACKBIO",
           "name": "3B Blackbio Dx",
-          "marketCapCrore": 1166.77,
-          "pe": 22.9,
-          "pb": 3.66
+          "marketCapCrore": 1154.41,
+          "pe": 21.39,
+          "pb": 3.33
         }
       ],
       "news": [
+        {
+          "publishedAt": "2026-11-24T17:14:39",
+          "source": "BSE",
+          "title": "Metropolis Healthcare officials will attend a Non-Deal Roadshow in Singapore on December 8 and December 9, 2026. Hosted by JM Financial, the event will include one-to-one and group meetings based on publicly available information.",
+          "url": "https://www.bseindia.com/stockinfo/AnnPdfOpen.aspx?Pname=1ea2058a-eb99-40a0-ac42-b71f81b30cc6.pdf"
+        },
+        {
+          "publishedAt": "2026-11-11T15:02:56",
+          "source": "Livesquawk",
+          "title": "Metropolis Health stated that its lab expansion over the past few years is actively yielding results. The growth observed in the first half of the year is expected to continue into the rest.",
+          "url": null
+        },
+        {
+          "publishedAt": "2026-11-04T15:58:41",
+          "source": "BSE",
+          "title": "Metropolis Healthcare released the audio recording of its Q2 FY27 earnings conference call on its website. The conference call was conducted on November 04, 2026, discussing financial results for Q2 and H1 FY27.",
+          "url": "https://www.bseindia.com/stockinfo/AnnPdfOpen.aspx?Pname=24c573d9-8cb3-4eac-913b-78292347f3de.pdf"
+        },
+        {
+          "publishedAt": "2026-11-04T11:32:41",
+          "source": "ET NOW",
+          "title": "Metropolis Health expects its 16% revenue growth trend to continue in the second half of the year. According to C Surendran, the company is expanding its reach into Tier 2 and Tier 3 cities.",
+          "url": "https://x.com/ETNOWlive/status/2117860064086368290"
+        },
+        {
+          "publishedAt": "2026-11-04T09:37:24",
+          "source": "Livesquawk",
+          "title": "Metropolis raised its lab enhancement outlook, projecting a 46% boost in lab utilization by FY29. The company plans price increases in Q4 FY27 to drive higher revenue and margin growth.",
+          "url": null
+        },
+        {
+          "publishedAt": "2026-11-04T08:35:18",
+          "source": "ScoutQuest",
+          "title": "Metropolis Healthcare reported 43% YoY profit growth, with revenue up 16% and EBITDA margins at 27%. Patient volumes grew 10%, while True Health preventive testing and specialty revenues both rose 20%.",
+          "url": "https://sqst.in/1KhR7"
+        },
+        {
+          "publishedAt": "2026-11-03T19:47:46",
+          "source": "Livesquawk",
+          "title": "Metropolis reported Q2 revenue of ₹5.0B, rising from ₹4.3B year-over-year.",
+          "url": null
+        },
+        {
+          "publishedAt": "2026-11-03T19:43:16",
+          "source": "BSE",
+          "title": "Metropolis Healthcare's Q2 FY27 PAT jumped 43% YoY to ₹75 crore, as revenue increased 16% to ₹497 crore. EBITDA grew 24% YoY to ₹135 crore, while the board declared an interim dividend of ₹1 per share.",
+          "url": "https://www.bseindia.com/stockinfo/AnnPdfOpen.aspx?Pname=97483636-bf52-4d62-90fe-c13f57fbfe9a.pdf"
+        },
+        {
+          "publishedAt": "2026-11-03T11:29:16",
+          "source": "ScoutQuest",
+          "title": "Metropolis Healthcare approved granting 24,060 RSU units and 3,58,920 ESOP options under its 2025 plans. It also allotted 65,600 equity shares at INR 2 each, with 50% subject to a one-year lock-in.",
+          "url": "https://sqst.in/2zlrn"
+        },
         {
           "publishedAt": "2026-10-28T21:08:10",
           "source": "BSE",
           "title": "Metropolis Healthcare's board will meet on November 3, 2026, to consider Q2 financial results and interim dividend declaration. The trading window for dealing in the company's securities is closed from October 1 to November 5, 2026.",
           "url": "https://www.bseindia.com/stockinfo/AnnPdfOpen.aspx?Pname=6b4b860a-9a91-48a8-9c7a-f30afb0470ff.pdf"
-        },
-        {
-          "publishedAt": "2026-10-14T16:46:15",
-          "source": "BSE",
-          "title": "Metropolis Healthcare allotted 9,516 equity shares under its RSU Plan 2020 at an exercise price of Rs 2 each. Fifty percent of the newly allotted shares are subject to a one-year lock-in period until October 13, 2027.",
-          "url": "https://www.bseindia.com/stockinfo/AnnPdfOpen.aspx?Pname=3cc6d37e-ecde-4eab-9998-abd6f05bd500.pdf"
-        },
-        {
-          "publishedAt": "2026-10-05T18:13:08",
-          "source": "ScoutQuest",
-          "title": "Metropolis Healthcare reported ~15% YoY consolidated revenue growth in its Q2FY27 business update, driven by double-digit patient and test volume growth, along with improved realizations and product mix. TruHealth Wellness and Specialty emerged as the fastest-growing segments, while EBITDA margins improved meaningfully both YoY and QoQ due to operating leverage and efficiency gains.",
-          "url": "https://sqst.in/01eqO"
-        },
-        {
-          "publishedAt": "2026-09-23T11:17:32",
-          "source": "Business Standard",
-          "title": "Crisil revises Metropolis Healthcare's outlook to positive, reaffirms 'AA-' rating for long-term bank facilities and NCDs. Short-term bank facility rating reaffirmed at Crisil A1, reflecting strong financial stability of Metropolis Healthcare.",
-          "url": "https://www.business-standard.com/industry/news/crisil-revises-metropolis-outlook-to-positive-reaffirms-aa-rating-126092300320_1.html"
-        },
-        {
-          "publishedAt": "2026-09-09T18:08:24",
-          "source": "BSE",
-          "title": "Metropolis Healthcare approved allotment of 66,312 equity shares under MHL-RSU Plan, 2020 at INR 2/share. Shares will rank pari-passu with existing equity; 50% under 1-year lock-in till September 2027.",
-          "url": "https://www.bseindia.com/stockinfo/AnnPdfOpen.aspx?Pname=d28c404f-a542-4cf9-8765-72323e95a61f.pdf"
-        },
-        {
-          "publishedAt": "2026-09-07T19:01:29",
-          "source": "BSE",
-          "title": "Metropolis Healthcare's subsidiary MQSPL restructures via agreements with Medsource and Dr. Puneet Nigam. Post-restructuring, MQSPL's shareholding will be MHL 54.9%, Medsource 30.6%, Dr. Puneet 14.5%.",
-          "url": "https://www.bseindia.com/stockinfo/AnnPdfOpen.aspx?Pname=029c7362-1512-474d-9779-3aa0cab5deee.pdf"
-        },
-        {
-          "publishedAt": "2026-09-07T15:34:38",
-          "source": "ScoutQuest",
-          "title": "Franklin Templeton Mutual Fund acquired 742,409 shares of Metropolis Healthcare Ltd. The shares, constituting 0.36% of share capital, were bought via open market.",
-          "url": "https://sqst.in/shareMessage?msgId=884740944199381112"
-        },
-        {
-          "publishedAt": "2026-08-28T12:11:52",
-          "source": "NDTV Profit",
-          "title": "ICICI Securities maintains 'Buy' on Metropolis Healthcare, citing 29% earnings CAGR FY26–28E, 15% revenue CAGR. Target price set at Rs 675; risks include competition, regulation, but growth driven by M&A, geographic expansion.",
-          "url": "https://www.ndtvprofit.com/markets/metropolis-share-price-gains-on-icici-securities-buy-call-check-target-price-11970070#publisher=newsstand"
-        },
-        {
-          "publishedAt": "2026-08-28T11:28:40",
-          "source": "ScoutQuest",
-          "title": "Metropolis projects a 14-15% revenue growth for FY27-29 in its roadmap.",
-          "url": "https://sqst.in/SFuij"
-        },
-        {
-          "publishedAt": "2026-08-28T09:03:49",
-          "source": "Livesquawk",
-          "title": "Kotak Institutional Equities rates Metropolis Healthcare 'Add' with a ₹655 target price. Steady 14–15% FY27E sales growth and +300 bps EBITDA margin rise expected by FY29.",
-          "url": null
         }
       ],
       "dividends": [
+        {
+          "exDate": "2026-11-09",
+          "amount": 1,
+          "kind": "Interim"
+        },
         {
           "exDate": "2026-05-19",
           "amount": 1,
@@ -284,7 +289,7 @@
       "results": [
         {
           "date": "2026-11-03",
-          "title": "Result"
+          "title": "Quarterly Result"
         },
         {
           "date": "2026-08-04",
@@ -310,19 +315,19 @@
       "notes": [
         {
           "heading": "Price",
-          "text": "Last is +32.36% from the 52-week low and −10.41% from the 52-week high."
+          "text": "Last is +37.49% from the 52-week low and −6.94% from the 52-week high."
         },
         {
           "heading": "Results",
-          "text": "In Jun '26, revenue is ₹455 crore and profit is ₹57 crore, a net margin of 12.5%. In Jun '25 those figures were ₹394 crore, ₹45 crore, and 11.5%. The latest full year, 2026, has revenue of ₹1,671 crore and profit of ₹191 crore. The year before, revenue was ₹1,346 crore and profit was ₹146 crore."
+          "text": "In Sep '26, revenue is ₹505 crore and profit is ₹75 crore, a net margin of 14.9%. In Sep '25 those figures were ₹430 crore, ₹53 crore, and 12.3%. The latest full year, 2026, has revenue of ₹1,671 crore and profit of ₹191 crore. The year before, revenue was ₹1,346 crore and profit was ₹146 crore."
         },
         {
           "heading": "Growth",
-          "text": "Trailing one-year revenue growth is 16.00%, three-year revenue CAGR is 13.00%, trailing one-year profit growth is 26.00%, three-year profit CAGR is 10.00%."
+          "text": "Trailing one-year revenue growth is 17.00%, three-year revenue CAGR is 13.00%, trailing one-year profit growth is 43.00%, three-year profit CAGR is 10.00%."
         },
         {
           "heading": "Valuation",
-          "text": "P/E is 56.65 and the industry P/E is 61.50. Dividend yield is 0.90%. Debt to equity is 0.15. ROE is 12.56%."
+          "text": "P/E is 51.84 and the industry P/E is 66.05. Dividend yield is 0.89%. Debt to equity is 0.16. ROE is 13.66%."
         },
         {
           "heading": "Shareholding",
@@ -330,25 +335,29 @@
         },
         {
           "heading": "Peers",
-          "text": "Groww lists 7 peers. P/E on that list runs from 16.63 (Krsnaa Diagnostics) to 91.54 (Molbio Diagnostics). This company’s P/E is 56.65. The industry P/E is 61.50."
+          "text": "Groww lists 7 peers. P/E on that list runs from 17.39 (Krsnaa Diagnostics) to 117.71 (Molbio Diagnostics). This company’s P/E is 51.84. The industry P/E is 66.05."
         },
         {
           "heading": "Dividend",
-          "text": "The latest dividend on file is ₹1.00 a share (Interim 2), ex date 19 May 2026."
+          "text": "The latest dividend on file is ₹1.00 a share (Interim), ex date 9 Nov 2026."
         },
         {
           "heading": "Calendar",
-          "text": "The latest results date on file is 3 Nov 2026, Result. 10 headlines are saved. The newest, from BSE on 28 Oct 2026, reads: Metropolis Healthcare's board will meet on November 3, 2026, to consider Q2 financial results and interim dividend declaration. The trading window for dealing in the company's securities is closed from October 1 to November 5, 2026."
+          "text": "The latest results date on file is 3 Nov 2026, a quarterly result. 10 headlines are saved. The newest, from BSE on 24 Nov 2026, reads: Metropolis Healthcare officials will attend a Non-Deal Roadshow in Singapore on December 8 and December 9, 2026. Hosted by JM Financial, the event will include one-to-one and group meetings based on publicly available information."
         }
       ]
     }
   ],
-  "highlight": "red",
+  "firstPrint": {
+    "date": "2026-10-30",
+    "last": 545.65
+  },
+  "highlight": "offwhite",
   "comment": null,
   "pe": {
-    "median": 57.82,
+    "median": 57.67,
     "high": 93.41,
-    "samples": 395,
-    "asOf": "2026-10-30"
+    "samples": 399,
+    "asOf": "2026-11-25"
   }
 }

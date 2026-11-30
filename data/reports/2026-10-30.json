@@ -1,6 +1,6 @@
 {
   "asOf": "2026-10-30",
-  "generatedAt": "2026-10-30T13:42:07.268Z",
+  "generatedAt": "2026-11-01T15:29:21.425Z",
   "nifty": {
     "name": "NIFTY 50",
     "open": 22964.5,
@@ -229,18 +229,76 @@
       "combined": 17058.4
     }
   },
-  "participants": [],
-  "participantAsOf": null,
+  "participants": [
+    {
+      "name": "FII",
+      "futureIndexLong": 34437,
+      "futureIndexShort": 275190,
+      "futureIndexLongChange": -1249,
+      "futureIndexShortChange": 1481,
+      "longRatio": 0.11122092065614433,
+      "longRatioChange": -0.004120309809764938,
+      "indexCallLong": 607393,
+      "indexPutLong": 1227641,
+      "indexCallShort": 848205,
+      "indexPutShort": 711954
+    },
+    {
+      "name": "DII",
+      "futureIndexLong": 46993,
+      "futureIndexShort": 6470,
+      "futureIndexLongChange": -138,
+      "futureIndexShortChange": 0,
+      "longRatio": 0.8789817256794419,
+      "longRatioChange": -0.00031157108740953454,
+      "indexCallLong": 7398,
+      "indexPutLong": 113016,
+      "indexCallShort": 323,
+      "indexPutShort": 123
+    },
+    {
+      "name": "Pro",
+      "futureIndexLong": 32979,
+      "futureIndexShort": 19737,
+      "futureIndexLongChange": 5934,
+      "futureIndexShortChange": -2838,
+      "longRatio": 0.6255975415433644,
+      "longRatioChange": 0.08055521989886627,
+      "indexCallLong": 1049012,
+      "indexPutLong": 1253468,
+      "indexCallShort": 797414,
+      "indexPutShort": 1315711
+    },
+    {
+      "name": "Client",
+      "futureIndexLong": 246926,
+      "futureIndexShort": 59938,
+      "futureIndexLongChange": -5679,
+      "futureIndexShortChange": 225,
+      "longRatio": 0.8046756869492674,
+      "longRatioChange": -0.004131362276201478,
+      "indexCallLong": 2829961,
+      "indexPutLong": 3559948,
+      "indexCallShort": 2847822,
+      "indexPutShort": 4126285
+    }
+  ],
+  "participantAsOf": "Oct 30, 2026",
   "participantPrevious": "Oct 29, 2026",
-  "futures": null,
+  "futures": {
+    "priceChange": 116.34999999999854,
+    "oi": 361335,
+    "oiChange": -1132,
+    "reading": "Possible short covering: the index rose while index-futures open interest fell."
+  },
   "chains": [
     {
       "expiry": "03-Nov-2026",
-      "callOi": 2217930,
-      "putOi": 3545375,
-      "pcr": 1.5985062648505588,
-      "callOiChange": 180700,
-      "putOiChange": 609448,
+      "callOi": 2149563,
+      "putOi": 3490526,
+      "pcr": 1.62383051810996,
+      "callOiChange": 112333,
+      "putOiChange": 554599,
       "atmStrike": 23050,
       "atmIv": 11.985,
       "lowerPutIv": 15.69,
@@ -248,45 +306,45 @@
       "topCalls": [
         {
           "strike": 23500,
-          "oi": 204304,
-          "change": 22392
+          "oi": 197012,
+          "change": 15100
         },
         {
           "strike": 24000,
-          "oi": 177674,
-          "change": 37846
+          "oi": 169356,
+          "change": 29528
         },
         {
           "strike": 23400,
-          "oi": 157647,
-          "change": 32383
+          "oi": 145033,
+          "change": 19769
         }
       ],
       "topPuts": [
         {
           "strike": 22000,
-          "oi": 211806,
-          "change": 61633
+          "oi": 210212,
+          "change": 60039
         },
         {
           "strike": 22500,
-          "oi": 184908,
-          "change": 47758
+          "oi": 184007,
+          "change": 46857
         },
         {
           "strike": 21500,
-          "oi": 175786,
-          "change": 27572
+          "oi": 174038,
+          "change": 25824
         }
       ]
     },
     {
       "expiry": "09-Nov-2026",
-      "callOi": 439147,
-      "putOi": 497265,
-      "pcr": 1.132342928449927,
-      "callOiChange": 121437,
-      "putOiChange": 159872,
+      "callOi": 433713,
+      "putOi": 494574,
+      "pcr": 1.1403255147989568,
+      "callOiChange": 116003,
+      "putOiChange": 157181,
       "atmStrike": 23050,
       "atmIv": 13.785,
       "lowerPutIv": 16.36,
@@ -294,35 +352,35 @@
       "topCalls": [
         {
           "strike": 23700,
-          "oi": 32812,
-          "change": 17556
+          "oi": 32181,
+          "change": 16925
         },
         {
           "strike": 24000,
-          "oi": 32088,
-          "change": 7778
+          "oi": 32087,
+          "change": 7777
         },
         {
           "strike": 23000,
-          "oi": 31277,
-          "change": 14129
+          "oi": 30506,
+          "change": 13358
         }
       ],
       "topPuts": [
         {
           "strike": 22000,
-          "oi": 40856,
-          "change": 18395
+          "oi": 38892,
+          "change": 16431
         },
         {
           "strike": 22500,
-          "oi": 32514,
-          "change": 11596
+          "oi": 32487,
+          "change": 11569
         },
         {
           "strike": 23000,
-          "oi": 28812,
-          "change": 19319
+          "oi": 28808,
+          "change": 19315
         }
       ]
     }
@@ -340,17 +398,18 @@
     ],
     "adverse": [
       "DII cash flow was net selling.",
-      "India VIX rose."
+      "India VIX rose.",
+      "The FII index-futures long ratio fell versus the previous session."
     ],
     "inferred": [
-      "Nearest-expiry put-call ratio is 1.60, using put open interest divided by call open interest. A high or low ratio is context, not a signal by itself."
+      "Possible short covering: the index rose while index-futures open interest fell.",
+      "Nearest-expiry put-call ratio is 1.62, using put open interest divided by call open interest. A high or low ratio is context, not a signal by itself.",
+      "FII index-futures contracts are mostly short. That describes the book, not the next session’s direction."
     ]
   },
-  "gaps": [
-    "Participant-wise derivatives open interest was not available."
-  ],
-  "settled": false,
-  "lastAttemptAt": "2026-10-30T13:42:05.903Z",
+  "gaps": [],
+  "settled": true,
+  "lastAttemptAt": "2026-11-01T15:29:20.449Z",
   "sources": [
     {
       "name": "NSE index feed",

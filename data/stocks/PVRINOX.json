@@ -7,29 +7,29 @@
   "searchId": "pvr-ltd",
   "snapshots": [
     {
-      "date": "2026-10-30",
-      "savedAt": "2026-10-30T18:16:59.249Z",
+      "date": "2026-11-25",
+      "savedAt": "2026-11-25T11:51:59.169Z",
       "price": {
-        "last": 1495.1,
-        "change": 4.8,
-        "changePercent": 0.32,
-        "open": 1488.1,
-        "high": 1521.1,
-        "low": 1478.3,
-        "previousClose": 1490.3,
-        "volume": 662732,
-        "average": 1500.81,
-        "averageSource": "bars",
-        "yearHigh": 1518,
+        "last": 1709.3,
+        "change": 0,
+        "changePercent": 0,
+        "open": 1692,
+        "high": 1717,
+        "low": 1671.1,
+        "previousClose": 1699.7,
+        "volume": 647397,
+        "average": 1692.43,
+        "averageSource": "kite",
+        "yearHigh": 1747,
         "yearLow": 907.4,
-        "source": "groww"
+        "source": "kite"
       },
       "fundamentals": {
-        "marketCapCrore": 14615,
-        "pe": 24.3,
-        "industryPe": 23.93,
+        "marketCapCrore": 16689,
+        "pe": 27.75,
+        "industryPe": 26.69,
         "eps": 61.24,
-        "pb": 1.98,
+        "pb": 2.26,
         "roe": 6.42,
         "debtToEquity": 0.85,
         "bookValue": 752.75,
@@ -160,40 +160,76 @@
         {
           "symbol": "CEMPRO",
           "name": "Cemindia Projects",
-          "marketCapCrore": 23759.21,
-          "pe": 39.49,
-          "pb": 6.25
+          "marketCapCrore": 26478.53,
+          "pe": 42.4,
+          "pb": 6.59
         },
         {
           "symbol": "NCC",
           "name": "NCC",
-          "marketCapCrore": 7421.15,
-          "pe": 9.92,
-          "pb": 0.94
+          "marketCapCrore": 8124.33,
+          "pe": 10.42,
+          "pb": 1
         },
         {
           "symbol": "NDRINVIT",
           "name": "NDR INVIT Trust",
-          "marketCapCrore": 6778.98,
-          "pe": 60.91,
-          "pb": 1.13
+          "marketCapCrore": 6893.49,
+          "pe": 63.24,
+          "pb": 1.11
         },
         {
           "symbol": "HCC",
           "name": "Hindustan Construction Company",
-          "marketCapCrore": 4686.23,
-          "pe": 28.4,
-          "pb": 2.2
+          "marketCapCrore": 4222.58,
+          "pe": 29.85,
+          "pb": 1.95
         },
         {
           "symbol": "VINDHYATEL",
           "name": "Vindhya Telelinks",
-          "marketCapCrore": 3250.57,
-          "pe": 13.78,
-          "pb": 0.82
+          "marketCapCrore": 2919.78,
+          "pe": 11.4,
+          "pb": 0.66
         }
       ],
       "news": [
+        {
+          "publishedAt": "2026-11-19T09:03:22",
+          "source": "ScoutQuest",
+          "title": "Kotak raised PVR INOX's fair value to Rs 1,800 from Rs 1,714, projecting Q3 as its best-ever quarter. Kotak lifted EBITDA estimates by 1-11%, while analyst Parag recommended booking 30-40% profit after recent gains.",
+          "url": "https://sqst.in/XoGAi"
+        },
+        {
+          "publishedAt": "2026-11-18T10:08:09",
+          "source": "ScoutQuest",
+          "title": "PVR Inox shares rose over 3% following a rating outlook upgrade by CRISIL. CRISIL upgraded its outlook on the company from stable to positive.",
+          "url": "https://sqst.in/shareMessage?msgId=910750706338949919"
+        },
+        {
+          "publishedAt": "2026-11-13T19:20:09",
+          "source": "BSE",
+          "title": "India Ratings revised PVR INOX's bank loan facilities outlook to Positive from Stable, affirming its rating at 'IND AA'. The revision reflects improved operating profitability, consistent debt reduction, and PVR INOX achieving a net cash position in 1HFY27.",
+          "url": "https://www.bseindia.com/stockinfo/AnnPdfOpen.aspx?Pname=baf7f998-d96b-4205-91d6-3b3b624c5c9e.pdf"
+        },
+        {
+          "publishedAt": "2026-11-11T17:19:26",
+          "source": "BSE",
+          "title": "PVR INOX representatives will attend the 29th CITIC CLSA India Forum 2026 in Mumbai on November 17, 2026. The in-person investor conference will feature one-to-one and group meetings without sharing unpublished price-sensitive information.",
+          "url": "https://www.bseindia.com/stockinfo/AnnPdfOpen.aspx?Pname=604aa564-864a-4c29-946c-be4c1ab873e9.pdf"
+        },
+        {
+          "publishedAt": "2026-11-04T19:01:15",
+          "source": "BSE",
+          "title": "PVR INOX opened a new five-screen multiplex featuring Rajasthan's first IMAX at Pacific Mall in Jaipur. With this launch, PVR INOX expands its network to 1,802 screens across 359 properties in 114 cities.",
+          "url": "https://www.bseindia.com/stockinfo/AnnPdfOpen.aspx?Pname=26c8851d-6566-4ae1-8fc4-743ff3597026.pdf"
+        },
+        {
+          "publishedAt": "2026-11-03T16:42:48",
+          "source": "BSE",
+          "title": "PVR INOX promoter Ajay Kumar Bijli disclosed the release of pledge on 8,22,100 equity shares. The pledged shares were released by HSBC InvestDirect Financial Services and Infina Finance Private Limited.",
+          "url": "https://www.bseindia.com/stockinfo/AnnPdfOpen.aspx?Pname=8A020A52_79D7_49E5_A1C8_CA010D96901C_164230.pdf"
+        },
         {
           "publishedAt": "2026-10-28T21:06:09",
           "source": "The Hindu Business Line",
@@ -217,42 +253,6 @@
           "source": "ET NOW",
           "title": "PVR Inox has reported its financial results for the second quarter.",
           "url": "https://x.com/ETNOWlive/status/2115366217284559214"
-        },
-        {
-          "publishedAt": "2026-10-28T14:18:35",
-          "source": "BSE",
-          "title": "PVR INOX reported a Q2 standalone net profit of Rs 2,532 million, up from Rs 1,039 million year-on-year. Standalone revenue from operations rose to Rs 20,620 million, compared to Rs 17,577 million in the corresponding year-ago period.",
-          "url": "https://www.bseindia.com/stockinfo/AnnPdfOpen.aspx?Pname=7820dc05-4af0-4901-9188-78c41d3d3f6f.pdf"
-        },
-        {
-          "publishedAt": "2026-10-28T14:17:32",
-          "source": "Livesquawk",
-          "title": "PVR INOX reported Q2 consolidated net profit of ₹2.6B versus ₹1.1B YoY, beating estimates of ₹2B. The company's earnings delivered a strong beat versus street expectations.",
-          "url": null
-        },
-        {
-          "publishedAt": "2026-10-21T17:37:46",
-          "source": "BSE",
-          "title": "PVR INOX will host an earnings conference call for analysts and investors on October 28, 2026, at 4:00 PM IST. Senior management, including MD Ajay Bijli, ED Sanjeev Kumar, and CFO Gaurav Sharma, will discuss Q2 performance.",
-          "url": "https://www.bseindia.com/stockinfo/AnnPdfOpen.aspx?Pname=66c22a72-6afd-4336-b619-6873de7000b4.pdf"
-        },
-        {
-          "publishedAt": "2026-10-07T14:59:19",
-          "source": "ScoutQuest",
-          "title": "PVRINOX shares jumped 10% following CLSA's projection of a 71% upside. The projected upside for the stock is driven by rising footfalls.",
-          "url": "https://sqst.in/shareMessage?msgId=895603689214308586"
-        },
-        {
-          "publishedAt": "2026-10-07T09:25:47",
-          "source": "ScoutQuest",
-          "title": "CLSA has maintained an outperformer call on PVR INOX, with expectations of at least 1,500 movie releases. PVR INOX shares gained about 4% in trade, helping push the Nifty Media index into the green.",
-          "url": "https://sqst.in/7OhAj"
-        },
-        {
-          "publishedAt": "2026-10-07T08:57:40",
-          "source": "Livesquawk",
-          "title": "CLSA maintains an Overweight rating on PVR Inox with a target price of ₹2,135, driven by growing footfalls supported by rising theatrical releases, noting that India releases around 1,500 movies annually. The brokerage highlighted that theatrical releases remain the best monetisation route, with long-term growth further supported by screen expansion and developer tie-ups.",
-          "url": null
         }
       ],
       "dividends": [],
@@ -285,7 +285,7 @@
       "notes": [
         {
           "heading": "Price",
-          "text": "Last is +64.77% from the 52-week low and −1.51% from the 52-week high."
+          "text": "Last is +88.37% from the 52-week low and −2.16% from the 52-week high."
         },
         {
           "heading": "Results",
@@ -297,7 +297,7 @@
         },
         {
           "heading": "Valuation",
-          "text": "P/E is 24.30 and the industry P/E is 23.93. Dividend yield is 0.00%. Debt to equity is 0.85. ROE is 6.42%."
+          "text": "P/E is 27.75 and the industry P/E is 26.69. Dividend yield is 0.00%. Debt to equity is 0.85. ROE is 6.42%."
         },
         {
           "heading": "Shareholding",
@@ -305,21 +305,25 @@
         },
         {
           "heading": "Peers",
-          "text": "Groww lists 5 peers. P/E on that list runs from 9.92 (NCC) to 60.91 (NDR INVIT Trust). This company’s P/E is 24.30. The industry P/E is 23.93."
+          "text": "Groww lists 5 peers. P/E on that list runs from 10.42 (NCC) to 63.24 (NDR INVIT Trust). This company’s P/E is 27.75. The industry P/E is 26.69."
         },
         {
           "heading": "Calendar",
-          "text": "The latest results date on file is 28 Oct 2026, a quarterly result. 10 headlines are saved. The newest, from The Hindu Business Line on 28 Oct 2026, reads: PVR INOX consolidated net profit more than doubled to ₹263.1 crore in Q2 FY27 on strong box office collections. Consolidated revenue from operations rose 17.0% to ₹2,105.1 crore from the year-ago period."
+          "text": "The latest results date on file is 28 Oct 2026, a quarterly result. 10 headlines are saved. The newest, from ScoutQuest on 19 Nov 2026, reads: Kotak raised PVR INOX's fair value to Rs 1,800 from Rs 1,714, projecting Q3 as its best-ever quarter. Kotak lifted EBITDA estimates by 1-11%, while analyst Parag recommended booking 30-40% profit after recent gains."
         }
       ]
     }
   ],
-  "highlight": "red",
+  "firstPrint": {
+    "date": "2026-10-30",
+    "last": 1495.1
+  },
+  "highlight": "offwhite",
   "comment": null,
   "pe": {
-    "median": 49.18,
+    "median": 48.61,
     "high": 448.33,
-    "samples": 44,
-    "asOf": "2026-10-30"
+    "samples": 45,
+    "asOf": "2026-11-25"
   }
 }

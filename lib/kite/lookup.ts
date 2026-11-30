@@ -1,4 +1,4 @@
-import { assessQuote } from "@/lib/kite/quotes";
+import { assessQuote, indexLevel } from "@/lib/kite/quotes";
 import {
   indexInstruments,
   parseNiftyOptionSymbol,
@@ -6,8 +6,8 @@ import {
   quoteKey,
   readInstrumentExpiry,
 } from "@/lib/kite/positions";
-import { INDIA_VIX_KEY, NIFTY_SPOT_KEY, type IndiaVixQuote, type InstrumentCache, type KiteReader, type NiftyFutureQuote } from "@/lib/kite/portfolio";
-import type { KiteInstrument, KiteQuote, QuoteQuality } from "@/lib/kite/types";
+import { GIFT_NIFTY_KEY, INDIA_VIX_KEY, NIFTY_SPOT_KEY, type IndiaVixQuote, type InstrumentCache, type KiteReader, type NiftyFutureQuote } from "@/lib/kite/portfolio";
+import type { KiteInstrument, QuoteQuality } from "@/lib/kite/types";
 
 export interface ManualContractQuote {
   symbol: string;
@@ -26,6 +26,8 @@ export interface ManualContractQuote {
 export interface ManualLookup {
   spot: { price: number | null; change: number | null; quality: QuoteQuality };
   vix: IndiaVixQuote;
+  /** Last price of NSEIX:GIFT NIFTY. The change is against that quote's previous close, not the NSE cash session. */
+  gift: IndiaVixQuote;
   contracts: ManualContractQuote[];
   future: NiftyFutureQuote | null;
   warnings: string[];
@@ -50,15 +52,16 @@ export async function lookupContracts(
 
   const futureInstrument = findNearNiftyFuture([...instruments.values()], now);
   const futureKey = futureInstrument ? quoteKey(futureInstrument.exchange, futureInstrument.tradingsymbol) : null;
-  const keys = [NIFTY_SPOT_KEY, INDIA_VIX_KEY];
+  const keys = [NIFTY_SPOT_KEY, INDIA_VIX_KEY, GIFT_NIFTY_KEY];
   if (futureKey) keys.push(futureKey);
   for (const symbol of unique) {
     if (parseNiftyOptionSymbol(symbol)) keys.push(quoteKey("NFO", symbol));
   }
 
   const quotes = await reader.getQuote(keys);
-  const spot = indexPrint(quotes[NIFTY_SPOT_KEY], now);
-  const vixQuote = indexPrint(quotes[INDIA_VIX_KEY], now);
+  const spot = indexLevel(quotes[NIFTY_SPOT_KEY], now);
+  const vixQuote = indexLevel(quotes[INDIA_VIX_KEY], now);
+  const giftQuote = indexLevel(quotes[GIFT_NIFTY_KEY], now);
   if (spot.price === null) warnings.push("NIFTY 50 quote was not available.");
   const futurePrice = futureKey ? assessQuote(quotes[futureKey], now).price : null;
   const future: NiftyFutureQuote | null = futureInstrument
@@ -113,34 +116,15 @@ export async function lookupContracts(
       price: vixQuote.price,
       change: vixQuote.change,
     },
+    gift: {
+      price: giftQuote.price,
+      change: giftQuote.change,
+    },
     contracts,
     future,
     warnings,
     fetchedAt: now.toISOString(),
   };
-}
-
-/** Index quotes use the last price. A bid-ask mid on NIFTY 50 or India VIX is not the index print. */
-function indexPrint(quote: KiteQuote | undefined, now: Date): { price: number | null; change: number | null; quality: QuoteQuality } {
-  const assessed = assessQuote(quote, now);
-  const price = assessed.ltp ?? assessed.price;
-  return {
-    price,
-    change: spotChange(price, assessed.previousClose, finiteNumber(quote?.net_change)),
-    quality: assessed.quality,
-  };
-}
-
-function spotChange(price: number | null, previousClose: number | null, netChange: number | null): number | null {
-  if (price !== null && previousClose !== null) {
-    const change = price - previousClose;
-    return Number.isFinite(change) ? change : null;
-  }
-  return netChange;
-}
-
-function finiteNumber(value: unknown): number | null {
-  return typeof value === "number" && Number.isFinite(value) ? value : null;
 }
 
 export interface ListedNiftyOption {

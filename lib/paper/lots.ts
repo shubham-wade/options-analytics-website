@@ -9,6 +9,12 @@ export class PaperError extends Error {
   }
 }
 
+export function paperHttpStatus(error: PaperError): number {
+  if (error.code === "not_found") return 404;
+  if (error.code === "quote") return 502;
+  return 400;
+}
+
 export interface PaperClose {
   quantity: number;
   price: number;

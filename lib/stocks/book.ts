@@ -1,9 +1,10 @@
-import { mkdir, readdir, readFile, unlink, writeFile } from "node:fs/promises";
-import path from "node:path";
 import { istParts } from "@/lib/time";
+import { listJsonFiles, readJson, removeJson, writeJson } from "@/lib/storage/json-file";
+import { stockFile, stocksDir } from "@/lib/storage/paths";
 import {
   averageFromMinuteBars,
   companyIdentity,
+  firstPrintOf,
   sortByHighlight,
   toStockSummary,
   parseCompanyExtras,
@@ -32,6 +33,12 @@ export class StockError extends Error {
   }
 }
 
+export function stockHttpStatus(error: StockError): number {
+  if (error.code === "invalid_symbol") return 400;
+  if (error.code === "not_found") return 404;
+  return 502;
+}
+
 export function stockSymbol(value: string): string {
   const symbol = value.trim().toUpperCase();
   if (!/^[A-Z0-9-]{1,20}$/.test(symbol)) {
@@ -45,10 +52,6 @@ export function istDateStamp(date: Date): string {
   const month = String(parts.month + 1).padStart(2, "0");
   const day = String(parts.day).padStart(2, "0");
   return `${parts.year}-${month}-${day}`;
-}
-
-function stockPath(symbol: string): string {
-  return path.join(process.cwd(), "data", "stocks", `${symbol}.json`);
 }
 
 async function growwJson(url: string): Promise<unknown> {
@@ -78,40 +81,16 @@ async function findSearchId(symbol: string): Promise<{ searchId: string; title: 
 }
 
 export async function readStock(symbol: string): Promise<StockFile | null> {
-  try {
-    const raw = await readFile(stockPath(stockSymbol(symbol)), "utf8");
-    return JSON.parse(raw) as StockFile;
-  } catch (error) {
-    if ((error as NodeJS.ErrnoException).code === "ENOENT") return null;
-    throw error;
-  }
+  return readJson<StockFile>(stockFile(stockSymbol(symbol)));
 }
 
 export async function removeStock(symbolInput: string): Promise<boolean> {
-  const symbol = stockSymbol(symbolInput);
-  try {
-    await unlink(stockPath(symbol));
-    return true;
-  } catch (error) {
-    if ((error as NodeJS.ErrnoException).code === "ENOENT") return false;
-    throw error;
-  }
+  return removeJson(stockFile(stockSymbol(symbolInput)));
 }
 
 export async function listStocks(): Promise<StockSummary[]> {
-  const dir = path.join(process.cwd(), "data", "stocks");
-  let names: string[] = [];
-  try {
-    names = await readdir(dir);
-  } catch (error) {
-    if ((error as NodeJS.ErrnoException).code === "ENOENT") return [];
-    throw error;
-  }
-  const files = await Promise.all(
-    names
-      .filter((name) => name.endsWith(".json"))
-      .map(async (name) => readStock(name.replace(/\.json$/, ""))),
-  );
+  const names = await listJsonFiles(stocksDir());
+  const files = await Promise.all(names.map(async (name) => readStock(name.replace(/\.json$/, ""))));
   return sortByHighlight(files.filter((file): file is StockFile => file != null).map(toStockSummary));
 }
 
@@ -236,10 +215,6 @@ export async function refreshStock(
       asOf: savedOn,
     }),
   };
-  const snapshots = existing ? [...existing.snapshots] : [];
-  const sameDay = snapshots.findIndex((item) => item.date === snapshot.date);
-  if (sameDay >= 0) snapshots[sameDay] = snapshot;
-  else snapshots.push(snapshot);
   const file: StockFile = {
     symbol,
     name: identity.name || found.title,
@@ -247,27 +222,32 @@ export async function refreshStock(
     industry: identity.industry,
     exchange: "NSE",
     searchId: found.searchId,
-    snapshots,
-    highlight: existing?.highlight ?? null,
+    snapshots: [snapshot],
+    firstPrint: firstPrintOf(existing, snapshot),
+    highlight: existing?.highlight ?? "offwhite",
     comment: existing?.comment ?? null,
     pe,
+    ratings: existing?.ratings ?? null,
   };
-  const dir = path.join(process.cwd(), "data", "stocks");
-  await mkdir(dir, { recursive: true });
-  await writeFile(stockPath(symbol), `${JSON.stringify(file, null, 2)}\n`, "utf8");
+  await writeJson(stockFile(symbol), file);
   return file;
 }
 
 export async function patchStockFile(
   symbolInput: string,
-  patch: { highlight?: StockHighlight | null; comment?: string | null },
+  patch: {
+    highlight?: StockHighlight | null;
+    comment?: string | null;
+    ratings?: StockFile["ratings"];
+  },
 ): Promise<StockFile> {
   const symbol = stockSymbol(symbolInput);
   const file = await readStock(symbol);
   if (!file) throw new StockError("not_found", "This stock is not saved yet.");
   if ("highlight" in patch) file.highlight = patch.highlight ?? null;
   if ("comment" in patch) file.comment = patch.comment ? patch.comment : null;
-  await writeFile(stockPath(symbol), `${JSON.stringify(file, null, 2)}\n`, "utf8");
+  if (patch.ratings) file.ratings = { ...file.ratings, ...patch.ratings };
+  await writeJson(stockFile(symbol), file);
   return file;
 }
 

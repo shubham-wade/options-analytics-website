@@ -1,15 +1,14 @@
 import { NextResponse } from "next/server";
-import { ConfigError, kiteApiKey, requireKiteConfig } from "@/lib/config";
+import { kiteApiKey, requireKiteConfig } from "@/lib/config";
 import { asReader, createReadClient, sendKiteOrder } from "@/lib/kite/client";
 import { mapKiteError, orderFailureMessage } from "@/lib/kite/errors";
-import { expiredResponse } from "@/lib/kite/guard";
+import { expiredResponse, respondKiteError } from "@/lib/kite/guard";
 import { withOrderCharges } from "@/lib/kite/charges";
 import { alignPrice, parseOrderCommand, quantityFitsLot, type OrderCommand } from "@/lib/kite/order-actions";
 import { isOpenOrder, mapOrders, withLiveMarks, type KiteOrderSnapshot } from "@/lib/kite/orders";
 import { sharedInstrumentCache } from "@/lib/kite/portfolio";
 import { assessQuote } from "@/lib/kite/quotes";
-import { forgetSnapshot } from "@/lib/kite/snapshot-cache";
-import { destroyMemorySession, requestDesk, sessionFromRequest } from "@/lib/session/store";
+import { sessionFromRequest } from "@/lib/session/store";
 import type { Connect } from "kiteconnect";
 
 export const runtime = "nodejs";
@@ -46,17 +45,7 @@ export async function GET(request: Request) {
       { headers: { "Cache-Control": "no-store" } },
     );
   } catch (error) {
-    if (error instanceof ConfigError) {
-      return NextResponse.json({ error: "Zerodha credentials are not configured.", code: "BAD_REQUEST" }, { status: 500 });
-    }
-    const mapped = mapKiteError(error);
-    console.error(`Kite order read failed: ${mapped.code}`);
-    if (mapped.code === "SESSION_EXPIRED") {
-      destroyMemorySession(session.id);
-      forgetSnapshot(session.id);
-      return expiredResponse(!requestDesk(request));
-    }
-    return NextResponse.json({ error: mapped.publicMessage, code: mapped.code }, { status: mapped.httpStatus });
+    return respondKiteError(error, request, session.id, "Kite order read failed");
   }
 }
 
@@ -140,17 +129,6 @@ export async function POST(request: Request) {
     console.info(`Kite order ${command.action} accepted`);
     return NextResponse.json({ orderId });
   } catch (error) {
-    if (error instanceof ConfigError) {
-      return NextResponse.json({ error: "Zerodha credentials are not configured.", code: "BAD_REQUEST" }, { status: 500 });
-    }
-    const mapped = mapKiteError(error);
-    const failure = orderFailureMessage(error);
-    console.error(`Kite order action failed: ${mapped.code}: ${failure.message}`);
-    if (mapped.code === "SESSION_EXPIRED") {
-      destroyMemorySession(session.id);
-      forgetSnapshot(session.id);
-      return expiredResponse(!requestDesk(request));
-    }
-    return NextResponse.json({ error: failure.message, code: mapped.code }, { status: failure.httpStatus });
+    return respondKiteError(error, request, session.id, "Kite order action failed", orderFailureMessage(error));
   }
 }

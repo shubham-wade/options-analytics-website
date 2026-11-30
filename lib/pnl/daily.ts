@@ -1,4 +1,4 @@
-/** Weekday season from 1 Oct 2026 through 31 Mar 2027. Weekends are never plotted. */
+/** Weekday season from 1 Oct 2026 through 31 Mar 2027. Weekends are never plotted, except a named special session. */
 export const SEASON_START = "2026-10-01";
 export const SEASON_END = "2027-03-31";
 
@@ -14,6 +14,25 @@ export const NSE_HOLIDAYS: Record<string, string> = {
   "2026-11-24": "Prakash Gurpurb Sri Guru Nanak Dev",
   "2026-12-25": "Christmas",
   "2027-01-26": "Republic Day",
+};
+
+/**
+ * Sessions outside the regular weekday list. Muhurat is the Diwali evening session.
+ * Cash FII/DII still follows regular trading days only.
+ */
+export const SPECIAL_SESSIONS: Record<string, string> = {
+  "2026-11-08": "Muhurat trading",
+};
+
+/** Capital line, in ₹ lakhs. 2 Nov 2026 is the base. Every other day moves by the P&L change since that day. */
+export const CAPITAL_BASE_LAKH = 75.65;
+export const CAPITAL_ANCHOR = "2026-11-02";
+/**
+ * Money added to or taken out of capital, in ₹ lakhs. A negative number is taken out.
+ * It applies from that date onward. Later P&L changes still move the total.
+ */
+export const CAPITAL_ADJUSTMENTS: Record<string, number> = {
+  "2026-11-09": -0.5,
 };
 
 /** Cumulative P&L from 1 April, in ₹ lakhs. Every supplied figure is a loss. */
@@ -38,6 +57,26 @@ export const SEEDED_DAILY_PNL: Record<string, number> = {
   "2026-10-28": -20.50,
   "2026-10-29": -19.65,
   "2026-10-30": -19.65,
+  "2026-11-02": -19.91,
+  "2026-11-03": -20.08,
+  "2026-11-04": -20.33,
+  "2026-11-05": -21.59,
+  "2026-11-06": -23.10,
+  "2026-11-08": -23.38,
+  "2026-11-09": -23.01,
+  "2026-11-11": -23.47,
+  "2026-11-12": -23.00,
+  "2026-11-13": -22.79,
+  "2026-11-16": -22.50,
+  "2026-11-17": -22.23,
+  "2026-11-18": -22.40,
+  "2026-11-19": -22.07,
+  "2026-11-20": -22.88,
+  "2026-11-23": -24.84,
+  "2026-11-25": -22.36,
+  "2026-11-26": -21.92,
+  "2026-11-27": -22.34,
+  "2026-11-30": -21.67,
 };
 
 export interface DailyPnlPoint {
@@ -64,7 +103,7 @@ export function isWeekday(iso: string): boolean {
 export function buildDailySeries(entries: Record<string, number>): DailyPnlPoint[] {
   const points: DailyPnlPoint[] = [];
   for (let date = SEASON_START; date <= SEASON_END; date = addCalendarDays(date, 1)) {
-    if (!isWeekday(date) || NSE_HOLIDAYS[date]) continue;
+    if ((!isWeekday(date) && !SPECIAL_SESSIONS[date]) || NSE_HOLIDAYS[date]) continue;
     const pnl = entries[date];
     points.push({ date, pnl: typeof pnl === "number" && Number.isFinite(pnl) ? pnl : null });
   }
@@ -77,7 +116,28 @@ export interface SignedPnlPoint {
   pnl: number | null;
   loss: number | null;
   gain: number | null;
+  /** Base on 2 Nov, plus the P&L change since that day, plus adjustments up to this day. */
+  capital: number | null;
+  /** Money added or removed on this date only. Negative is taken out. */
+  adjustment: number | null;
   crossing: boolean;
+}
+
+function round2(value: number): number {
+  return Math.round(value * 100) / 100;
+}
+
+/** Sum of capital added or removed on or before this date. */
+export function capitalAdjustmentsThrough(date: string, adjustments: Record<string, number>): number {
+  return round2(
+    Object.entries(adjustments).reduce((sum, [day, amount]) => (day <= date && Number.isFinite(amount) ? sum + amount : sum), 0),
+  );
+}
+
+/** Capital for one weekday. Needs that day’s P&L and the 2 Nov P&L. Adjustments already made stay in the total. */
+export function capitalValue(pnl: number | null, anchorPnl: number | null, adjustment = 0): number | null {
+  if (pnl == null || anchorPnl == null) return null;
+  return round2(CAPITAL_BASE_LAKH + (pnl - anchorPnl) + adjustment);
 }
 
 function signedValue(pnl: number | null): { loss: number | null; gain: number | null } {
@@ -88,14 +148,20 @@ function signedValue(pnl: number | null): { loss: number | null; gain: number | 
 }
 
 /** Splits the running total so the line can be red below zero and green above it. */
-export function signedProgressSeries(points: DailyPnlPoint[]): SignedPnlPoint[] {
-  const rows: SignedPnlPoint[] = points.map((point, index) => ({
-    x: index,
-    date: point.date,
-    pnl: point.pnl,
-    crossing: false,
-    ...signedValue(point.pnl),
-  }));
+export function signedProgressSeries(points: DailyPnlPoint[], adjustments: Record<string, number> = CAPITAL_ADJUSTMENTS): SignedPnlPoint[] {
+  const anchorPnl = points.find((point) => point.date === CAPITAL_ANCHOR)?.pnl ?? null;
+  const rows: SignedPnlPoint[] = points.map((point, index) => {
+    const booked = adjustments[point.date];
+    return {
+      x: index,
+      date: point.date,
+      pnl: point.pnl,
+      capital: capitalValue(point.pnl, anchorPnl, capitalAdjustmentsThrough(point.date, adjustments)),
+      adjustment: typeof booked === "number" && Number.isFinite(booked) ? booked : null,
+      crossing: false,
+      ...signedValue(point.pnl),
+    };
+  });
   const crossings: SignedPnlPoint[] = [];
   for (let index = 0; index < points.length - 1; index += 1) {
     const left = points[index]?.pnl;
@@ -109,6 +175,8 @@ export function signedProgressSeries(points: DailyPnlPoint[]): SignedPnlPoint[] 
         pnl: 0,
         loss: 0,
         gain: 0,
+        capital: null,
+        adjustment: null,
         crossing: true,
       });
     }

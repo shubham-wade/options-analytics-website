@@ -7,33 +7,33 @@
   "searchId": "indian-energy-exchange-ltd",
   "snapshots": [
     {
-      "date": "2026-10-30",
-      "savedAt": "2026-10-30T18:16:55.325Z",
+      "date": "2026-11-25",
+      "savedAt": "2026-11-25T11:51:46.506Z",
       "price": {
-        "last": 100.9,
-        "change": -4.45,
-        "changePercent": -4.22,
-        "open": 104.9,
-        "high": 104.9,
-        "low": 100.9,
-        "previousClose": 105.35,
-        "volume": 5008331,
-        "average": 101.97,
-        "averageSource": "bars",
+        "last": 111,
+        "change": 0,
+        "changePercent": 0,
+        "open": 109.7,
+        "high": 112.49,
+        "low": 108.5,
+        "previousClose": 109.15,
+        "volume": 4645204,
+        "average": 110.01,
+        "averageSource": "kite",
         "yearHigh": 160.27,
         "yearLow": 99.5,
-        "source": "groww"
+        "source": "kite"
       },
       "fundamentals": {
-        "marketCapCrore": 9398,
-        "pe": 18.52,
-        "industryPe": 42.66,
-        "eps": 5.69,
-        "pb": 6.98,
-        "roe": 36.12,
+        "marketCapCrore": 9755,
+        "pe": 18.67,
+        "industryPe": 48.29,
+        "eps": 5.86,
+        "pb": 6.68,
+        "roe": 35.8,
         "debtToEquity": 0.01,
-        "bookValue": 15.09,
-        "dividendYield": 3.32,
+        "bookValue": 16.38,
+        "dividendYield": 3.2,
         "faceValue": 1
       },
       "holding": {
@@ -160,47 +160,58 @@
         {
           "symbol": "KFINTECH",
           "name": "KFin Technologies",
-          "marketCapCrore": 14910.22,
-          "pe": 42.76,
-          "pb": 9.18
-        },
-        {
-          "symbol": "MCX",
-          "name": "Multi Commodity Exchange Of India",
-          "marketCapCrore": 82336.87,
-          "pe": 53.41,
-          "pb": 28.91
+          "marketCapCrore": 16058.08,
+          "pe": 46.04,
+          "pb": 9.89
         },
         {
           "symbol": "BSE",
           "name": "BSE",
-          "marketCapCrore": 142841,
-          "pe": 50.62,
-          "pb": 21.41
+          "marketCapCrore": 153242.05,
+          "pe": 49.88,
+          "pb": 19.27
+        },
+        {
+          "symbol": "MCX",
+          "name": "Multi Commodity Exchange Of India",
+          "marketCapCrore": 91287.08,
+          "pe": 50.74,
+          "pb": 25.99
         },
         {
           "symbol": "TATAINVEST",
           "name": "Tata Investment Corporation",
-          "marketCapCrore": 28993.63,
-          "pe": 67.26,
-          "pb": 0.99
-        },
-        {
-          "symbol": "LICHSGFIN",
-          "name": "LIC Housing Finance",
-          "marketCapCrore": 28289.74,
-          "pe": 4.93,
-          "pb": 0.68
+          "marketCapCrore": 29666.55,
+          "pe": 74.41,
+          "pb": 0.95
         },
         {
           "symbol": "CDSL",
           "name": "Central Depository Services (India)",
-          "marketCapCrore": 26793.8,
-          "pe": 56.98,
-          "pb": 13.67
+          "marketCapCrore": 29155.5,
+          "pe": 57.88,
+          "pb": 14.7
         }
       ],
       "news": [
+        {
+          "publishedAt": "2026-11-05T11:19:04",
+          "source": "BSE",
+          "title": "IEX's Q2 PAT grew 12.9% YoY to Rs 139 crore, while revenue rose 10.7% to Rs 203 crore. Electricity trading volume grew 12.7% YoY to 39.7 billion units, with the Real-Time Market segment holding a 42% share.",
+          "url": "https://www.bseindia.com/stockinfo/AnnPdfOpen.aspx?Pname=ffdd75f1-9db4-4766-8673-727451a59a11.pdf"
+        },
+        {
+          "publishedAt": "2026-11-03T16:54:57",
+          "source": "ScoutQuest",
+          "title": "IEX's October 2026 Real-Time Market volume rose 23.7% YoY to 5,670 MU, while Term-Ahead Market surged 138.8%. REC trading surged 97.5% YoY to 12.3 lakh certificates, while Day-Ahead Market volume fell 3.8% to 4,508 MU.",
+          "url": "https://sqst.in/M9kJ4"
+        },
+        {
+          "publishedAt": "2026-10-31T06:30:01",
+          "source": "NDTV Profit",
+          "title": "IEX expects power market coupling implementation to take at least 1.5 to 2 years, awaiting final regulations from CERC. In August, IEX recorded 20% growth in electricity traded volume, while Renewable Energy Certificate volume dropped 87%.",
+          "url": "https://www.ndtvprofit.com/markets/iex-sees-market-coupling-taking-at-least-another-two-years-rules-yet-to-be-notified-12259326#publisher=newsstand"
+        },
         {
           "publishedAt": "2026-10-30T17:49:34",
           "source": "NDTV Profit",
@@ -242,24 +253,6 @@
           "source": "Financial Express",
           "title": "Bernstein has upgraded IEX, expecting delayed market coupling to reduce near-term business pressures.",
           "url": "https://t.co/pqFBIjW0Cj"
-        },
-        {
-          "publishedAt": "2026-10-07T19:05:50",
-          "source": "Financial Express",
-          "title": "IEX power prices doubled in September driven by a sharp surge in demand.",
-          "url": "https://t.co/UA8qsdjVcG"
-        },
-        {
-          "publishedAt": "2026-10-07T09:25:53",
-          "source": "ScoutQuest",
-          "title": "Bernstein has issued an upgrade on Indian Energy Exchange (IEX) on Live TV. Following the upgrade, IEX stock initially rose by about half a percent and was later reported trading up 1.5%.",
-          "url": "https://sqst.in/d4PHj"
-        },
-        {
-          "publishedAt": "2026-10-07T08:28:52",
-          "source": "ScoutQuest",
-          "title": "IEX shares have received an upgrade. Bernstein cautions about weak volume growth ahead.",
-          "url": "https://sqst.in/shareMessage?msgId=895505433055189900"
         }
       ],
       "dividends": [
@@ -313,7 +306,7 @@
       "notes": [
         {
           "heading": "Price",
-          "text": "Last is +1.41% from the 52-week low and −37.04% from the 52-week high."
+          "text": "Last is +11.56% from the 52-week low and −30.74% from the 52-week high."
         },
         {
           "heading": "Results",
@@ -325,7 +318,7 @@
         },
         {
           "heading": "Valuation",
-          "text": "P/E is 18.52 and the industry P/E is 42.66. Dividend yield is 3.32%. Debt to equity is 0.01. ROE is 36.12%."
+          "text": "P/E is 18.67 and the industry P/E is 48.29. Dividend yield is 3.20%. Debt to equity is 0.01. ROE is 35.80%."
         },
         {
           "heading": "Shareholding",
@@ -333,7 +326,7 @@
         },
         {
           "heading": "Peers",
-          "text": "Groww lists 6 peers. P/E on that list runs from 4.93 (LIC Housing Finance) to 67.26 (Tata Investment Corporation). This company’s P/E is 18.52. The industry P/E is 42.66."
+          "text": "Groww lists 5 peers. P/E on that list runs from 46.04 (KFin Technologies) to 74.41 (Tata Investment Corporation). This company’s P/E is 18.67. The industry P/E is 48.29."
         },
         {
           "heading": "Dividend",
@@ -341,17 +334,21 @@
         },
         {
           "heading": "Calendar",
-          "text": "The latest results date on file is 29 Oct 2026, a quarterly result. 10 headlines are saved. The newest, from NDTV Profit on 30 Oct 2026, reads: IEX is actively evaluating a share buyback to deploy surplus cash and enhance shareholder value amid investor scrutiny. Management is assessing capital allocation options following tax policy changes, though no definitive buyback timeline has been provided."
+          "text": "The latest results date on file is 29 Oct 2026, a quarterly result. 10 headlines are saved. The newest, from BSE on 5 Nov 2026, reads: IEX's Q2 PAT grew 12.9% YoY to Rs 139 crore, while revenue rose 10.7% to Rs 203 crore. Electricity trading volume grew 12.7% YoY to 39.7 billion units, with the Real-Time Market segment holding a 42% share."
         }
       ]
     }
   ],
-  "highlight": "orange",
-  "comment": "Analysis Video: https://www.youtube.com/watch?v=yw5OHVQVtvI&t=430s",
+  "firstPrint": {
+    "date": "2026-10-30",
+    "last": 100.9
+  },
+  "highlight": "amber",
+  "comment": "Analysis Video: https://www.youtube.com/watch?v=yw5OHVQVtvI&t=430s\n**Market Coupling -> HPX, PXIL -> Check whether these could benefit from market coupling.\n\n\n**Could start accumulating at 100 or below.",
   "pe": {
-    "median": 37.88,
+    "median": 37.79,
     "high": 101.81,
-    "samples": 371,
-    "asOf": "2026-10-30"
+    "samples": 375,
+    "asOf": "2026-11-25"
   }
 }

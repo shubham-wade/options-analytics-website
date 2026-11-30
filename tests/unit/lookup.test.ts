@@ -66,6 +66,7 @@ describe("manual contract lookup", () => {
     );
     expect(lookup.spot.price).toBe(26110);
     expect(lookup.spot.change).toBeCloseTo(130);
+    expect(lookup.gift.price).toBeNull();
   });
 
   it("lists only NIFTY calls and puts, sorted by expiry and strike", async () => {

@@ -1,5 +1,5 @@
-import { mkdir, readFile, writeFile } from "node:fs/promises";
-import path from "node:path";
+import { readJson, writeJson } from "@/lib/storage/json-file";
+import { paperBookFile } from "@/lib/storage/paths";
 import {
   averageExit,
   bookTotals,
@@ -20,25 +20,14 @@ import { round2 } from "@/lib/stocks/parse";
 import type { StockFile, StockPrice } from "@/lib/stocks/types";
 
 
-function bookPath(): string {
-  return path.join(process.cwd(), "data", "paper", "book.json");
-}
-
 export async function readPaperBook(): Promise<PaperBook> {
-  try {
-    const raw = await readFile(bookPath(), "utf8");
-    const parsed = JSON.parse(raw) as PaperBook;
-    return Array.isArray(parsed.lots) ? { lots: parsed.lots } : emptyBook();
-  } catch (error) {
-    if ((error as NodeJS.ErrnoException).code === "ENOENT") return emptyBook();
-    throw error;
-  }
+  const parsed = await readJson<PaperBook>(paperBookFile());
+  if (!parsed || !Array.isArray(parsed.lots)) return emptyBook();
+  return { lots: parsed.lots };
 }
 
 async function writePaperBook(book: PaperBook): Promise<void> {
-  const dir = path.join(process.cwd(), "data", "paper");
-  await mkdir(dir, { recursive: true });
-  await writeFile(bookPath(), `${JSON.stringify(book, null, 2)}\n`, "utf8");
+  await writeJson(paperBookFile(), book);
 }
 
 async function liveQuotes(symbols: string[]): Promise<Map<string, StockPrice | null>> {
@@ -57,14 +46,14 @@ async function liveQuotes(symbols: string[]): Promise<Map<string, StockPrice | n
 
 function fileMark(file: StockFile | null): { last: number | null; yearLow: number | null; yearHigh: number | null; firstPrice: number | null; firstDate: string | null } {
   const snapshots = file?.snapshots ?? [];
-  const first = snapshots.find((snapshot) => snapshot.price.last != null) ?? null;
+  const firstSnapshot = snapshots.find((snapshot) => snapshot.price.last != null) ?? null;
   const latest = snapshots[snapshots.length - 1] ?? null;
   return {
     last: latest?.price.last ?? null,
     yearLow: latest?.price.yearLow ?? null,
     yearHigh: latest?.price.yearHigh ?? null,
-    firstPrice: first?.price.last ?? null,
-    firstDate: first?.date ?? null,
+    firstPrice: file?.firstPrint?.last ?? firstSnapshot?.price.last ?? null,
+    firstDate: file?.firstPrint?.date ?? firstSnapshot?.date ?? null,
   };
 }
 

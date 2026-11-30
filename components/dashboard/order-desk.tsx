@@ -7,9 +7,10 @@ import { Section } from "@/components/dashboard/section";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { formatNumber, formatRupee } from "@/lib/format";
+import { formatInr, formatNumber, formatRupee, pnlClass } from "@/lib/format";
 import { summarizeCharges } from "@/lib/kite/charges";
-import { isCompleteOrder, isOpenOrder, type PublicPendingOrder } from "@/lib/kite/orders";
+import { bookCompletedOrders, type PositionCarry } from "@/lib/kite/order-pnl";
+import { isExecutedFill, isOpenOrder, type PublicPendingOrder } from "@/lib/kite/orders";
 import {
   needsLimitPrice,
   needsTrigger,
@@ -71,6 +72,7 @@ function varietyLabel(variety: string): string {
 
 export function OrderDesk({
   orders,
+  carries,
   connected,
   error,
   onDone,
@@ -78,6 +80,7 @@ export function OrderDesk({
   onComposerOpenChange,
 }: {
   orders: PublicPendingOrder[] | null;
+  carries: PositionCarry[];
   connected: boolean;
   error: string | null;
   onDone: () => void;
@@ -85,8 +88,9 @@ export function OrderDesk({
   onComposerOpenChange: (open: boolean) => void;
 }) {
   const pending = orders === null ? null : orders.filter(isOpenOrder);
-  const completed = orders === null ? null : orders.filter(isCompleteOrder);
+  const completed = orders === null ? null : orders.filter(isExecutedFill);
   const charges = summarizeCharges(orders);
+  const book = useMemo(() => (orders ? bookCompletedOrders(orders, carries) : null), [orders, carries]);
   const [contracts, setContracts] = useState<ListedContract[]>([]);
   const [draft, setDraft] = useState<PlaceDraft>(EMPTY_DRAFT);
   const [placeReview, setPlaceReview] = useState<PlaceOrderCommand | null>(null);
@@ -478,7 +482,9 @@ export function OrderDesk({
           <>
             Completed orders
             {completed && completed.length > 0 ? ` · ${completed.length}` : ""}
-            {charges.count > 0 && charges.total != null ? (
+            {book && book.count > 0 && book.net != null ? (
+              <span className={pnlClass(book.net)}>{` · ${formatInr(book.net)}`}</span>
+            ) : charges.count > 0 && charges.total != null ? (
               <span className="text-rose-700 dark:text-rose-400">
                 {` · ${formatRupee(charges.total)}${charges.complete ? "" : " partial"}`}
               </span>
@@ -486,7 +492,7 @@ export function OrderDesk({
           </>
         }
       >
-        <CompletedOrders orders={completed} connected={connected} />
+        <CompletedOrders orders={completed} book={book} connected={connected} />
       </Section>
     </>
   );

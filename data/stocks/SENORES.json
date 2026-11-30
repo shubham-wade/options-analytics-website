@@ -1,0 +1,343 @@
+{
+  "symbol": "SENORES",
+  "name": "Senores Pharmaceuticals",
+  "isin": "INE0RB801010",
+  "industry": "Pharmaceuticals",
+  "exchange": "NSE",
+  "searchId": "senores-pharmaceuticals-ltd",
+  "snapshots": [
+    {
+      "date": "2026-11-25",
+      "savedAt": "2026-11-25T11:52:02.998Z",
+      "price": {
+        "last": 1066.9,
+        "change": 0,
+        "changePercent": 0,
+        "open": 1070.2,
+        "high": 1089.5,
+        "low": 1057.5,
+        "previousClose": 1068.5,
+        "volume": 157844,
+        "average": 1069.23,
+        "averageSource": "kite",
+        "yearHigh": 1599,
+        "yearLow": 706,
+        "source": "kite"
+      },
+      "fundamentals": {
+        "marketCapCrore": 4921,
+        "pe": 35.84,
+        "industryPe": 40.16,
+        "eps": 29.81,
+        "pb": 4.91,
+        "roe": 13.31,
+        "debtToEquity": 0.42,
+        "bookValue": 217.79,
+        "dividendYield": 0,
+        "faceValue": 10
+      },
+      "holding": {
+        "quarter": "Sep '26",
+        "promoter": 45.82,
+        "mutualFunds": 7.36,
+        "insurance": 3.49,
+        "foreignInstitutions": 6.01,
+        "retailAndOthers": 37.33
+      },
+      "holdings": [
+        {
+          "quarter": "Sep '25",
+          "promoter": 45.8,
+          "mutualFunds": 3.54,
+          "insurance": 5.08,
+          "foreignInstitutions": 4.28,
+          "retailAndOthers": 41.31
+        },
+        {
+          "quarter": "Dec '25",
+          "promoter": 45.8,
+          "mutualFunds": 4.88,
+          "insurance": 4.44,
+          "foreignInstitutions": 3.35,
+          "retailAndOthers": 41.54
+        },
+        {
+          "quarter": "Mar '26",
+          "promoter": 45.82,
+          "mutualFunds": 5.07,
+          "insurance": 4.54,
+          "foreignInstitutions": 3.64,
+          "retailAndOthers": 40.93
+        },
+        {
+          "quarter": "Jun '26",
+          "promoter": 45.82,
+          "mutualFunds": 6.56,
+          "insurance": 3.21,
+          "foreignInstitutions": 6.62,
+          "retailAndOthers": 37.79
+        },
+        {
+          "quarter": "Sep '26",
+          "promoter": 45.82,
+          "mutualFunds": 7.36,
+          "insurance": 3.49,
+          "foreignInstitutions": 6.01,
+          "retailAndOthers": 37.33
+        }
+      ],
+      "years": [
+        {
+          "year": "2022",
+          "revenue": 14.631,
+          "profit": 0.991,
+          "netWorth": 36.59
+        },
+        {
+          "year": "2023",
+          "revenue": 39.021,
+          "profit": 8.433,
+          "netWorth": 45.499
+        },
+        {
+          "year": "2024",
+          "revenue": 217.34,
+          "profit": 32.71,
+          "netWorth": 231.71
+        },
+        {
+          "year": "2025",
+          "revenue": 417.51,
+          "profit": 58.34,
+          "netWorth": 812.25
+        },
+        {
+          "year": "2026",
+          "revenue": 679.69,
+          "profit": 121.53,
+          "netWorth": 964.54
+        }
+      ],
+      "quarters": [
+        {
+          "quarter": "Sep '25",
+          "revenue": 174.99,
+          "profit": 30.12
+        },
+        {
+          "quarter": "Dec '25",
+          "revenue": 178.34,
+          "profit": 33.58
+        },
+        {
+          "quarter": "Mar '26",
+          "revenue": 192.86,
+          "profit": 36.67
+        },
+        {
+          "quarter": "Jun '26",
+          "revenue": 183.02,
+          "profit": 30.45
+        },
+        {
+          "quarter": "Sep '26",
+          "revenue": 201.27,
+          "profit": 36.6
+        }
+      ],
+      "accounts": "consolidated",
+      "profile": {
+        "foundedYear": 2017,
+        "businessSummary": "Senores Pharmaceuticals Limited manufactures pharmaceutical formulations and active pharmaceutical ingredients (APIs)."
+      },
+      "growth": {
+        "revenueOneYear": 15,
+        "revenueThreeYear": 1.59,
+        "profitOneYear": 22,
+        "profitThreeYear": 143
+      },
+      "peers": [
+        {
+          "symbol": "PFIZER",
+          "name": "Pfizer",
+          "marketCapCrore": 17534.19,
+          "pe": 20.4,
+          "pb": 4
+        },
+        {
+          "symbol": "NATCOPHARM",
+          "name": "Natco Pharma",
+          "marketCapCrore": 15818,
+          "pe": 19.07,
+          "pb": 1.43
+        },
+        {
+          "symbol": "CAPLIPOINT",
+          "name": "Caplin Point Laboratories",
+          "marketCapCrore": 15441.4,
+          "pe": 22.05,
+          "pb": 3.96
+        },
+        {
+          "symbol": "ASTRAZEN",
+          "name": "Astrazeneca Pharma India",
+          "marketCapCrore": 15389.5,
+          "pe": 86.59,
+          "pb": 17.51
+        },
+        {
+          "symbol": "JUBLPHARMA",
+          "name": "Jubilant Pharmova",
+          "marketCapCrore": 14724.1,
+          "pe": 56.09,
+          "pb": 2.06
+        },
+        {
+          "symbol": "MARKSANS",
+          "name": "Marksans Pharma",
+          "marketCapCrore": 12581.39,
+          "pe": 22.24,
+          "pb": 3.78
+        },
+        {
+          "symbol": "VIYASH",
+          "name": "Viyash Scientific",
+          "marketCapCrore": 10395.65,
+          "pe": 37.27,
+          "pb": 3.28
+        }
+      ],
+      "news": [
+        {
+          "publishedAt": "2026-11-23T18:04:54",
+          "source": "BSE",
+          "title": "Senores Pharmaceuticals officials will attend an investor conference hosted by Kotak Institutional Equities on November 26, 2026. The physical group and 1x1 meetings in Mumbai will strictly discuss publicly available information without any UPSI.",
+          "url": "https://www.bseindia.com/stockinfo/AnnPdfOpen.aspx?Pname=dcd68a4f-6db9-4157-abc6-e5af15ae3df3.pdf"
+        },
+        {
+          "publishedAt": "2026-11-17T22:23:07",
+          "source": "ScoutQuest",
+          "title": "Senores Pharmaceuticals' subsidiary Ratnatris received Ukraine's PIC/S GMP certification for its Mehsana facility. The certification expands the company's pathway to pursue regulatory approvals in semi-regulated markets.",
+          "url": "https://sqst.in/NXvzJ"
+        },
+        {
+          "publishedAt": "2026-10-29T21:55:37",
+          "source": "ScoutQuest",
+          "title": "Senores Pharmaceuticals targets 30-40% revenue and 50-60% PAT growth in FY27, backed by 13 planned ANDA launches. Plant capacity will reach 1.2 billion units by March 2027, with 41 molecules under development and 11% R&D spending.",
+          "url": "https://sqst.in/4dmU2"
+        },
+        {
+          "publishedAt": "2026-10-29T14:49:38",
+          "source": "Livesquawk",
+          "title": "Senores Pharma expects 13 ANDAs with 41 strengths to be commercialized in the government channel in H2FY27.",
+          "url": null
+        },
+        {
+          "publishedAt": "2026-10-29T14:02:10",
+          "source": "ScoutQuest",
+          "title": "Senores Pharmaceuticals' subsidiaries Havix Group and Apnar Pharma will expand capacities for INR 18.0 crores and INR 20.0 crores. A new 2.7 Mn unit Prefilled Syringe line is planned at INR 5.0 crores, targeting completion by March 2027.",
+          "url": "https://sqst.in/VBRBq"
+        },
+        {
+          "publishedAt": "2026-10-29T14:00:27",
+          "source": "Livesquawk",
+          "title": "Senores Pharmaceuticals approved a ₹43 crore expansion plan for its subsidiaries. The project includes a new prefilled syringe manufacturing line, with completion expected by March 2027.",
+          "url": null
+        },
+        {
+          "publishedAt": "2026-10-29T13:56:12",
+          "source": "BSE",
+          "title": "Senores Pharmaceuticals posted Q2 consolidated revenue of Rs 192.4 cr and net profit of Rs 36.6 cr, rising YoY. The board also approved appointing Talati & Talati LLP as Joint Statutory Auditors for 2026-27 to 2030-31.",
+          "url": "https://www.bseindia.com/stockinfo/AnnPdfOpen.aspx?Pname=aea5b6ce-116a-4f25-9b60-459ed53a4bbd.pdf"
+        },
+        {
+          "publishedAt": "2026-10-29T13:53:38",
+          "source": "Livesquawk",
+          "title": "Senores reported Q2 consolidated net profit of 390M rupees, up from 330M rupees YoY.",
+          "url": null
+        },
+        {
+          "publishedAt": "2026-10-22T18:04:07",
+          "source": "BSE",
+          "title": "Senores Pharmaceuticals' board will meet on October 29, 2026, to consider and approve Q2 and half-year financial results. The trading window for company securities remains closed until 48 hours after the declaration of the results.",
+          "url": "https://www.bseindia.com/stockinfo/AnnPdfOpen.aspx?Pname=1369bb38-6c7a-4afd-ae71-91c4b40cc118.pdf"
+        },
+        {
+          "publishedAt": "2026-10-13T12:18:15",
+          "source": "BSE",
+          "title": "Senores Pharmaceuticals' board approved the re-appointment of Swapnil Jatinbhai Shah as Managing Director for three years from October 2026. The board also approved re-appointing Chetan Bipinchandra Shah as Whole Time Director for three years, subject to shareholder approval.",
+          "url": "https://www.bseindia.com/stockinfo/AnnPdfOpen.aspx?Pname=029cedcc-4f82-43d9-9325-4fed3563f1ca.pdf"
+        }
+      ],
+      "dividends": [],
+      "results": [
+        {
+          "date": "2026-10-29",
+          "title": "Quarterly Result"
+        },
+        {
+          "date": "2026-07-27",
+          "title": "Quarterly Result"
+        },
+        {
+          "date": "2026-05-14",
+          "title": "Annual Result"
+        },
+        {
+          "date": "2026-01-20",
+          "title": "Quarterly Result"
+        },
+        {
+          "date": "2025-11-06",
+          "title": "Quarterly Result"
+        },
+        {
+          "date": "2025-07-23",
+          "title": "Quarterly Result"
+        }
+      ],
+      "notes": [
+        {
+          "heading": "Price",
+          "text": "Last is +51.12% from the 52-week low and −33.28% from the 52-week high."
+        },
+        {
+          "heading": "Results",
+          "text": "In Sep '26, revenue is ₹201 crore and profit is ₹37 crore, a net margin of 18.2%. In Sep '25 those figures were ₹175 crore, ₹30 crore, and 17.2%. The latest full year, 2026, has revenue of ₹680 crore and profit of ₹122 crore. The year before, revenue was ₹418 crore and profit was ₹58 crore."
+        },
+        {
+          "heading": "Growth",
+          "text": "Trailing one-year revenue growth is 15.00%, three-year revenue CAGR is 1.59%, trailing one-year profit growth is 22.00%, three-year profit CAGR is 143.00%."
+        },
+        {
+          "heading": "Valuation",
+          "text": "P/E is 35.84 and the industry P/E is 40.16. Dividend yield is 0.00%. Debt to equity is 0.42. ROE is 13.31%."
+        },
+        {
+          "heading": "Shareholding",
+          "text": "From Sep '25 to Sep '26, foreign institutions went from 4.28% to 6.01% and mutual funds went from 3.54% to 7.36%."
+        },
+        {
+          "heading": "Peers",
+          "text": "Groww lists 7 peers. P/E on that list runs from 19.07 (Natco Pharma) to 86.59 (Astrazeneca Pharma India). This company’s P/E is 35.84. The industry P/E is 40.16."
+        },
+        {
+          "heading": "Calendar",
+          "text": "The latest results date on file is 29 Oct 2026, a quarterly result. 10 headlines are saved. The newest, from BSE on 23 Nov 2026, reads: Senores Pharmaceuticals officials will attend an investor conference hosted by Kotak Institutional Equities on November 26, 2026. The physical group and 1x1 meetings in Mumbai will strictly discuss publicly available information without any UPSI."
+        }
+      ]
+    }
+  ],
+  "firstPrint": {
+    "date": "2026-11-04",
+    "last": 1137
+  },
+  "highlight": "offwhite",
+  "comment": null,
+  "pe": {
+    "median": 36.88,
+    "high": 54.61,
+    "samples": 472,
+    "asOf": "2026-11-25"
+  }
+}

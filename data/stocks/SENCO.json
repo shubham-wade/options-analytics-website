@@ -1,0 +1,364 @@
+{
+  "symbol": "SENCO",
+  "name": "Senco Gold",
+  "isin": "INE602W01027",
+  "industry": "Jewellery",
+  "exchange": "NSE",
+  "searchId": "senco-gold-ltd",
+  "snapshots": [
+    {
+      "date": "2026-11-26",
+      "savedAt": "2026-11-26T17:00:19.181Z",
+      "price": {
+        "last": 304.45,
+        "change": 0,
+        "changePercent": 0,
+        "open": 316,
+        "high": 316.1,
+        "low": 302.9,
+        "previousClose": 314,
+        "volume": 1450231,
+        "average": 306.38,
+        "averageSource": "kite",
+        "yearHigh": 430,
+        "yearLow": 276,
+        "source": "kite"
+      },
+      "fundamentals": {
+        "marketCapCrore": 5141,
+        "pe": 8.45,
+        "industryPe": 41.78,
+        "eps": 37.14,
+        "pb": 1.92,
+        "roe": 22.68,
+        "debtToEquity": 1.11,
+        "bookValue": 163.74,
+        "dividendYield": 0.56,
+        "faceValue": 5
+      },
+      "holding": {
+        "quarter": "Sep '26",
+        "promoter": 64.46,
+        "mutualFunds": 5.18,
+        "insurance": 6.27,
+        "foreignInstitutions": 6.3,
+        "retailAndOthers": 17.78
+      },
+      "holdings": [
+        {
+          "quarter": "Sep '25",
+          "promoter": 64.4,
+          "mutualFunds": 6.53,
+          "insurance": 5.05,
+          "foreignInstitutions": 8.81,
+          "retailAndOthers": 15.21
+        },
+        {
+          "quarter": "Dec '25",
+          "promoter": 64.46,
+          "mutualFunds": 7.12,
+          "insurance": 4.96,
+          "foreignInstitutions": 8.22,
+          "retailAndOthers": 15.24
+        },
+        {
+          "quarter": "Mar '26",
+          "promoter": 64.48,
+          "mutualFunds": 6.59,
+          "insurance": 6.03,
+          "foreignInstitutions": 7.61,
+          "retailAndOthers": 15.29
+        },
+        {
+          "quarter": "Jun '26",
+          "promoter": 64.47,
+          "mutualFunds": 6.47,
+          "insurance": 7.07,
+          "foreignInstitutions": 6.88,
+          "retailAndOthers": 15.11
+        },
+        {
+          "quarter": "Sep '26",
+          "promoter": 64.46,
+          "mutualFunds": 5.18,
+          "insurance": 6.27,
+          "foreignInstitutions": 6.3,
+          "retailAndOthers": 17.78
+        }
+      ],
+      "years": [
+        {
+          "year": "2022",
+          "revenue": 3547.41,
+          "profit": 129.102,
+          "netWorth": 725.967
+        },
+        {
+          "year": "2023",
+          "revenue": 4108.54,
+          "profit": 158.479,
+          "netWorth": 945.52
+        },
+        {
+          "year": "2024",
+          "revenue": 5283.683,
+          "profit": 181.004,
+          "netWorth": 1365.542
+        },
+        {
+          "year": "2025",
+          "revenue": 6382.639,
+          "profit": 159.309,
+          "netWorth": 1970.292
+        },
+        {
+          "year": "2026",
+          "revenue": 8509.913,
+          "profit": 574.319,
+          "netWorth": 2513.684
+        }
+      ],
+      "quarters": [
+        {
+          "quarter": "Sep '25",
+          "revenue": 1553.87,
+          "profit": 48.78
+        },
+        {
+          "quarter": "Dec '25",
+          "revenue": 3101.11,
+          "profit": 264
+        },
+        {
+          "quarter": "Mar '26",
+          "revenue": 2010.02,
+          "profit": 156.88
+        },
+        {
+          "quarter": "Jun '26",
+          "revenue": 3071.29,
+          "profit": 101.14
+        },
+        {
+          "quarter": "Sep '26",
+          "revenue": 2180.85,
+          "profit": 86.67
+        }
+      ],
+      "accounts": "consolidated",
+      "profile": {
+        "foundedYear": 1994,
+        "businessSummary": "Senco Gold Limited is a leading jewelry retailer in Eastern India, offering a wide range of gold, diamond, and platinum jewelry."
+      },
+      "growth": {
+        "revenueOneYear": 40,
+        "revenueThreeYear": 27,
+        "profitOneYear": 78,
+        "profitThreeYear": 54
+      },
+      "peers": [
+        {
+          "symbol": "PCJEWELLER",
+          "name": "PC Jeweller",
+          "marketCapCrore": 13858.36,
+          "pe": 15.53,
+          "pb": 1.49
+        },
+        {
+          "symbol": "SKYGOLD",
+          "name": "Sky Gold and Diamonds",
+          "marketCapCrore": 12420.11,
+          "pe": 30.63,
+          "pb": 8.84
+        },
+        {
+          "symbol": "THANGAMAYL",
+          "name": "Thangamayil Jewellery",
+          "marketCapCrore": 11917.31,
+          "pe": 30.4,
+          "pb": 7.92
+        },
+        {
+          "symbol": "BLUESTONE",
+          "name": "Bluestone Jewellery And Lifestyle",
+          "marketCapCrore": 9833.5,
+          "pe": 96.81,
+          "pb": 5.35
+        },
+        {
+          "symbol": "PNGJL",
+          "name": "PN Gadgil Jewellers",
+          "marketCapCrore": 8195.5,
+          "pe": 16.81,
+          "pb": 2.86
+        },
+        {
+          "symbol": "GOLDIAM",
+          "name": "Goldiam International",
+          "marketCapCrore": 4274.32,
+          "pe": 18.67,
+          "pb": 3.45
+        },
+        {
+          "symbol": "DPABHUSHAN",
+          "name": "D.P. Abhushan",
+          "marketCapCrore": 4095.79,
+          "pe": 17.95,
+          "pb": 5.54
+        }
+      ],
+      "news": [
+        {
+          "publishedAt": "2026-11-19T14:53:50",
+          "source": "ScoutQuest",
+          "title": "Burglary occurred at Senco Gold's Bettiah franchisee showroom; FIR lodged with probe ongoing and no employee casualties. Under the FOCO model, inventory sits on franchisee books, causing no inventory loss or financial impact on the company.",
+          "url": "https://sqst.in/O4cPX"
+        },
+        {
+          "publishedAt": "2026-11-18T22:16:19",
+          "source": "NDTV Profit",
+          "title": "Armed robbers looted jewellery worth Rs 30 to Rs 40 crore from a Senco Jewellers showroom in Bettiah, Bihar. Six masked men held staff and customers hostage at gunpoint before fleeing with heavy gold and diamond sets.",
+          "url": "https://www.ndtvprofit.com/india/bihar-heist-robbers-loot-jewellery-worth-rs-40-crore-tell-staff-well-be-back-before-escaping-12345326#publisher=newsstand"
+        },
+        {
+          "publishedAt": "2026-11-17T16:01:52",
+          "source": "ScoutQuest",
+          "title": "Senco Gold achieved record festive sales over Rs 2,426 crore, up 26% YoY, with same-store sales growing 17%. Diamond jewellery sales rose 26%, 10 new showrooms opened, and trailing 12-month sales crossed Rs 10,000 crore.",
+          "url": "https://sqst.in/09TFh"
+        },
+        {
+          "publishedAt": "2026-11-17T09:25:38",
+          "source": "ScoutQuest",
+          "title": "Motilal Oswal reiterates Neutral on Senco Gold with a target price of Rs 350, cutting FY27/FY28 EPS estimates. Management guides over 25% revenue growth in Q3, while store additions have already exceeded the FY27 target.",
+          "url": "https://sqst.in/qOMrN"
+        },
+        {
+          "publishedAt": "2026-11-16T19:23:12",
+          "source": "BSE",
+          "title": "Senco Gold released the earnings conference call audio recording for Q2 and half year ended September 30, 2026. The call discussed unaudited standalone and consolidated financial results approved by the board on November 13, 2026.",
+          "url": "https://www.bseindia.com/stockinfo/AnnPdfOpen.aspx?Pname=40c1c104-2668-4e8b-a011-896bd00fa893.pdf"
+        },
+        {
+          "publishedAt": "2026-11-16T16:17:03",
+          "source": "ScoutQuest",
+          "title": "Senco Gold recorded around 25% growth since October 1st and expects over 25% growth in Q3. The company opened eight to nine new stores over the past month.",
+          "url": "https://sqst.in/X7eqq"
+        },
+        {
+          "publishedAt": "2026-11-16T13:29:17",
+          "source": "Livesquawk",
+          "title": "Senco Gold has surpassed its annual goal for new store openings. The achievement indicates stronger-than-planned expansion momentum for the company.",
+          "url": null
+        },
+        {
+          "publishedAt": "2026-11-16T10:42:07",
+          "source": "ScoutQuest",
+          "title": "Senco Gold shares came under pressure following margin contraction in the past quarter.",
+          "url": "https://sqst.in/KAVRb"
+        },
+        {
+          "publishedAt": "2026-11-16T09:30:56",
+          "source": "ScoutQuest",
+          "title": "Senco Gold increased its FY27 revenue growth forecast to 25-30%, says Suvankar Sen. The company also aims to achieve a 7.5% margin.",
+          "url": "https://sqst.in/shareMessage?msgId=910016566946611614"
+        },
+        {
+          "publishedAt": "2026-11-13T20:47:29",
+          "source": "BSE",
+          "title": "Senco Gold reported a consolidated net profit of ₹866.7 million for Q2, rising from ₹447.7 million year-on-year. Consolidated revenue from operations increased to ₹20,587.3 million compared to ₹15,361.2 million in the year-ago quarter.",
+          "url": "https://www.bseindia.com/stockinfo/AnnPdfOpen.aspx?Pname=22d72b20-e28b-4041-bd79-0536872dd968.pdf"
+        }
+      ],
+      "dividends": [
+        {
+          "exDate": "2026-08-24",
+          "amount": 1,
+          "kind": "Final"
+        },
+        {
+          "exDate": "2026-02-20",
+          "amount": 0.75,
+          "kind": "Interim"
+        },
+        {
+          "exDate": "2025-08-20",
+          "amount": 1,
+          "kind": "Final"
+        }
+      ],
+      "results": [
+        {
+          "date": "2026-11-13",
+          "title": "Quarterly Result"
+        },
+        {
+          "date": "2026-08-11",
+          "title": "Quarterly Result"
+        },
+        {
+          "date": "2026-05-26",
+          "title": "Annual Result"
+        },
+        {
+          "date": "2026-02-12",
+          "title": "Quarterly Result"
+        },
+        {
+          "date": "2025-11-12",
+          "title": "Quarterly Result"
+        },
+        {
+          "date": "2025-08-12",
+          "title": "Quarterly Result"
+        }
+      ],
+      "notes": [
+        {
+          "heading": "Price",
+          "text": "Last is +10.31% from the 52-week low and −29.20% from the 52-week high."
+        },
+        {
+          "heading": "Results",
+          "text": "In Sep '26, revenue is ₹2,181 crore and profit is ₹87 crore, a net margin of 4.0%. In Sep '25 those figures were ₹1,554 crore, ₹49 crore, and 3.1%. The latest full year, 2026, has revenue of ₹8,510 crore and profit of ₹574 crore. The year before, revenue was ₹6,383 crore and profit was ₹159 crore."
+        },
+        {
+          "heading": "Growth",
+          "text": "Trailing one-year revenue growth is 40.00%, three-year revenue CAGR is 27.00%, trailing one-year profit growth is 78.00%, three-year profit CAGR is 54.00%."
+        },
+        {
+          "heading": "Valuation",
+          "text": "P/E is 8.45 and the industry P/E is 41.78. Dividend yield is 0.56%. Debt to equity is 1.11. ROE is 22.68%."
+        },
+        {
+          "heading": "Shareholding",
+          "text": "From Sep '25 to Sep '26, foreign institutions went from 8.81% to 6.30% and mutual funds went from 6.53% to 5.18%."
+        },
+        {
+          "heading": "Peers",
+          "text": "Groww lists 7 peers. P/E on that list runs from 15.53 (PC Jeweller) to 96.81 (Bluestone Jewellery And Lifestyle). This company’s P/E is 8.45. The industry P/E is 41.78."
+        },
+        {
+          "heading": "Dividend",
+          "text": "The latest dividend on file is ₹1.00 a share (Final), ex date 24 Aug 2026."
+        },
+        {
+          "heading": "Calendar",
+          "text": "The latest results date on file is 13 Nov 2026, a quarterly result. 10 headlines are saved. The newest, from ScoutQuest on 19 Nov 2026, reads: Burglary occurred at Senco Gold's Bettiah franchisee showroom; FIR lodged with probe ongoing and no employee casualties. Under the FOCO model, inventory sits on franchisee books, causing no inventory loss or financial impact on the company."
+        }
+      ]
+    }
+  ],
+  "firstPrint": {
+    "date": "2026-11-26",
+    "last": 304.45
+  },
+  "highlight": "orange",
+  "comment": null,
+  "pe": {
+    "median": 23.92,
+    "high": 73.65,
+    "samples": 178,
+    "asOf": "2026-11-26"
+  },
+  "ratings": null
+}

@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { removeStock } from "@/lib/stocks/book";
-import { averageFromMinuteBars, compareSnapshots, highlightFrameClass, holdingMoves, holdingSpan, nextHighlight, parseComment, parseCompanyExtras, parseFundamentals, parseGrowwPage, parseHighlight, parseHolding, parseHoldings, parseLivePrice, parseStatements, peStats, percentFromHigh, publishedStatements, screenerUrl, sortByHighlight, STOCK_COMMENT_MAX, toStockSummary } from "@/lib/stocks/parse";
+import { averageFromMinuteBars, compareSnapshots, firstPrintOf, holdingMoves, holdingSpan, nextHighlight, parseComment, parseCompanyExtras, parseFundamentals, parseGrowwPage, parseHighlight, parseHolding, parseHoldings, parseLivePrice, parseStatements, peStats, percentFromHigh, publishedStatements, screenerUrl, sortByHighlight, STOCK_COMMENT_MAX, toStockSummary } from "@/lib/stocks/parse";
 import { peValues, quarterlyEps, summarisePe, tickerTapeSid, trailingEps, weeklyCloses } from "@/lib/stocks/pe";
 import { stockNotes } from "@/lib/stocks/reading";
 import type { StockSnapshot } from "@/lib/stocks/types";
@@ -85,20 +85,22 @@ describe("stock files", () => {
   it("keeps a green-to-red highlight and rejects other colours", () => {
     expect(parseHighlight(null)).toBeNull();
     expect(parseHighlight("green")).toBe("green");
+    expect(parseHighlight("offwhite")).toBe("offwhite");
     expect(parseHighlight("red")).toBe("red");
-    expect(highlightFrameClass("green")).toContain("emerald");
-    expect(highlightFrameClass("green")).toContain("nrl-highlight-frame");
     expect(nextHighlight(null)).toBe("green");
+    expect(nextHighlight("offwhite")).toBe("green");
     expect(nextHighlight("green")).toBe("lime");
-    expect(nextHighlight("red")).toBe("green");
+    expect(nextHighlight("orange")).toBe("red");
+    expect(nextHighlight("red")).toBe("offwhite");
     expect(
       sortByHighlight([
         { symbol: "ZZZ", highlight: null },
         { symbol: "RED", highlight: "red" },
         { symbol: "ACE", highlight: "green" },
+        { symbol: "OFF", highlight: "offwhite" },
         { symbol: "BEE", highlight: "green" },
       ]).map((row) => row.symbol),
-    ).toEqual(["ACE", "BEE", "RED", "ZZZ"]);
+    ).toEqual(["ACE", "BEE", "OFF", "ZZZ", "RED"]);
     expect(
       toStockSummary({
         symbol: "ACE",
@@ -283,6 +285,18 @@ describe("stock files", () => {
       },
     });
     expect(average).toBe(10.5);
+  });
+
+  it("keeps the first print when a later save replaces the snapshot", () => {
+    const first = snapshot(191.26, 37.37);
+    first.date = "2026-10-29";
+    const next = { ...snapshot(190.85, 37.96), date: "2026-10-30" };
+    expect(firstPrintOf({ firstPrint: null, snapshots: [first] }, next)).toEqual({ date: "2026-10-29", last: 191.26 });
+    expect(firstPrintOf({ firstPrint: { date: "2026-10-29", last: 191.26 }, snapshots: [next] }, next)).toEqual({
+      date: "2026-10-29",
+      last: 191.26,
+    });
+    expect(firstPrintOf(null, next)).toEqual({ date: "2026-10-30", last: 190.85 });
   });
 
   it("describes what moved between two saved readings", () => {

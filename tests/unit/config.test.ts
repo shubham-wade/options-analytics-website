@@ -1,7 +1,8 @@
 import { describe, expect, it } from "vitest";
 import { readKiteAccount, readKiteConfig } from "@/lib/config";
 
-const base = {
+const base: NodeJS.ProcessEnv = {
+  NODE_ENV: "test",
   KITE_API_KEY: "key-one",
   KITE_API_SECRET: "secret-one",
   KITE_REDIRECT_URL: "http://localhost:3000/api/kite/callback",

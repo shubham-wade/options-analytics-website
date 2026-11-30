@@ -7,32 +7,32 @@
   "searchId": "ratnaveer-precision-engineering-ltd",
   "snapshots": [
     {
-      "date": "2026-10-30",
-      "savedAt": "2026-10-30T18:17:01.729Z",
+      "date": "2026-11-25",
+      "savedAt": "2026-11-25T11:52:01.769Z",
       "price": {
-        "last": 360.25,
-        "change": 7.4,
-        "changePercent": 2.1,
-        "open": 354.2,
-        "high": 365.8,
-        "low": 342.05,
-        "previousClose": 352.85,
-        "volume": 6256212,
-        "average": 356.25,
-        "averageSource": "bars",
-        "yearHigh": 358.8,
+        "last": 404.55,
+        "change": 0,
+        "changePercent": 0,
+        "open": 405,
+        "high": 407.7,
+        "low": 392.8,
+        "previousClose": 403.3,
+        "volume": 3244443,
+        "average": 399.75,
+        "averageSource": "kite",
+        "yearHigh": 406.8,
         "yearLow": 129.98,
-        "source": "groww"
+        "source": "kite"
       },
       "fundamentals": {
-        "marketCapCrore": 2963,
-        "pe": 43.86,
-        "industryPe": 19.82,
-        "eps": 8.05,
-        "pb": 2.89,
-        "roe": 9.61,
-        "debtToEquity": 0.5,
-        "bookValue": 122.12,
+        "marketCapCrore": 3387,
+        "pe": 44.45,
+        "industryPe": 19.89,
+        "eps": 9.08,
+        "pb": 3.13,
+        "roe": 7.04,
+        "debtToEquity": 0.24,
+        "bookValue": 128.96,
         "dividendYield": 0,
         "faceValue": 10
       },
@@ -142,54 +142,78 @@
         {
           "symbol": "KIOCL",
           "name": "KIOCL",
-          "marketCapCrore": 20222.92,
-          "pe": 519.92,
-          "pb": 11.65
+          "marketCapCrore": 19423.73,
+          "pe": 319.6,
+          "pb": 11.24
         },
         {
           "symbol": "SARDAEN",
           "name": "Sarda Energy & Minerals",
-          "marketCapCrore": 16105.59,
-          "pe": 13.99,
-          "pb": 2.19
-        },
-        {
-          "symbol": "GALLANTT",
-          "name": "Gallantt Ispat",
-          "marketCapCrore": 13819.37,
-          "pe": 33.91,
-          "pb": 3.96
+          "marketCapCrore": 16049.2,
+          "pe": 14.04,
+          "pb": 1.99
         },
         {
           "symbol": "GPIL",
           "name": "Godawari Power And Ispat",
-          "marketCapCrore": 13109.89,
-          "pe": 16.23,
-          "pb": 2.29
+          "marketCapCrore": 14739.79,
+          "pe": 20.17,
+          "pb": 2.46
+        },
+        {
+          "symbol": "GALLANTT",
+          "name": "Gallantt Ispat",
+          "marketCapCrore": 13113.62,
+          "pe": 32.18,
+          "pb": 3.76
         },
         {
           "symbol": "JAYNECOIND",
           "name": "Jayaswal Neco Industries",
-          "marketCapCrore": 8705.97,
-          "pe": 12.65,
-          "pb": 2.63
+          "marketCapCrore": 8639.94,
+          "pe": 12.55,
+          "pb": 2.61
         },
         {
           "symbol": "SANDUMA",
           "name": "Sandur Manganese & Iron Ores",
-          "marketCapCrore": 8166.56,
-          "pe": 11.36,
-          "pb": 2.51
+          "marketCapCrore": 8071.77,
+          "pe": 9.59,
+          "pb": 2.17
         },
         {
-          "symbol": "SUNFLAG",
-          "name": "Sunflag Iron And Steel Company",
-          "marketCapCrore": 7329.52,
-          "pe": 35.61,
-          "pb": 0.86
+          "symbol": "MIDHANI",
+          "name": "Mishra Dhatu Nigam",
+          "marketCapCrore": 7129.22,
+          "pe": 47.57,
+          "pb": 4.52
         }
       ],
       "news": [
+        {
+          "publishedAt": "2026-11-21T14:39:58",
+          "source": "ScoutQuest",
+          "title": "Ratnaveer Precision plans a CCL facility targeting ₹750 crore additional annual revenue and ₹150 crore EBITDA. For Q2 FY27, revenue grew 35.5% YoY, EBITDA rose 38.9%, and PAT surged 56.1%.",
+          "url": "https://sqst.in/NebQN"
+        },
+        {
+          "publishedAt": "2026-11-21T14:39:04",
+          "source": "BSE",
+          "title": "Ratnaveer Precision secured supply agreements and orders covering nearly 50% capacity of its upcoming Copper Clad Laminate facility. Commercial production begins February 2027, with the ₹338 crore project targeting ₹750 crore in additional annual revenue.",
+          "url": "https://www.bseindia.com/stockinfo/AnnPdfOpen.aspx?Pname=1564d97a-f3c9-4767-a200-5d5e9cc0067b.pdf"
+        },
+        {
+          "publishedAt": "2026-11-09T18:38:43",
+          "source": "ScoutQuest",
+          "title": "Unity Associates sold 500,000 shares of Ratnaveer Precision Eng at ₹364.2 per share. The total transaction was valued at ₹18.3 crore on November 9, 2026.",
+          "url": "https://sqst.in/shareMessage?msgId=907617706671991925"
+        },
+        {
+          "publishedAt": "2026-11-02T18:45:42",
+          "source": "ScoutQuest",
+          "title": "THAKKAR NILESHKUMAR FARSHURAM HUF sold 500,000 shares of Ratnaveer Precision Eng at ₹380.1 per share. The total transaction value stood at 19 crores on 2026-11-02.",
+          "url": "https://sqst.in/shareMessage?msgId=905082745812556552"
+        },
         {
           "publishedAt": "2026-10-30T19:45:34",
           "source": "ScoutQuest",
@@ -225,30 +249,6 @@
           "source": "NSE Bulk Trades",
           "title": "Golden Goenka Management Consultancy Services LLP sold 620,000 shares of Ratnaveer Precision Eng L at an average price of 330.1. The bulk transaction was executed on September 28, 2026.",
           "url": "https://www.nseindia.com/report-detail/display-bulk-and-block-deals"
-        },
-        {
-          "publishedAt": "2026-09-27T21:00:13",
-          "source": "NSE Bulk Trades",
-          "title": "Ratnaveer Precision Eng L shares bought by Arihant Capital: 1,244,789 at avg price Rs. 333.5.",
-          "url": "https://www.nseindia.com/report-detail/display-bulk-and-block-deals"
-        },
-        {
-          "publishedAt": "2026-09-23T21:00:13",
-          "source": "NSE Bulk Trades",
-          "title": "Bloomcrest Trade Pvt Ltd sold 500,000 shares of Ratnaveer Precision Eng L at ₹330.02.",
-          "url": "https://www.nseindia.com/report-detail/display-bulk-and-block-deals"
-        },
-        {
-          "publishedAt": "2026-09-17T21:00:16",
-          "source": "NSE Bulk Trades",
-          "title": "JUNOMONETA FINSOL bought 606,324 shares of Ratnaveer Precision at ₹306.8.",
-          "url": "https://www.nseindia.com/report-detail/display-bulk-and-block-deals"
-        },
-        {
-          "publishedAt": "2026-09-17T21:00:16",
-          "source": "NSE Bulk Trades",
-          "title": "MICROCURVES sold 600,909 shares of Ratnaveer Precision at ₹310.7. Trade was executed on 17-SEP-2026 with no additional remarks.",
-          "url": "https://www.nseindia.com/report-detail/display-bulk-and-block-deals"
         }
       ],
       "dividends": [],
@@ -281,7 +281,7 @@
       "notes": [
         {
           "heading": "Price",
-          "text": "Last is +177.16% from the 52-week low and +0.40% from the 52-week high."
+          "text": "Last is +211.24% from the 52-week low and −0.55% from the 52-week high."
         },
         {
           "heading": "Results",
@@ -293,7 +293,7 @@
         },
         {
           "heading": "Valuation",
-          "text": "P/E is 43.86 and the industry P/E is 19.82. Dividend yield is 0.00%. Debt to equity is 0.50. ROE is 9.61%."
+          "text": "P/E is 44.45 and the industry P/E is 19.89. Dividend yield is 0.00%. Debt to equity is 0.24. ROE is 7.04%."
         },
         {
           "heading": "Shareholding",
@@ -301,21 +301,25 @@
         },
         {
           "heading": "Peers",
-          "text": "Groww lists 7 peers. P/E on that list runs from 11.36 (Sandur Manganese & Iron Ores) to 519.92 (KIOCL). This company’s P/E is 43.86. The industry P/E is 19.82."
+          "text": "Groww lists 7 peers. P/E on that list runs from 9.59 (Sandur Manganese & Iron Ores) to 319.60 (KIOCL). This company’s P/E is 44.45. The industry P/E is 19.89."
         },
         {
           "heading": "Calendar",
-          "text": "The latest results date on file is 30 Oct 2026, a quarterly result. 10 headlines are saved. The newest, from ScoutQuest on 30 Oct 2026, reads: Ratnaveer Precision Q2 FY27 PBT rose 37.0% YoY to ₹275.4 million, while interest costs rose 100.9% to ₹77.9 million. The company allotted 1,24,99,669 shares at ₹264 via rights issue; CCL Phase 1 capacity reaches 15.9 lakh sheets annually."
+          "text": "The latest results date on file is 30 Oct 2026, a quarterly result. 10 headlines are saved. The newest, from ScoutQuest on 21 Nov 2026, reads: Ratnaveer Precision plans a CCL facility targeting ₹750 crore additional annual revenue and ₹150 crore EBITDA. For Q2 FY27, revenue grew 35.5% YoY, EBITDA rose 38.9%, and PAT surged 56.1%."
         }
       ]
     }
   ],
-  "highlight": "red",
+  "firstPrint": {
+    "date": "2026-10-30",
+    "last": 360.25
+  },
+  "highlight": "offwhite",
   "comment": null,
   "pe": {
-    "median": 14.69,
-    "high": 30.45,
-    "samples": 44,
-    "asOf": "2026-10-30"
+    "median": 15.07,
+    "high": 44.45,
+    "samples": 48,
+    "asOf": "2026-11-25"
   }
 }

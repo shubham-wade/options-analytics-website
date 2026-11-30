@@ -84,6 +84,12 @@ describe("portfolio assembly", () => {
         getQuote: async () => ({
           "NSE:NIFTY 50": { timestamp: "2026-10-15 09:59:55", last_price: 24050, ohlc: { close: 23927 } },
           "NSE:INDIA VIX": { timestamp: "2026-10-15 09:59:55", last_price: 15.7, ohlc: { close: 14.77 } },
+          "NSEIX:GIFT NIFTY": {
+            timestamp: "2026-10-15 09:59:55",
+            last_price: 24110,
+            ohlc: { close: 24040 },
+            depth: { buy: [{ price: 1, quantity: 1, orders: 1 }], sell: [{ price: 3, quantity: 1, orders: 1 }] },
+          },
           "NFO:NIFTY25OCT24200CE": quote,
         }),
       },
@@ -98,6 +104,8 @@ describe("portfolio assembly", () => {
     expect(snapshot.spot.change).toBe(123);
     expect(snapshot.vix.price).toBe(15.7);
     expect(snapshot.vix.change).toBeCloseTo(0.93);
+    expect(snapshot.gift.price).toBe(24110);
+    expect(snapshot.gift.change).toBe(70);
     expect(snapshot.brokerUnrealised).toBe(80);
     expect(snapshot.brokerDayPnl).toBe(-150);
     expect(snapshot.positions[0]?.brokerDayPnl).toBe(-150);
@@ -119,6 +127,7 @@ describe("portfolio assembly", () => {
     expect(snapshot.positions[0]?.quote.quality).toBe("unavailable");
     expect(snapshot.positions[0]?.quote.price).toBeNull();
     expect(snapshot.spot.change).toBe(-98);
+    expect(snapshot.gift.price).toBeNull();
     expect(snapshot.warnings.join(" ")).toMatch(/instrument master/i);
   });
 
@@ -186,5 +195,8 @@ describe("portfolio assembly", () => {
     expect(snapshot.positions.map((row) => row.tradingSymbol)).toEqual(["NIFTY25OCT24200CE"]);
     expect(snapshot.flatCount).toBe(1);
     expect(snapshot.brokerDayPnl).toBe(-150 + 750);
+    expect(snapshot.carries).toEqual([
+      { exchange: "NFO", symbol: "NIFTY25OCT24100PE", product: "NRML", quantity: 75, price: 150, multiplier: 1 },
+    ]);
   });
 });

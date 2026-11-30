@@ -1,0 +1,359 @@
+{
+  "symbol": "NETWEB",
+  "name": "Netweb Technologies India",
+  "isin": "INE0NT901020",
+  "industry": "Electronic Manufacturers",
+  "exchange": "NSE",
+  "searchId": "netweb-technologies-india-ltd",
+  "snapshots": [
+    {
+      "date": "2026-11-27",
+      "savedAt": "2026-11-27T12:12:28.327Z",
+      "price": {
+        "last": 4131.6,
+        "change": 0,
+        "changePercent": 0,
+        "open": 4100,
+        "high": 4168,
+        "low": 4090,
+        "previousClose": 4057,
+        "volume": 722391,
+        "average": 4146.88,
+        "averageSource": "kite",
+        "yearHigh": 5813,
+        "yearLow": 2920,
+        "source": "kite"
+      },
+      "fundamentals": {
+        "marketCapCrore": 24124,
+        "pe": 65.93,
+        "industryPe": 31.41,
+        "eps": 61.55,
+        "pb": 11.47,
+        "roe": 17.39,
+        "debtToEquity": 0.16,
+        "bookValue": 353.95,
+        "dividendYield": 0.07,
+        "faceValue": 2
+      },
+      "holding": {
+        "quarter": "Sep '26",
+        "promoter": 64.16,
+        "mutualFunds": 6.68,
+        "insurance": 0.54,
+        "foreignInstitutions": 9.47,
+        "retailAndOthers": 19.15
+      },
+      "holdings": [
+        {
+          "quarter": "Sep '25",
+          "promoter": 71,
+          "mutualFunds": 3.3,
+          "insurance": 0.27,
+          "foreignInstitutions": 10.82,
+          "retailAndOthers": 14.62
+        },
+        {
+          "quarter": "Dec '25",
+          "promoter": 71,
+          "mutualFunds": 3,
+          "insurance": 0.3,
+          "foreignInstitutions": 9.55,
+          "retailAndOthers": 16.15
+        },
+        {
+          "quarter": "Mar '26",
+          "promoter": 66.98,
+          "mutualFunds": 4.07,
+          "insurance": 0.61,
+          "foreignInstitutions": 9.29,
+          "retailAndOthers": 19.04
+        },
+        {
+          "quarter": "Jun '26",
+          "promoter": 66.98,
+          "mutualFunds": 5.47,
+          "insurance": 0.44,
+          "foreignInstitutions": 9.27,
+          "retailAndOthers": 17.84
+        },
+        {
+          "quarter": "Sep '26",
+          "promoter": 64.16,
+          "mutualFunds": 6.68,
+          "insurance": 0.54,
+          "foreignInstitutions": 9.47,
+          "retailAndOthers": 19.15
+        }
+      ],
+      "years": [
+        {
+          "year": "2022",
+          "revenue": 247.941,
+          "profit": 22.453,
+          "netWorth": 44.37
+        },
+        {
+          "year": "2023",
+          "revenue": 445.65,
+          "profit": 46.936,
+          "netWorth": 93.666
+        },
+        {
+          "year": "2024",
+          "revenue": 735.962,
+          "profit": 75.903,
+          "netWorth": 422.752
+        },
+        {
+          "year": "2025",
+          "revenue": 1158.411,
+          "profit": 113.751,
+          "netWorth": 529.181
+        },
+        {
+          "year": "2026",
+          "revenue": 2202.405,
+          "profit": 205.816,
+          "netWorth": 723.298
+        }
+      ],
+      "quarters": [
+        {
+          "quarter": "Sep '25",
+          "revenue": 304.64,
+          "profit": 31.43
+        },
+        {
+          "quarter": "Dec '25",
+          "revenue": 811.57,
+          "profit": 73.31
+        },
+        {
+          "quarter": "Mar '26",
+          "revenue": 783.94,
+          "profit": 70.59
+        },
+        {
+          "quarter": "Jun '26",
+          "revenue": 828.16,
+          "profit": 85.32
+        },
+        {
+          "quarter": "Sep '26",
+          "revenue": 1336.14,
+          "profit": 136.66
+        }
+      ],
+      "accounts": "standalone",
+      "profile": {
+        "foundedYear": 1999,
+        "businessSummary": "Netweb Technologies India Limited manufactures high-end computing systems, servers, and storage solutions for enterprise and government clients."
+      },
+      "growth": {
+        "revenueOneYear": 3.39,
+        "revenueThreeYear": 70,
+        "profitOneYear": 3.35,
+        "profitThreeYear": 64
+      },
+      "peers": [
+        {
+          "symbol": "KAYNES",
+          "name": "Kaynes Technology India",
+          "marketCapCrore": 18150.07,
+          "pe": 71.71,
+          "pb": 3.68
+        },
+        {
+          "symbol": "CELLO",
+          "name": "Cello World",
+          "marketCapCrore": 8523.09,
+          "pe": 27.07,
+          "pb": 3.02
+        },
+        {
+          "symbol": "CENTUM",
+          "name": "Centum Electronics",
+          "marketCapCrore": 5662.78,
+          "pe": 83.26,
+          "pb": 12.31
+        },
+        {
+          "symbol": "EBGNG",
+          "name": "GNG Electronics",
+          "marketCapCrore": 5662.38,
+          "pe": 34.09,
+          "pb": 6.65
+        },
+        {
+          "symbol": "AIMTRON",
+          "name": "Aimtron Electronics",
+          "marketCapCrore": 3909.93,
+          "pe": 85.05,
+          "pb": 15.06
+        },
+        {
+          "symbol": "VINYAS",
+          "name": "Vinyas Innovative Technologies",
+          "marketCapCrore": 1744.18,
+          "pe": 56.51,
+          "pb": 7.1
+        },
+        {
+          "symbol": "PRIZOR",
+          "name": "Prizor Viztech",
+          "marketCapCrore": 1611.33,
+          "pe": 76.93,
+          "pb": 24.21
+        }
+      ],
+      "news": [
+        {
+          "publishedAt": "2026-11-27T07:56:51",
+          "source": "BSE",
+          "title": "Netweb Technologies launched Skylus Workspaces, a next-generation enterprise digital workspace platform designed for the AI era. The platform integrates virtual desktops, enterprise applications, and accelerated AI computing resources for on-premises and private-cloud deployments.",
+          "url": "https://www.bseindia.com/stockinfo/AnnPdfOpen.aspx?Pname=1f5d69a7-bf4f-4740-ac3a-dfa48b3090fa.pdf"
+        },
+        {
+          "publishedAt": "2026-11-16T15:32:47",
+          "source": "BSE",
+          "title": "Netweb Technologies announced that company officials will meet a group of investors on November 19, 2026, in Faridabad. Discussions will rely on publicly available information, and no unpublished price-sensitive information will be shared.",
+          "url": "https://www.bseindia.com/stockinfo/AnnPdfOpen.aspx?Pname=af82d4c5-e9f0-4f5e-8920-81afe2e8742f.pdf"
+        },
+        {
+          "publishedAt": "2026-11-06T11:16:38",
+          "source": "The Economic Times",
+          "title": "Shares of power capex companies including Thermax, Netweb, and CG Power tumbled up to 15% on Friday. A sharp sell-off in US and Asian AI-linked stocks triggered a broad-based decline in domestic shares.",
+          "url": "https://economictimes.indiatimes.com/markets/stocks/news/ai-selloff-hits-india-too-td-power-hfcl-sterlite-other-power-capex-linked-stocks-crash-up-to-15/articleshow/135594845.cms?utm_source=contentofinterest&utm_medium=text&utm_campaign=cppst"
+        },
+        {
+          "publishedAt": "2026-10-27T17:24:31",
+          "source": "BSE",
+          "title": "Netweb Technologies reported zero deviations in CRISIL's report, utilizing Rs 7,744.3 million of its Rs 12,000 million QIP proceeds. The company parked the remaining unutilized proceeds of Rs 4,255.8 million in fixed deposits and bank accounts.",
+          "url": "https://www.bseindia.com/stockinfo/AnnPdfOpen.aspx?Pname=8971130e-5881-4bbe-8dc2-03e3e199deaa.pdf"
+        },
+        {
+          "publishedAt": "2026-10-26T20:00:52",
+          "source": "BSE",
+          "title": "Netweb Technologies has uploaded the audio recording of its Q2 FY27 earnings call on its official website. The disclosure was submitted under Regulation 30 of SEBI LODR regulations following the analyst meet.",
+          "url": "https://www.bseindia.com/stockinfo/AnnPdfOpen.aspx?Pname=375cc476-2a6b-4407-a3fd-a67ce8097a2c.pdf"
+        },
+        {
+          "publishedAt": "2026-10-26T13:11:52",
+          "source": "Moneycontrol",
+          "title": "Netweb Technologies shares dropped up to 5% despite strong Q2 results amid a global AI stock sell-off. The stock fell 5.1% to Rs 4,106.1 per share on the NSE before recovering some losses.",
+          "url": "https://www.moneycontrol.com/news/business/markets/netweb-tech-shares-fall-up-to-5-despite-strong-q2-results-as-global-ai-sell-off-weighs-e2e-falls-for-7th-sessionn-14060061.html"
+        },
+        {
+          "publishedAt": "2026-10-26T13:01:00",
+          "source": "CNBC TV18",
+          "title": "Netweb Technologies expects revenue to cross ₹4,000 crore in FY27, retaining its 40% growth guidance. Growth is driven by strong demand for AI systems, supercomputing, and private cloud, per CMD Sanjay Lodha.",
+          "url": "https://www.cnbctv18.com/market/earnings/netweb-tech-q2-results-expects-revenue-to-cross-4000-crore-in-fy27-20019240.htm"
+        },
+        {
+          "publishedAt": "2026-10-26T10:49:37",
+          "source": "ScoutQuest",
+          "title": "Netweb Technologies expects to cross ₹4,000 crore in revenue this year, surpassing its earlier 40% growth guidance. Management reiterated 13-14% margin guidance, aided by direct OEM ties with Nvidia, Samsung, Intel, and AMD.",
+          "url": "https://sqst.in/3lztH"
+        },
+        {
+          "publishedAt": "2026-10-26T10:40:34",
+          "source": "Livesquawk",
+          "title": "Netweb Technologies is confident of crossing Rs 4,000 crore in revenue in FY27. The target signals an upbeat growth outlook for the company over the coming years.",
+          "url": null
+        },
+        {
+          "publishedAt": "2026-10-24T18:15:03",
+          "source": "CNBC-AWAAZ",
+          "title": "Netweb Technologies posted a 61% surge in Q2 profit, driven by strong demand for AI.",
+          "url": "https://t.co/YXAoES5LHX"
+        }
+      ],
+      "dividends": [
+        {
+          "exDate": "2026-08-07",
+          "amount": 3,
+          "kind": "Final"
+        },
+        {
+          "exDate": "2025-08-22",
+          "amount": 2.5,
+          "kind": "Final"
+        }
+      ],
+      "results": [
+        {
+          "date": "2026-10-24",
+          "title": "Quarterly Result"
+        },
+        {
+          "date": "2026-07-28",
+          "title": "Quarterly Result"
+        },
+        {
+          "date": "2026-05-02",
+          "title": "Quarterly & Annual Result"
+        },
+        {
+          "date": "2026-01-17",
+          "title": "Quarterly Result"
+        },
+        {
+          "date": "2025-11-01",
+          "title": "Quarterly Result"
+        },
+        {
+          "date": "2025-07-31",
+          "title": "Quarterly Result"
+        }
+      ],
+      "notes": [
+        {
+          "heading": "Price",
+          "text": "Last is +41.49% from the 52-week low and −28.92% from the 52-week high."
+        },
+        {
+          "heading": "Results",
+          "text": "In Sep '26, revenue is ₹1,336 crore and profit is ₹137 crore, a net margin of 10.2%. In Sep '25 those figures were ₹305 crore, ₹31 crore, and 10.3%. The latest full year, 2026, has revenue of ₹2,202 crore and profit of ₹206 crore. The year before, revenue was ₹1,158 crore and profit was ₹114 crore."
+        },
+        {
+          "heading": "Growth",
+          "text": "Trailing one-year revenue growth is 3.39%, three-year revenue CAGR is 70.00%, trailing one-year profit growth is 3.35%, three-year profit CAGR is 64.00%."
+        },
+        {
+          "heading": "Valuation",
+          "text": "P/E is 65.93 and the industry P/E is 31.41. Dividend yield is 0.07%. Debt to equity is 0.16. ROE is 17.39%."
+        },
+        {
+          "heading": "Shareholding",
+          "text": "From Sep '25 to Sep '26, foreign institutions went from 10.82% to 9.47% and mutual funds went from 3.30% to 6.68%."
+        },
+        {
+          "heading": "Peers",
+          "text": "Groww lists 7 peers. P/E on that list runs from 27.07 (Cello World) to 85.05 (Aimtron Electronics). This company’s P/E is 65.93. The industry P/E is 31.41."
+        },
+        {
+          "heading": "Dividend",
+          "text": "The latest dividend on file is ₹3.00 a share (Final), ex date 7 Aug 2026."
+        },
+        {
+          "heading": "Calendar",
+          "text": "The latest results date on file is 24 Oct 2026, a quarterly result. 10 headlines are saved. The newest, from BSE on 27 Nov 2026, reads: Netweb Technologies launched Skylus Workspaces, a next-generation enterprise digital workspace platform designed for the AI era. The platform integrates virtual desktops, enterprise applications, and accelerated AI computing resources for on-premises and private-cloud deployments."
+        }
+      ]
+    }
+  ],
+  "firstPrint": {
+    "date": "2026-11-27",
+    "last": 4131.6
+  },
+  "highlight": "orange",
+  "comment": null,
+  "pe": {
+    "median": 108.35,
+    "high": 189.2,
+    "samples": 176,
+    "asOf": "2026-11-27"
+  },
+  "ratings": null
+}
