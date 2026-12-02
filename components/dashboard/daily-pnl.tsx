@@ -5,7 +5,11 @@ import { CartesianGrid, Line, LineChart, ReferenceLine, ResponsiveContainer, Too
 import { useChartColors } from "@/components/dashboard/charts";
 import { Section } from "@/components/dashboard/section";
 import { formatLakh } from "@/lib/format";
-import { CAPITAL_BASE_LAKH, NSE_HOLIDAYS, SEEDED_DAILY_PNL, buildDailySeries, progressSummary, signedProgressSeries, type SignedPnlPoint } from "@/lib/pnl/daily";
+import { CAPITAL_BASE_LAKH, NSE_HOLIDAYS, SEEDED_ACCOUNT_PNL, SEEDED_DAILY_PNL, buildDailySeries, progressSummary, signedProgressSeries, type SignedPnlPoint } from "@/lib/pnl/daily";
+
+const ACCOUNT_STROKE = { NW0560: "#38bdf8", SG3752: "#f59e0b" } as const;
+
+type PnlChartPoint = SignedPnlPoint & { NW0560: number | null; SG3752: number | null };
 
 const BROWSER_KEYS = ["nrl-daily-pnl", "nrl-cumulative-pnl", "nrl-cumulative-pnl-lakh"];
 
@@ -61,7 +65,18 @@ export function DailyPnlChart() {
 
   const points = useMemo(() => buildDailySeries(SEEDED_DAILY_PNL), []);
   const signed = useMemo(() => signedProgressSeries(points), [points]);
+  const chart = useMemo<PnlChartPoint[]>(
+    () =>
+      signed.map((point) => ({
+        ...point,
+        NW0560: point.crossing ? null : (SEEDED_ACCOUNT_PNL[point.date]?.NW0560 ?? null),
+        SG3752: point.crossing ? null : (SEEDED_ACCOUNT_PNL[point.date]?.SG3752 ?? null),
+      })),
+    [signed],
+  );
   const summary = progressSummary(points);
+  const latestSplit = Object.keys(SEEDED_ACCOUNT_PNL).sort().at(-1);
+  const latestAccounts = latestSplit ? SEEDED_ACCOUNT_PNL[latestSplit] : null;
   const latestCapital = [...signed].reverse().find((point) => point.capital != null)?.capital ?? null;
   const monthTicks = points
     .filter((point, index) => index === 0 || point.date.slice(0, 7) !== points[index - 1]?.date.slice(0, 7))
@@ -82,9 +97,15 @@ export function DailyPnlChart() {
           </>
         }
       >
-        <div className="h-72 w-full" role="img" aria-label="Cumulative profit and loss from 1 April, in lakhs, plotted from 1 October to 31 March">
+        {latestAccounts ? (
+          <p className="mb-2 flex flex-wrap gap-x-4 gap-y-1 text-xs">
+            <span className="text-sky-700 dark:text-sky-300">NW0560 {formatLakh(latestAccounts.NW0560)}</span>
+            <span className="text-amber-700 dark:text-amber-300">SG3752 {formatLakh(latestAccounts.SG3752)}</span>
+          </p>
+        ) : null}
+        <div className="h-72 w-full" role="img" aria-label="Cumulative profit and loss from 1 April, in lakhs, for NW0560, SG3752, and their sum, plotted from 1 October to 31 March">
           <ResponsiveContainer width="100%" height="100%">
-            <LineChart data={signed} margin={{ top: 8, right: 8, left: 0, bottom: 0 }}>
+            <LineChart data={chart} margin={{ top: 8, right: 8, left: 0, bottom: 0 }}>
               <CartesianGrid stroke={colors.grid} vertical={false} />
               <XAxis
                 dataKey="x"
@@ -108,17 +129,21 @@ export function DailyPnlChart() {
               />
               <Tooltip
                 content={({ active, payload }) => {
-                  const point = payload?.[0]?.payload as SignedPnlPoint | undefined;
+                  const point = payload?.[0]?.payload as PnlChartPoint | undefined;
                   if (!active || !point || point.crossing) return null;
                   return (
                     <div style={{ ...colors.tooltip, padding: "8px 10px" }}>
                       <div>{monthLabel(point.date)}</div>
-                      <div>{point.pnl == null ? "Not entered" : formatLakh(point.pnl)}</div>
+                      <div>{point.pnl == null ? "Not entered" : `Total ${formatLakh(point.pnl)}`}</div>
+                      {point.NW0560 != null ? <div style={{ color: ACCOUNT_STROKE.NW0560 }}>NW0560 {formatLakh(point.NW0560)}</div> : null}
+                      {point.SG3752 != null ? <div style={{ color: ACCOUNT_STROKE.SG3752 }}>SG3752 {formatLakh(point.SG3752)}</div> : null}
                     </div>
                   );
                 }}
               />
               <ReferenceLine y={0} stroke={colors.zero} />
+              <Line type="linear" dataKey="NW0560" name="NW0560" stroke={ACCOUNT_STROKE.NW0560} strokeWidth={2} dot={{ r: 2, fill: ACCOUNT_STROKE.NW0560 }} connectNulls={false} isAnimationActive={false} />
+              <Line type="linear" dataKey="SG3752" name="SG3752" stroke={ACCOUNT_STROKE.SG3752} strokeWidth={2} dot={{ r: 2, fill: ACCOUNT_STROKE.SG3752 }} connectNulls={false} isAnimationActive={false} />
               <Line
                 type="linear"
                 dataKey="loss"
@@ -145,7 +170,7 @@ export function DailyPnlChart() {
           </ResponsiveContainer>
         </div>
         <p className="mt-3 text-xs text-muted-foreground">
-          Each point is the total P&L from 1 April, in ₹ lakhs, not that day’s result.
+          Each point is the total P&L from 1 April, in ₹ lakhs, not that day’s result. From 23 Nov the sky line is NW0560 and the amber line is SG3752. The red line is their sum, and it is the only line before 23 Nov.
           {summary.change == null ? "" : ` Since 1 Oct it has moved ${formatLakh(summary.change)}.`}{" "}
           Weekdays from 1 Oct through 31 Mar. {summary.count} days filled. NSE holidays already removed:{" "}
           {Object.entries(NSE_HOLIDAYS)

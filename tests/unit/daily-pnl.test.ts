@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { CAPITAL_BASE_LAKH, NSE_HOLIDAYS, SEEDED_DAILY_PNL, buildDailySeries, progressSummary, signedProgressSeries } from "@/lib/pnl/daily";
+import { CAPITAL_BASE_LAKH, NSE_HOLIDAYS, SEEDED_ACCOUNT_PNL, SEEDED_DAILY_PNL, buildDailySeries, progressSummary, signedProgressSeries } from "@/lib/pnl/daily";
 
 describe("daily P&L season", () => {
   const series = buildDailySeries(SEEDED_DAILY_PNL);
@@ -66,6 +66,15 @@ describe("daily P&L season", () => {
     expect(progress.asOf).toBe("2026-12-02");
     expect(progress.change).toBeCloseTo(-0.77);
     expect(progress.count).toBe(42);
+  });
+
+  it("keeps each account pair equal to that day's combined total", () => {
+    for (const [date, split] of Object.entries(SEEDED_ACCOUNT_PNL)) {
+      expect(SEEDED_DAILY_PNL[date]).toBeCloseTo(split.NW0560 + split.SG3752, 2);
+    }
+    expect(SEEDED_ACCOUNT_PNL["2026-12-02"]).toEqual({ NW0560: -9.79, SG3752: -11.93 });
+    expect(SEEDED_ACCOUNT_PNL["2026-11-23"]).toEqual({ NW0560: -10.99, SG3752: -13.85 });
+    expect(SEEDED_ACCOUNT_PNL["2026-10-01"]).toBeUndefined();
   });
 
   it("keeps losses on the red series and gains on the green series", () => {

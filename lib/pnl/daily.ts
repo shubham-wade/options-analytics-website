@@ -35,6 +35,25 @@ export const CAPITAL_ADJUSTMENTS: Record<string, number> = {
   "2026-11-09": -0.5,
 };
 
+/** Zerodha client ids whose cumulative P&L is drawn beside the combined total. */
+export const PNL_ACCOUNTS = ["NW0560", "SG3752"] as const;
+
+export type PnlAccount = (typeof PNL_ACCOUNTS)[number];
+
+/**
+ * Cumulative P&L from 1 April for each account, in ₹ lakhs.
+ * A day is stored only when both accounts were supplied. The pair sums to that day's combined total.
+ */
+export const SEEDED_ACCOUNT_PNL: Record<string, Record<PnlAccount, number>> = {
+  "2026-11-23": { NW0560: -10.99, SG3752: -13.85 },
+  "2026-11-25": { NW0560: -10.08, SG3752: -12.28 },
+  "2026-11-26": { NW0560: -9.95, SG3752: -11.97 },
+  "2026-11-27": { NW0560: -10.22, SG3752: -12.12 },
+  "2026-11-30": { NW0560: -9.87, SG3752: -11.8 },
+  "2026-12-01": { NW0560: -9.65, SG3752: -11.58 },
+  "2026-12-02": { NW0560: -9.79, SG3752: -11.93 },
+};
+
 /** Cumulative P&L from 1 April, in ₹ lakhs. Every supplied figure is a loss. */
 export const SEEDED_DAILY_PNL: Record<string, number> = {
   "2026-10-01": -20.95,
