@@ -78,6 +78,7 @@ export const SEEDED_DAILY_PNL: Record<string, number> = {
   "2026-11-27": -22.34,
   "2026-11-30": -21.67,
   "2026-12-01": -21.23,
+  "2026-12-02": -21.72,
 };
 
 export interface DailyPnlPoint {
