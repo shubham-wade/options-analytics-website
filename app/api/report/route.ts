@@ -5,14 +5,11 @@ import { ensureDueReports, loadMarketReport } from "@/lib/report/load";
 import { latestReportDate, reportSessions } from "@/lib/report/sessions";
 import type { PortfolioReport } from "@/lib/report/types";
 import { DEFAULT_SPOT_MOVES } from "@/lib/time";
-import { requireLogin } from "@/lib/session/require";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
 export async function GET(request: Request) {
-  const denied = requireLogin(request);
-  if (denied) return denied;
   const url = new URL(request.url);
   const refresh = url.searchParams.get("refresh") === "1";
   const now = new Date();

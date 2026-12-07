@@ -4,14 +4,11 @@ import { latestReportDate } from "@/lib/report/sessions";
 import type { MarketReport } from "@/lib/report/types";
 import { listJsonFiles, readJsonSoft } from "@/lib/storage/json-file";
 import { reportFile, reportsDir } from "@/lib/storage/paths";
-import { requireLogin } from "@/lib/session/require";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
-export async function GET(request: Request) {
-  const denied = requireLogin(request);
-  if (denied) return denied;
+export async function GET() {
   const report = await newestReport(latestReportDate(new Date()));
   const brief = report ? marketBriefFrom(report) : null;
   return NextResponse.json({ brief }, { headers: { "Cache-Control": "no-store" } });

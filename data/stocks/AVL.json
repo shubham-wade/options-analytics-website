@@ -1,0 +1,359 @@
+{
+  "symbol": "AVL",
+  "name": "Aditya Vision",
+  "isin": "INE679V01027",
+  "industry": "Retail Chains",
+  "exchange": "NSE",
+  "searchId": "aditya-vision-ltd",
+  "snapshots": [
+    {
+      "date": "2026-12-07",
+      "savedAt": "2026-12-07T14:30:18.469Z",
+      "price": {
+        "last": 539.85,
+        "change": 1.7,
+        "changePercent": 0.32,
+        "open": 537.1,
+        "high": 541.15,
+        "low": 536,
+        "previousClose": 538.15,
+        "volume": 29979,
+        "average": 539.65,
+        "averageSource": "bars",
+        "yearHigh": 705,
+        "yearLow": 436.55,
+        "source": "groww"
+      },
+      "fundamentals": {
+        "marketCapCrore": 6946,
+        "pe": 48.15,
+        "industryPe": 64.92,
+        "eps": 11.17,
+        "pb": 9.04,
+        "roe": 18.78,
+        "debtToEquity": 0.75,
+        "bookValue": 59.46,
+        "dividendYield": 0.23,
+        "faceValue": 1
+      },
+      "holding": {
+        "quarter": "Sep '26",
+        "promoter": 47.14,
+        "mutualFunds": 19.99,
+        "insurance": 1.01,
+        "foreignInstitutions": 16.1,
+        "retailAndOthers": 15.76
+      },
+      "holdings": [
+        {
+          "quarter": "Sep '25",
+          "promoter": 47.32,
+          "mutualFunds": 15.74,
+          "insurance": 0.72,
+          "foreignInstitutions": 18.76,
+          "retailAndOthers": 17.46
+        },
+        {
+          "quarter": "Dec '25",
+          "promoter": 47.14,
+          "mutualFunds": 16.81,
+          "insurance": 0.64,
+          "foreignInstitutions": 17.74,
+          "retailAndOthers": 17.67
+        },
+        {
+          "quarter": "Mar '26",
+          "promoter": 47.14,
+          "mutualFunds": 18.97,
+          "insurance": 0.6,
+          "foreignInstitutions": 16.18,
+          "retailAndOthers": 17.1
+        },
+        {
+          "quarter": "Jun '26",
+          "promoter": 47.14,
+          "mutualFunds": 20.86,
+          "insurance": 0.82,
+          "foreignInstitutions": 15.05,
+          "retailAndOthers": 16.13
+        },
+        {
+          "quarter": "Sep '26",
+          "promoter": 47.14,
+          "mutualFunds": 19.99,
+          "insurance": 1.01,
+          "foreignInstitutions": 16.1,
+          "retailAndOthers": 15.76
+        }
+      ],
+      "years": [
+        {
+          "year": "2022",
+          "revenue": 900.5729,
+          "profit": 35.2824,
+          "netWorth": 78.6911
+        },
+        {
+          "year": "2023",
+          "revenue": 1325.1656,
+          "profit": 64.143,
+          "netWorth": 136.287
+        },
+        {
+          "year": "2024",
+          "revenue": 1749.8174,
+          "profit": 77.0702,
+          "netWorth": 486.7233
+        },
+        {
+          "year": "2025",
+          "revenue": 2267.5547,
+          "profit": 105.4978,
+          "netWorth": 583.6505
+        },
+        {
+          "year": "2026",
+          "revenue": 2681.4918,
+          "profit": 116.9243,
+          "netWorth": 688.4213
+        }
+      ],
+      "quarters": [
+        {
+          "quarter": "Sep '25",
+          "revenue": 459.67,
+          "profit": 12.72
+        },
+        {
+          "quarter": "Dec '25",
+          "revenue": 652.69,
+          "profit": 27.31
+        },
+        {
+          "quarter": "Mar '26",
+          "revenue": 627.18,
+          "profit": 21.73
+        },
+        {
+          "quarter": "Jun '26",
+          "revenue": 1194.84,
+          "profit": 77.22
+        },
+        {
+          "quarter": "Sep '26",
+          "revenue": 588,
+          "profit": 18
+        }
+      ],
+      "accounts": "standalone",
+      "profile": {
+        "foundedYear": 1999,
+        "businessSummary": "Aditya Vision is a leading retailer of consumer durables and electronics, operating primarily in the Hindi Heartland of India, including the states of Bihar, Jharkhand, and Uttar Pradesh. The company operates on the core principle of \"Sambandh Bharose Ka,\" building deep connections with customers by championing the people it serves and works with. It is Bihar's dominant electronics retailer with over 50% market share and also the largest electronics retailer in the state of Jharkhand."
+      },
+      "growth": {
+        "revenueOneYear": 28,
+        "revenueThreeYear": 26,
+        "profitOneYear": 42,
+        "profitThreeYear": 22
+      },
+      "peers": [
+        {
+          "symbol": "METROBRAND",
+          "name": "Metro Brands",
+          "marketCapCrore": 22423.66,
+          "pe": 53.31,
+          "pb": 10.72
+        },
+        {
+          "symbol": "ETHOSLTD",
+          "name": "Ethos",
+          "marketCapCrore": 7457.64,
+          "pe": 66.98,
+          "pb": 4.5
+        },
+        {
+          "symbol": "VMART",
+          "name": "V-Mart Retail",
+          "marketCapCrore": 6449.93,
+          "pe": 49.57,
+          "pb": 6.59
+        },
+        {
+          "symbol": "V2RETAIL",
+          "name": "V2 Retail",
+          "marketCapCrore": 5363.82,
+          "pe": 29.78,
+          "pb": 5.58
+        },
+        {
+          "symbol": "EMIL",
+          "name": "Electronics Mart India",
+          "marketCapCrore": 5263.36,
+          "pe": 22.88,
+          "pb": 2.95
+        },
+        {
+          "symbol": "SSRETAIL",
+          "name": "SS Retail",
+          "marketCapCrore": 4868.85,
+          "pe": 57.08,
+          "pb": 7.89
+        },
+        {
+          "symbol": "ABFRL",
+          "name": "Aditya Birla Fashion and Retail",
+          "marketCapCrore": 4679.44,
+          "pe": null,
+          "pb": 0.9
+        }
+      ],
+      "news": [
+        {
+          "publishedAt": "2026-11-30T15:45:21",
+          "source": "ScoutQuest",
+          "title": "Aditya Vision opened three new showrooms today in Jhansi, Bhopal, and Raipur. Numbered 224th to 226th, these store additions bring the company's total showroom count to 226.",
+          "url": "https://sqst.in/ICP2l"
+        },
+        {
+          "publishedAt": "2026-11-22T20:46:57",
+          "source": "Equity Bulls",
+          "title": "Aditya Vision expanded its retail presence in Uttar Pradesh with two new showrooms, taking its total store count to 223. One of the new showrooms has been opened at Govind Nagar in Kanpur, Uttar Pradesh.",
+          "url": "https://www.equitybulls.com/news/379307/aditya-vision-expands-retail-network-two-new-showrooms"
+        },
+        {
+          "publishedAt": "2026-11-14T15:37:39",
+          "source": "ScoutQuest",
+          "title": "Aditya Vision opened two new showrooms in Jharkhand, taking its total store count to 221. With openings in Chaibasa and Jamtara, the company now marks its presence across all 24 Jharkhand districts.",
+          "url": "https://sqst.in/dYbrN"
+        },
+        {
+          "publishedAt": "2026-11-12T17:27:37",
+          "source": "BSE",
+          "title": "Aditya Vision will attend a group meeting at the Kotak Midcap Conference in Mumbai on November 26, 2026. The latest investor presentation will be discussed with participants, and no unpublished price-sensitive information will be shared.",
+          "url": "https://www.bseindia.com/stockinfo/AnnPdfOpen.aspx?Pname=af16b0b1-773d-4389-82b5-e9f54849324c.pdf"
+        },
+        {
+          "publishedAt": "2026-11-05T14:42:25",
+          "source": "BSE",
+          "title": "Aditya Vision approved the grant of 4,06,500 stock options to eligible employees under its ESOP 2021 plan. The options carry an exercise price of ₹350 each and will vest over a period of four years.",
+          "url": "https://www.bseindia.com/stockinfo/AnnPdfOpen.aspx?Pname=433963cf-85ca-486a-a1de-d6528d9f60c5.pdf"
+        },
+        {
+          "publishedAt": "2026-10-30T15:20:45",
+          "source": "ET NOW",
+          "title": "Aditya Vision reported a 38.5% YoY increase in Q2 net profit. Revenue for the quarter rose by 27.9% year-on-year.",
+          "url": "https://x.com/ETNOWlive/status/2116105516036612448"
+        },
+        {
+          "publishedAt": "2026-10-30T15:13:40",
+          "source": "Livesquawk",
+          "title": "Aditya Vision reported Q2 EBITDA of 450M rupees, up from 346M rupees year-on-year. The company's Q2 EBITDA margin improved to 7.7% compared to 7.6% YoY.",
+          "url": null
+        },
+        {
+          "publishedAt": "2026-10-29T19:42:18",
+          "source": "ScoutQuest",
+          "title": "Aditya Vision opened five new showrooms, expanding its total retail store count to 219. The expansion marks its entry into Madhya Pradesh and West Bengal, its fifth and sixth states.",
+          "url": "https://sqst.in/nwJVy"
+        },
+        {
+          "publishedAt": "2026-10-26T15:49:58",
+          "source": "BSE",
+          "title": "Aditya Vision's board will meet on October 30, 2026, to consider and approve Q2 and H1 financial results. The trading window for dealing in company securities remains closed until 48 hours after results are declared.",
+          "url": "https://www.bseindia.com/stockinfo/AnnPdfOpen.aspx?Pname=4d46d374-8125-47e2-abef-359116014ea5.pdf"
+        },
+        {
+          "publishedAt": "2026-09-02T18:47:36",
+          "source": "BSE",
+          "title": "Aditya Vision Ltd held its 27th AGM on September 2, 2026, via video conferencing. Key resolutions included financial statement adoption, 125% dividend declaration, and director appointments.",
+          "url": "https://www.bseindia.com/stockinfo/AnnPdfOpen.aspx?Pname=2e3e9f8a-7878-4fa3-b7b6-8f196b36a595.pdf"
+        }
+      ],
+      "dividends": [
+        {
+          "exDate": "2026-08-25",
+          "amount": 1.25,
+          "kind": "Final"
+        },
+        {
+          "exDate": "2025-07-08",
+          "amount": 1.1,
+          "kind": "Final"
+        }
+      ],
+      "results": [
+        {
+          "date": "2026-10-30",
+          "title": "Quarterly Result"
+        },
+        {
+          "date": "2026-07-31",
+          "title": "Quarterly Result"
+        },
+        {
+          "date": "2026-05-08",
+          "title": "Quarterly & Annual Result"
+        },
+        {
+          "date": "2026-01-27",
+          "title": "Quarterly Result"
+        },
+        {
+          "date": "2025-11-07",
+          "title": "Quarterly Result"
+        },
+        {
+          "date": "2025-08-01",
+          "title": "Quarterly Result"
+        }
+      ],
+      "notes": [
+        {
+          "heading": "Price",
+          "text": "Last is +23.66% from the 52-week low and −23.43% from the 52-week high."
+        },
+        {
+          "heading": "Results",
+          "text": "In Sep '26, revenue is ₹588 crore and profit is ₹18 crore, a net margin of 3.1%. In Sep '25 those figures were ₹460 crore, ₹13 crore, and 2.8%. The latest full year, 2026, has revenue of ₹2,681 crore and profit of ₹117 crore. The year before, revenue was ₹2,268 crore and profit was ₹105 crore."
+        },
+        {
+          "heading": "Growth",
+          "text": "Trailing one-year revenue growth is 28.00%, three-year revenue CAGR is 26.00%, trailing one-year profit growth is 42.00%, three-year profit CAGR is 22.00%."
+        },
+        {
+          "heading": "Valuation",
+          "text": "P/E is 48.15 and the industry P/E is 64.92. Dividend yield is 0.23%. Debt to equity is 0.75. ROE is 18.78%."
+        },
+        {
+          "heading": "Shareholding",
+          "text": "From Sep '25 to Sep '26, foreign institutions went from 18.76% to 16.10% and mutual funds went from 15.74% to 19.99%."
+        },
+        {
+          "heading": "Peers",
+          "text": "Groww lists 7 peers. P/E on that list runs from 22.88 (Electronics Mart India) to 66.98 (Ethos). This company’s P/E is 48.15. The industry P/E is 64.92."
+        },
+        {
+          "heading": "Dividend",
+          "text": "The latest dividend on file is ₹1.25 a share (Final), ex date 25 Aug 2026."
+        },
+        {
+          "heading": "Calendar",
+          "text": "The latest results date on file is 30 Oct 2026, a quarterly result. 10 headlines are saved. The newest, from ScoutQuest on 30 Nov 2026, reads: Aditya Vision opened three new showrooms today in Jhansi, Bhopal, and Raipur. Numbered 224th to 226th, these store additions bring the company's total showroom count to 226."
+        }
+      ]
+    }
+  ],
+  "firstPrint": {
+    "date": "2026-12-07",
+    "last": 539.85
+  },
+  "highlight": "offwhite",
+  "comment": null,
+  "pe": {
+    "median": 57.28,
+    "high": 72.66,
+    "samples": 110,
+    "asOf": "2026-12-07"
+  },
+  "ratings": null
+}

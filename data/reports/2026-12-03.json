@@ -1,0 +1,222 @@
+{
+  "asOf": "2026-12-03",
+  "generatedAt": "2026-12-07T14:19:53.273Z",
+  "nifty": {
+    "name": "NIFTY 50",
+    "open": 25779.85,
+    "high": 25820,
+    "low": 25480.75,
+    "close": 25648.5,
+    "previousClose": 25670,
+    "change": -21.5,
+    "percentChange": -0.08,
+    "advances": null,
+    "declines": null,
+    "unchanged": null,
+    "closingLocation": 0.49447310243183495,
+    "gap": 109.84999999999854
+  },
+  "bankNifty": {
+    "name": "NIFTY BANK",
+    "open": 64027.6,
+    "high": 64086.95,
+    "low": 62923.95,
+    "close": 63275.7,
+    "previousClose": 63785.549999999996,
+    "change": -509.84999999999854,
+    "percentChange": -0.8,
+    "advances": null,
+    "declines": null,
+    "unchanged": null,
+    "closingLocation": 0.3024505588993981,
+    "gap": 242.0500000000029
+  },
+  "vix": {
+    "close": 15.31,
+    "previousClose": 16.09,
+    "change": -0.7799999999999994,
+    "percentChange": -4.86,
+    "regime": "moderate",
+    "regimeRule": "Low is below 13, moderate is 13 up to 18, and elevated is 18 or higher. These cutoffs are local labels, not an exchange classification."
+  },
+  "sectors": [
+    {
+      "name": "NIFTY HEALTHCARE",
+      "percentChange": 1.7
+    },
+    {
+      "name": "NIFTY PHARMA",
+      "percentChange": 0.94
+    },
+    {
+      "name": "NIFTY MEDIA",
+      "percentChange": 0.78
+    },
+    {
+      "name": "NIFTY ENERGY",
+      "percentChange": 0.33
+    },
+    {
+      "name": "NIFTY INFRA",
+      "percentChange": 0.18
+    },
+    {
+      "name": "NIFTY FINANCIAL SERVICES",
+      "percentChange": -0.08
+    },
+    {
+      "name": "NIFTY FMCG",
+      "percentChange": -0.22
+    },
+    {
+      "name": "NIFTY AUTO",
+      "percentChange": -0.25
+    },
+    {
+      "name": "NIFTY REALTY",
+      "percentChange": -0.51
+    },
+    {
+      "name": "NIFTY METAL",
+      "percentChange": -0.61
+    },
+    {
+      "name": "NIFTY IT",
+      "percentChange": -0.77
+    },
+    {
+      "name": "NIFTY PSU BANK",
+      "percentChange": -1.76
+    }
+  ],
+  "contributors": null,
+  "cash": {
+    "today": null,
+    "fiveDay": {
+      "sessions": 5,
+      "fii": 18866.170000000002,
+      "dii": 6668.110000000001,
+      "combined": 25534.280000000002
+    },
+    "month": {
+      "label": "December 2026",
+      "sessions": 1,
+      "fii": 604.06,
+      "dii": -119.36,
+      "combined": 484.69999999999993
+    }
+  },
+  "participants": [
+    {
+      "name": "FII",
+      "futureIndexLong": 37638,
+      "futureIndexShort": 132152,
+      "futureIndexLongChange": -308,
+      "futureIndexShortChange": 4002,
+      "longRatio": 0.22167383238117674,
+      "longRatioChange": -0.0067844086360663025,
+      "indexCallLong": 534366,
+      "indexPutLong": 761984,
+      "indexCallShort": 687573,
+      "indexPutShort": 474171
+    },
+    {
+      "name": "DII",
+      "futureIndexLong": 51559,
+      "futureIndexShort": 33325,
+      "futureIndexLongChange": 45,
+      "futureIndexShortChange": -1829,
+      "longRatio": 0.6074054003110126,
+      "longRatioChange": 0.013022236975063994,
+      "indexCallLong": 8000,
+      "indexPutLong": 48770,
+      "indexCallShort": 1726,
+      "indexPutShort": 1864
+    },
+    {
+      "name": "Pro",
+      "futureIndexLong": 27408,
+      "futureIndexShort": 36912,
+      "futureIndexLongChange": 4421,
+      "futureIndexShortChange": -1024,
+      "longRatio": 0.4261194029850746,
+      "longRatioChange": 0.0488070578937298,
+      "indexCallLong": 975222,
+      "indexPutLong": 880836,
+      "indexCallShort": 913427,
+      "indexPutShort": 798140
+    },
+    {
+      "name": "Client",
+      "futureIndexLong": 161960,
+      "futureIndexShort": 76176,
+      "futureIndexLongChange": -2302,
+      "futureIndexShortChange": 707,
+      "longRatio": 0.6801155642154063,
+      "longRatioChange": -0.005077422924346209,
+      "indexCallLong": 3271566,
+      "indexPutLong": 2584482,
+      "indexCallShort": 3186429,
+      "indexPutShort": 3001897
+    }
+  ],
+  "participantAsOf": "Dec 03, 2026",
+  "participantPrevious": "Dec 02, 2026",
+  "futures": {
+    "priceChange": -21.5,
+    "oi": 278565,
+    "oiChange": 1856,
+    "reading": "Possible short buildup: the index fell while index-futures open interest rose."
+  },
+  "chains": [],
+  "volatility": {
+    "daily": 0.0088639,
+    "note": "From the NSE futures volatility file for NIFTY. This is one day’s figure, not realised volatility over 5, 10 or 20 sessions."
+  },
+  "portfolio": null,
+  "evidence": {
+    "supportive": [
+      "India VIX fell."
+    ],
+    "adverse": [
+      "NIFTY closed down 21.50 points.",
+      "The FII index-futures long ratio fell versus the previous session."
+    ],
+    "inferred": [
+      "Possible short buildup: the index fell while index-futures open interest rose.",
+      "FII index-futures contracts are mostly short. That describes the book, not the next session’s direction."
+    ]
+  },
+  "gaps": [
+    "NIFTY stock weights and the option chain come from the live board. This copy uses the archived close and derivatives files.",
+    "FII and DII cash for this session is not in the saved file."
+  ],
+  "settled": true,
+  "lastAttemptAt": "2026-12-07T14:19:52.608Z",
+  "sources": [
+    {
+      "name": "NSE index feed",
+      "detail": "NIFTY 50, BANK NIFTY, India VIX, advances and declines, sector moves. Unofficial site feed."
+    },
+    {
+      "name": "NSE NIFTY 50 constituents",
+      "detail": "Free-float weight at the previous close times today’s price change, scaled by the index divisor implied by those weights. The 50 estimates add up to the index move."
+    },
+    {
+      "name": "NSE participant-wise open interest",
+      "detail": "FII, DII, proprietary and client contracts. End-of-day file."
+    },
+    {
+      "name": "NSE option chain",
+      "detail": "Nearest two NIFTY expiries. Put-call ratio is put open interest divided by call open interest."
+    },
+    {
+      "name": "NSE futures volatility file",
+      "detail": "Daily underlying volatility for NIFTY. Not a 5-, 10- or 20-session realised figure."
+    },
+    {
+      "name": "Saved FII/DII cash file",
+      "detail": "Provisional combined cash-market nets. Five-day and month figures sum the saved sessions only."
+    }
+  ]
+}

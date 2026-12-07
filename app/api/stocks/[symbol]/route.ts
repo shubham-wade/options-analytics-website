@@ -2,7 +2,6 @@ import { NextResponse } from "next/server";
 import { patchStockFile, readStock, refreshStock, removeStock, stockHttpStatus, StockError } from "@/lib/stocks/book";
 import { compareSnapshots, parseComment, parseHighlight, parseQualitativeRatings } from "@/lib/stocks/parse";
 import { kitePrice } from "@/lib/stocks/kite-price";
-import { requireLogin } from "@/lib/session/require";
 import type { StockFile } from "@/lib/stocks/types";
 
 export const dynamic = "force-dynamic";
@@ -16,9 +15,7 @@ function withComparison(file: StockFile) {
   };
 }
 
-export async function GET(request: Request, context: { params: Promise<{ symbol: string }> }) {
-  const denied = requireLogin(request);
-  if (denied) return denied;
+export async function GET(_request: Request, context: { params: Promise<{ symbol: string }> }) {
   const { symbol } = await context.params;
   try {
     const file = await readStock(symbol);
@@ -32,9 +29,7 @@ export async function GET(request: Request, context: { params: Promise<{ symbol:
   }
 }
 
-export async function DELETE(request: Request, context: { params: Promise<{ symbol: string }> }) {
-  const denied = requireLogin(request);
-  if (denied) return denied;
+export async function DELETE(_request: Request, context: { params: Promise<{ symbol: string }> }) {
   const { symbol } = await context.params;
   try {
     const removed = await removeStock(symbol);
@@ -49,8 +44,6 @@ export async function DELETE(request: Request, context: { params: Promise<{ symb
 }
 
 export async function PATCH(request: Request, context: { params: Promise<{ symbol: string }> }) {
-  const denied = requireLogin(request);
-  if (denied) return denied;
   const { symbol } = await context.params;
   const patch: {
     highlight?: ReturnType<typeof parseHighlight>;
@@ -84,8 +77,6 @@ export async function PATCH(request: Request, context: { params: Promise<{ symbo
 }
 
 export async function POST(request: Request, context: { params: Promise<{ symbol: string }> }) {
-  const denied = requireLogin(request);
-  if (denied) return denied;
   const { symbol } = await context.params;
   try {
     const file = await refreshStock(symbol, new Date(), await kitePrice(request, symbol));

@@ -1,0 +1,334 @@
+{
+  "symbol": "MANORAMA",
+  "name": "Manorama Industries",
+  "isin": "INE00VM01036",
+  "industry": "Food & Beverages",
+  "exchange": "NSE",
+  "searchId": "manorama-industries-ltd",
+  "snapshots": [
+    {
+      "date": "2026-12-07",
+      "savedAt": "2026-12-07T14:28:16.860Z",
+      "price": {
+        "last": 1831,
+        "change": 29,
+        "changePercent": 1.61,
+        "open": 1799,
+        "high": 1838.4,
+        "low": 1746,
+        "previousClose": 1802,
+        "volume": 164955,
+        "average": 1784.14,
+        "averageSource": "bars",
+        "yearHigh": 2161,
+        "yearLow": 1060.6,
+        "source": "groww"
+      },
+      "fundamentals": {
+        "marketCapCrore": 11369,
+        "pe": 40.01,
+        "industryPe": 37.62,
+        "eps": 45.02,
+        "pb": 8.56,
+        "roe": 21.4,
+        "debtToEquity": 0.39,
+        "bookValue": 210.39,
+        "dividendYield": 0.04,
+        "faceValue": 2
+      },
+      "holding": {
+        "quarter": "Sep '26",
+        "promoter": 51.38,
+        "mutualFunds": 2.95,
+        "insurance": 3.46,
+        "foreignInstitutions": 4.16,
+        "retailAndOthers": 38.05
+      },
+      "holdings": [
+        {
+          "quarter": "Sep '25",
+          "promoter": 54.32,
+          "mutualFunds": 4.14,
+          "insurance": 0.3,
+          "foreignInstitutions": 2.52,
+          "retailAndOthers": 38.72
+        },
+        {
+          "quarter": "Dec '25",
+          "promoter": 54.32,
+          "mutualFunds": 3.41,
+          "insurance": 0.2,
+          "foreignInstitutions": 2.71,
+          "retailAndOthers": 39.36
+        },
+        {
+          "quarter": "Mar '26",
+          "promoter": 54.32,
+          "mutualFunds": 2.65,
+          "insurance": 0.35,
+          "foreignInstitutions": 2.89,
+          "retailAndOthers": 39.79
+        },
+        {
+          "quarter": "Jun '26",
+          "promoter": 54.32,
+          "mutualFunds": 2.27,
+          "insurance": 0.36,
+          "foreignInstitutions": 3.22,
+          "retailAndOthers": 39.83
+        },
+        {
+          "quarter": "Sep '26",
+          "promoter": 51.38,
+          "mutualFunds": 2.95,
+          "insurance": 3.46,
+          "foreignInstitutions": 4.16,
+          "retailAndOthers": 38.05
+        }
+      ],
+      "years": [
+        {
+          "year": "2025",
+          "revenue": 791.8461,
+          "profit": 109.7895,
+          "netWorth": 459.7219
+        },
+        {
+          "year": "2026",
+          "revenue": 1377.0921,
+          "profit": 224.918,
+          "netWorth": 682.1289
+        }
+      ],
+      "quarters": [
+        {
+          "quarter": "Sep '25",
+          "revenue": 323.95,
+          "profit": 54.88
+        },
+        {
+          "quarter": "Dec '25",
+          "revenue": 374.14,
+          "profit": 72.27
+        },
+        {
+          "quarter": "Mar '26",
+          "revenue": 384.25,
+          "profit": 52.46
+        },
+        {
+          "quarter": "Jun '26",
+          "revenue": 420.19,
+          "profit": 78.66
+        },
+        {
+          "quarter": "Sep '26",
+          "revenue": 468.55,
+          "profit": 80.81
+        }
+      ],
+      "accounts": "consolidated",
+      "profile": {
+        "foundedYear": 2005,
+        "businessSummary": "Manorama Industries Limited manufactures specialty fats and butters from tree-borne oilseeds like Sal and Mango kernels."
+      },
+      "growth": {
+        "revenueOneYear": 45,
+        "revenueThreeYear": null,
+        "profitOneYear": 47,
+        "profitThreeYear": null
+      },
+      "peers": [
+        {
+          "symbol": "AWL",
+          "name": "AWL Agri Business",
+          "marketCapCrore": 21490.19,
+          "pe": 18.64,
+          "pb": 1.97
+        },
+        {
+          "symbol": "GOKULAGRO",
+          "name": "Gokul Agro Resources",
+          "marketCapCrore": 6018.29,
+          "pe": 12.93,
+          "pb": 3.55
+        },
+        {
+          "symbol": "BNAGROCHEM",
+          "name": "BN Agrochem",
+          "marketCapCrore": 1127.32,
+          "pe": 144.13,
+          "pb": 2.33
+        },
+        {
+          "symbol": "MGEL",
+          "name": "Mangalam Global Enterprise",
+          "marketCapCrore": 628.13,
+          "pe": 16.29,
+          "pb": 2.35
+        },
+        {
+          "symbol": "KNAGRI",
+          "name": "KN Agri Resources",
+          "marketCapCrore": 607.2,
+          "pe": 17.32,
+          "pb": 1.5
+        },
+        {
+          "symbol": "HALDER",
+          "name": "Halder Venture",
+          "marketCapCrore": 447.4,
+          "pe": 9.44,
+          "pb": 2.3
+        }
+      ],
+      "news": [
+        {
+          "publishedAt": "2026-11-13T17:06:07",
+          "source": "ScoutQuest",
+          "title": "Manorama Industries procured land for multi-year capex, targeting key project operations by FY2028. Global demand for sustainable ingredients drives growth, while rising raw material and freight costs remain monitored risks.",
+          "url": "https://sqst.in/zYgns"
+        },
+        {
+          "publishedAt": "2026-11-12T20:02:47",
+          "source": "BSE",
+          "title": "Manorama Industries reported a 41.9% YoY revenue rise to INR 4,588.6 Mn, with PAT surging 51.8% in Q2FY27. EBITDA grew 34.4% YoY to INR 1,181.8 Mn, while the company also announced a key leadership transition.",
+          "url": "https://www.bseindia.com/stockinfo/AnnPdfOpen.aspx?Pname=6df313cb-c731-4aae-bd64-24cd10a702f8.pdf"
+        },
+        {
+          "publishedAt": "2026-11-12T19:42:55",
+          "source": "Livesquawk",
+          "title": "Manorama reports Q2 standalone net profit of ₹878M, up from ₹548.8M year-on-year.",
+          "url": null
+        },
+        {
+          "publishedAt": "2026-11-07T15:40:01",
+          "source": "ScoutQuest",
+          "title": "India Ratings upgraded Manorama Industries' INR 4967.7 million bank loan facilities to IND A+/Positive/IND A1+. The regulatory filing confirmed the upgrade but omitted the previous rating and the rating agency's detailed rationale.",
+          "url": "https://sqst.in/GQLPV"
+        },
+        {
+          "publishedAt": "2026-11-04T11:17:46",
+          "source": "BSE",
+          "title": "Manorama Industries' board will meet on November 12, 2026, to consider Q2 unaudited standalone and consolidated financial results. The trading window for dealing in company securities will reopen on November 14, 2026, post result declaration.",
+          "url": "https://www.bseindia.com/stockinfo/AnnPdfOpen.aspx?Pname=219bf309-3c01-40bd-b292-9904488a62ad.pdf"
+        },
+        {
+          "publishedAt": "2026-09-30T16:57:26",
+          "source": "BSE",
+          "title": "Manorama Industries Limited has scheduled an in-person plant visit and group meeting with investors and analysts on October 06, 2026, from 10:00 AM to 05:00 PM at Birkoni, Raipur, Chhattisgarh. The company confirmed that no unpublished price sensitive information will be shared or discussed during the investor interaction.",
+          "url": "https://www.bseindia.com/stockinfo/AnnPdfOpen.aspx?Pname=c29dab94-7641-4e16-9cdc-28f55545b2c6.pdf"
+        },
+        {
+          "publishedAt": "2026-09-22T01:47:11",
+          "source": "MarketScreener India",
+          "title": "Manorama Industries Ltd shareholders approve INR 0.80 final dividend per equity share. Dividend represents 40% of INR 2 face value for FY ended March 31, 2026.",
+          "url": "https://in.marketscreener.com/news/manorama-industries-limited-shareholders-approves-final-dividend-for-the-financial-year-ended-march-ce785adbd188f521"
+        },
+        {
+          "publishedAt": "2026-09-21T18:06:59",
+          "source": "BSE",
+          "title": "Manorama Industries conducted its 21st AGM on Sep 21, 2026 via video conferencing, covering financial updates, business growth, and future plans. FY26 revenue rose 76.1% YoY to INR 1,358 Cr; profitability grew 67.6% YoY in Q1FY27 with robust demand across food and cosmetics sectors.",
+          "url": "https://www.bseindia.com/stockinfo/AnnPdfOpen.aspx?Pname=6a28e25a-342a-42c0-a07e-9f4a6562e7bb.pdf"
+        },
+        {
+          "publishedAt": "2026-09-04T20:27:13",
+          "source": "ScoutQuest",
+          "title": "Manorama appoints new independent director for 5-year term from Sept 2026. Subsidiaries' share capital raised ₹5-20 crore for working capital in 6 countries.",
+          "url": "https://sqst.in/1m9NW"
+        },
+        {
+          "publishedAt": "2026-09-04T20:25:24",
+          "source": "BSE",
+          "title": "Manorama Industries Ltd appoints Dr. Rohini Tiwari as Non-Exec Independent Director for 5 years. Board approves capital infusion across subsidiaries in Ghana, Nigeria, Burkina Faso, Chad, Brazil, UAE.",
+          "url": "https://www.bseindia.com/stockinfo/AnnPdfOpen.aspx?Pname=09944311-97df-4e5d-8b9c-86ae2dc0fc63.pdf"
+        }
+      ],
+      "dividends": [
+        {
+          "exDate": "2026-09-11",
+          "amount": 0.8,
+          "kind": "Final"
+        },
+        {
+          "exDate": "2025-08-21",
+          "amount": 0.6,
+          "kind": "Final"
+        }
+      ],
+      "results": [
+        {
+          "date": "2026-11-12",
+          "title": "Quarterly Result"
+        },
+        {
+          "date": "2026-08-13",
+          "title": "Quarterly Result"
+        },
+        {
+          "date": "2026-05-11",
+          "title": "Annual Result"
+        },
+        {
+          "date": "2026-01-28",
+          "title": "Quarterly Result"
+        },
+        {
+          "date": "2025-10-17",
+          "title": "Quarterly Result"
+        },
+        {
+          "date": "2025-07-25",
+          "title": "Quarterly Result"
+        }
+      ],
+      "notes": [
+        {
+          "heading": "Price",
+          "text": "Last is +72.64% from the 52-week low and −15.27% from the 52-week high."
+        },
+        {
+          "heading": "Results",
+          "text": "In Sep '26, revenue is ₹469 crore and profit is ₹81 crore, a net margin of 17.2%. In Sep '25 those figures were ₹324 crore, ₹55 crore, and 16.9%. The latest full year, 2026, has revenue of ₹1,377 crore and profit of ₹225 crore. The year before, revenue was ₹792 crore and profit was ₹110 crore."
+        },
+        {
+          "heading": "Growth",
+          "text": "Trailing one-year revenue growth is 45.00%, trailing one-year profit growth is 47.00%."
+        },
+        {
+          "heading": "Valuation",
+          "text": "P/E is 40.01 and the industry P/E is 37.62. Dividend yield is 0.04%. Debt to equity is 0.39. ROE is 21.40%."
+        },
+        {
+          "heading": "Shareholding",
+          "text": "From Sep '25 to Sep '26, foreign institutions went from 2.52% to 4.16% and mutual funds went from 4.14% to 2.95%."
+        },
+        {
+          "heading": "Peers",
+          "text": "Groww lists 6 peers. P/E on that list runs from 9.44 (Halder Venture) to 144.13 (BN Agrochem). This company’s P/E is 40.01. The industry P/E is 37.62."
+        },
+        {
+          "heading": "Dividend",
+          "text": "The latest dividend on file is ₹0.80 a share (Final), ex date 11 Sept 2026."
+        },
+        {
+          "heading": "Calendar",
+          "text": "The latest results date on file is 12 Nov 2026, a quarterly result. 10 headlines are saved. The newest, from ScoutQuest on 13 Nov 2026, reads: Manorama Industries procured land for multi-year capex, targeting key project operations by FY2028. Global demand for sustainable ingredients drives growth, while rising raw material and freight costs remain monitored risks."
+        }
+      ]
+    }
+  ],
+  "firstPrint": {
+    "date": "2026-12-07",
+    "last": 1831
+  },
+  "highlight": "offwhite",
+  "comment": null,
+  "pe": {
+    "median": 43.94,
+    "high": 79.3,
+    "samples": 89,
+    "asOf": "2026-12-07"
+  },
+  "ratings": null
+}
