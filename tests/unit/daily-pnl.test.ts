@@ -65,18 +65,19 @@ describe("daily P&L season", () => {
     expect(series.find((point) => point.date === "2026-12-04")?.pnl).toBe(-20.96);
     expect(series.some((point) => point.date === "2026-12-05" || point.date === "2026-12-06")).toBe(false);
     expect(series.find((point) => point.date === "2026-12-07")?.pnl).toBe(-20.61);
+    expect(series.find((point) => point.date === "2026-12-08")?.pnl).toBe(-20.88);
     const progress = progressSummary(series);
-    expect(progress.latest).toBe(-20.61);
-    expect(progress.asOf).toBe("2026-12-07");
-    expect(progress.change).toBeCloseTo(0.34);
-    expect(progress.count).toBe(45);
+    expect(progress.latest).toBe(-20.88);
+    expect(progress.asOf).toBe("2026-12-08");
+    expect(progress.change).toBeCloseTo(0.07);
+    expect(progress.count).toBe(46);
   });
 
   it("keeps each account pair equal to that day's combined total", () => {
     for (const [date, split] of Object.entries(SEEDED_ACCOUNT_PNL)) {
       expect(SEEDED_DAILY_PNL[date]).toBeCloseTo(split.NW0560 + split.SG3752, 2);
     }
-    expect(SEEDED_ACCOUNT_PNL["2026-12-07"]).toEqual({ NW0560: -9.21, SG3752: -11.40 });
+    expect(SEEDED_ACCOUNT_PNL["2026-12-08"]).toEqual({ NW0560: -9.43, SG3752: -11.45 });
     expect(SEEDED_ACCOUNT_PNL["2026-11-23"]).toEqual({ NW0560: -10.99, SG3752: -13.85 });
     expect(SEEDED_ACCOUNT_PNL["2026-10-01"]).toBeUndefined();
   });
@@ -127,6 +128,7 @@ describe("daily P&L season", () => {
     const december3 = signed.find((point) => point.date === "2026-12-03" && !point.crossing);
     const december4 = signed.find((point) => point.date === "2026-12-04" && !point.crossing);
     const december7 = signed.find((point) => point.date === "2026-12-07" && !point.crossing);
+    const december8 = signed.find((point) => point.date === "2026-12-08" && !point.crossing);
     expect(october1?.capital).toBeCloseTo(74.61, 2);
     expect(november2?.capital).toBe(CAPITAL_BASE_LAKH);
     expect(november3?.capital).toBeCloseTo(75.48, 2);
@@ -156,6 +158,8 @@ describe("daily P&L season", () => {
     expect(december4?.adjustment).toBeNull();
     expect(december7?.capital).toBeCloseTo(74.45, 2);
     expect(december7?.adjustment).toBeNull();
+    expect(december8?.capital).toBeCloseTo(74.18, 2);
+    expect(december8?.adjustment).toBeNull();
     expect(november9?.adjustment).toBe(-0.5);
     expect(november25?.adjustment).toBeNull();
     expect(november26?.adjustment).toBeNull();
