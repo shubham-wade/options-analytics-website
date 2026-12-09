@@ -33,6 +33,12 @@ export const CAPITAL_ANCHOR = "2026-11-02";
  */
 export const CAPITAL_ADJUSTMENTS: Record<string, number> = {
   "2026-11-09": -0.5,
+  "2026-12-08": -1.43,
+};
+
+/** Why an adjustment was made. Shown on that day's capital mark. */
+export const CAPITAL_ADJUSTMENT_NOTES: Record<string, string> = {
+  "2026-12-08": "Gold fall and expenses",
 };
 
 /** Zerodha client ids whose cumulative P&L is drawn beside the combined total. */
@@ -56,6 +62,7 @@ export const SEEDED_ACCOUNT_PNL: Record<string, Record<PnlAccount, number>> = {
   "2026-12-04": { NW0560: -9.40, SG3752: -11.56 },
   "2026-12-07": { NW0560: -9.21, SG3752: -11.40 },
   "2026-12-08": { NW0560: -9.43, SG3752: -11.45 },
+  "2026-12-09": { NW0560: -9.54, SG3752: -11.43 },
 };
 
 /** Cumulative P&L from 1 April, in ₹ lakhs. Every supplied figure is a loss. */
@@ -106,6 +113,7 @@ export const SEEDED_DAILY_PNL: Record<string, number> = {
   "2026-12-04": -20.96,
   "2026-12-07": -20.61,
   "2026-12-08": -20.88,
+  "2026-12-09": -20.97,
 };
 
 export interface DailyPnlPoint {
@@ -149,6 +157,8 @@ export interface SignedPnlPoint {
   capital: number | null;
   /** Money added or removed on this date only. Negative is taken out. */
   adjustment: number | null;
+  /** Reason for this date's adjustment, when one was recorded. */
+  adjustmentNote: string | null;
   crossing: boolean;
 }
 
@@ -177,16 +187,23 @@ function signedValue(pnl: number | null): { loss: number | null; gain: number | 
 }
 
 /** Splits the running total so the line can be red below zero and green above it. */
-export function signedProgressSeries(points: DailyPnlPoint[], adjustments: Record<string, number> = CAPITAL_ADJUSTMENTS): SignedPnlPoint[] {
+export function signedProgressSeries(
+  points: DailyPnlPoint[],
+  adjustments: Record<string, number> = CAPITAL_ADJUSTMENTS,
+  notes: Record<string, string> = CAPITAL_ADJUSTMENT_NOTES,
+): SignedPnlPoint[] {
   const anchorPnl = points.find((point) => point.date === CAPITAL_ANCHOR)?.pnl ?? null;
   const rows: SignedPnlPoint[] = points.map((point, index) => {
     const booked = adjustments[point.date];
+    const adjustment = typeof booked === "number" && Number.isFinite(booked) ? booked : null;
+    const note = notes[point.date]?.trim();
     return {
       x: index,
       date: point.date,
       pnl: point.pnl,
       capital: capitalValue(point.pnl, anchorPnl, capitalAdjustmentsThrough(point.date, adjustments)),
-      adjustment: typeof booked === "number" && Number.isFinite(booked) ? booked : null,
+      adjustment,
+      adjustmentNote: adjustment != null && note ? note : null,
       crossing: false,
       ...signedValue(point.pnl),
     };
@@ -206,6 +223,7 @@ export function signedProgressSeries(points: DailyPnlPoint[], adjustments: Recor
         gain: 0,
         capital: null,
         adjustment: null,
+        adjustmentNote: null,
         crossing: true,
       });
     }

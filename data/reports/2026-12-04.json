@@ -91,19 +91,24 @@
   ],
   "contributors": null,
   "cash": {
-    "today": null,
+    "today": {
+      "date": "2026-12-04",
+      "fii": -456.31,
+      "dii": 743.19,
+      "combined": 286.88
+    },
     "fiveDay": {
       "sessions": 5,
-      "fii": 18866.170000000002,
-      "dii": 6668.110000000001,
-      "combined": 25534.280000000002
+      "fii": 6645.44,
+      "dii": 604.34,
+      "combined": 7249.78
     },
     "month": {
       "label": "December 2026",
-      "sessions": 1,
-      "fii": 604.06,
-      "dii": -119.36,
-      "combined": 484.69999999999993
+      "sessions": 4,
+      "fii": 340.07,
+      "dii": 2909.89,
+      "combined": 3249.96
     }
   },
   "participants": [
@@ -178,18 +183,20 @@
     "supportive": [
       "NIFTY closed up 50.40 points.",
       "NIFTY finished in the top third of the day’s range.",
+      "DII cash flow was net buying.",
       "India VIX fell.",
       "The FII index-futures long ratio rose versus the previous session."
     ],
-    "adverse": [],
+    "adverse": [
+      "FII cash flow was net selling."
+    ],
     "inferred": [
       "Possible long buildup: the index rose while index-futures open interest rose.",
       "FII index-futures contracts are mostly short. That describes the book, not the next session’s direction."
     ]
   },
   "gaps": [
-    "NIFTY stock weights and the option chain come from the live board. This copy uses the archived close and derivatives files.",
-    "FII and DII cash for this session is not in the saved file."
+    "NIFTY stock weights and the option chain come from the live board. This copy uses the archived close and derivatives files."
   ],
   "settled": true,
   "lastAttemptAt": "2026-12-07T14:19:52.608Z",

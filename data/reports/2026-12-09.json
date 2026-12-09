@@ -1,0 +1,370 @@
+{
+  "asOf": "2026-12-09",
+  "generatedAt": "2026-12-09T10:30:15.396Z",
+  "nifty": {
+    "name": "NIFTY 50",
+    "open": 25937.9,
+    "high": 26041.85,
+    "low": 25840.2,
+    "close": 25963.35,
+    "previousClose": 25935.35,
+    "change": 28,
+    "percentChange": 0.11,
+    "advances": 20,
+    "declines": 30,
+    "unchanged": 0,
+    "closingLocation": 0.6107116290602487,
+    "gap": 2.5500000000029104
+  },
+  "bankNifty": {
+    "name": "NIFTY BANK",
+    "open": 64196.7,
+    "high": 64570.75,
+    "low": 63985.8,
+    "close": 64295.95,
+    "previousClose": 64155.65,
+    "change": 140.29999999999563,
+    "percentChange": 0.22,
+    "advances": 6,
+    "declines": 8,
+    "unchanged": 0,
+    "closingLocation": 0.5302162577998046,
+    "gap": 41.049999999995634
+  },
+  "vix": {
+    "close": 14.44,
+    "previousClose": 14.43,
+    "change": 0.009999999999999787,
+    "percentChange": 0.06,
+    "regime": "moderate",
+    "regimeRule": "Low is below 13, moderate is 13 up to 18, and elevated is 18 or higher. These cutoffs are local labels, not an exchange classification."
+  },
+  "sectors": [
+    {
+      "name": "NIFTY IT",
+      "percentChange": 1.41
+    },
+    {
+      "name": "NIFTY PSU BANK",
+      "percentChange": 1.36
+    },
+    {
+      "name": "NIFTY PHARMA",
+      "percentChange": 0.28
+    },
+    {
+      "name": "NIFTY FINANCIAL SERVICES",
+      "percentChange": 0.01
+    },
+    {
+      "name": "NIFTY MEDIA",
+      "percentChange": -0.15
+    },
+    {
+      "name": "NIFTY METAL",
+      "percentChange": -0.5
+    },
+    {
+      "name": "NIFTY AUTO",
+      "percentChange": -0.51
+    },
+    {
+      "name": "NIFTY ENERGY",
+      "percentChange": -0.57
+    },
+    {
+      "name": "NIFTY FMCG",
+      "percentChange": -0.83
+    },
+    {
+      "name": "NIFTY REALTY",
+      "percentChange": -1.24
+    }
+  ],
+  "contributors": {
+    "points": 28.12845720007811,
+    "pullers": [
+      {
+        "symbol": "ETERNAL",
+        "weight": 2.2915988111435452,
+        "percentChange": 6.0490247759620575,
+        "points": 35.95142133237432
+      },
+      {
+        "symbol": "INFY",
+        "weight": 3.617851341406321,
+        "percentChange": 1.9448287086011768,
+        "points": 18.248374601818526
+      },
+      {
+        "symbol": "HCLTECH",
+        "weight": 1.365626493640004,
+        "percentChange": 3.18971061093247,
+        "points": 11.297317386871878
+      },
+      {
+        "symbol": "SBIN",
+        "weight": 3.8686164219670984,
+        "percentChange": 0.8459483526268923,
+        "points": 8.48773151144181
+      },
+      {
+        "symbol": "POWERGRID",
+        "weight": 0.9911747659021379,
+        "percentChange": 2.437166793602428,
+        "points": 6.265094157462901
+      },
+      {
+        "symbol": "BAJFINANCE",
+        "weight": 2.504540954271078,
+        "percentChange": 0.9625173530772875,
+        "points": 6.252141794344239
+      },
+      {
+        "symbol": "BSE",
+        "weight": 1.3787361171164165,
+        "percentChange": 1.642786561264822,
+        "points": 5.874276802646148
+      },
+      {
+        "symbol": "TCS",
+        "weight": 2.2696593344547917,
+        "percentChange": 0.9710921975179069,
+        "points": 5.7162768504899
+      },
+      {
+        "symbol": "SUNPHARMA",
+        "weight": 1.6946649089006103,
+        "percentChange": 0.8906249999999952,
+        "points": 3.914450734481443
+      },
+      {
+        "symbol": "BEL",
+        "weight": 1.2217307478566886,
+        "percentChange": 0.5986560781918115,
+        "points": 1.8969025204884882
+      }
+    ],
+    "draggers": [
+      {
+        "symbol": "HDFCBANK",
+        "weight": 11.140260387981943,
+        "percentChange": -0.5052244804225489,
+        "points": -14.597276724252545
+      },
+      {
+        "symbol": "M&M",
+        "weight": 2.5344591211556007,
+        "percentChange": -1.093088857545834,
+        "points": -7.1851009005773685
+      },
+      {
+        "symbol": "LT",
+        "weight": 4.058779377260398,
+        "percentChange": -0.5408653846153846,
+        "points": -5.693466186888703
+      },
+      {
+        "symbol": "TITAN",
+        "weight": 1.6634473163587984,
+        "percentChange": -1.3026280365315641,
+        "points": -5.619809384747254
+      },
+      {
+        "symbol": "AXISBANK",
+        "weight": 3.4218234805478724,
+        "percentChange": -0.6096706377014748,
+        "points": -5.410594601080467
+      },
+      {
+        "symbol": "NTPC",
+        "weight": 1.2774634880575273,
+        "percentChange": -1.4573643410852677,
+        "points": -4.828461227053226
+      },
+      {
+        "symbol": "ADANIENT",
+        "weight": 0.7254368226562895,
+        "percentChange": -2.057035998129974,
+        "points": -3.87020171824716
+      },
+      {
+        "symbol": "HINDUNILVR",
+        "weight": 1.666493832738191,
+        "percentChange": -0.8742732880664036,
+        "points": -3.778705393204052
+      },
+      {
+        "symbol": "MARUTI",
+        "weight": 1.47693054047217,
+        "percentChange": -0.9174311926605505,
+        "points": -3.5141936231958497
+      },
+      {
+        "symbol": "TATASTEEL",
+        "weight": 1.1453064706748255,
+        "percentChange": -1.117149758454103,
+        "points": -3.3183731716364706
+      }
+    ]
+  },
+  "cash": {
+    "today": null,
+    "fiveDay": {
+      "sessions": 5,
+      "fii": -9810.74,
+      "dii": 21253.25,
+      "combined": 11442.51
+    },
+    "month": {
+      "label": "December 2026",
+      "sessions": 6,
+      "fii": -9206.68,
+      "dii": 21133.89,
+      "combined": 11927.210000000001
+    }
+  },
+  "participants": [],
+  "participantAsOf": null,
+  "participantPrevious": "Dec 08, 2026",
+  "futures": null,
+  "chains": [
+    {
+      "expiry": "15-Dec-2026",
+      "callOi": 1937258,
+      "putOi": 1734822,
+      "pcr": 0.895503851319752,
+      "callOiChange": 564710,
+      "putOiChange": 502929,
+      "atmStrike": 25950,
+      "atmIv": 13.905000000000001,
+      "lowerPutIv": 14.89,
+      "upperCallIv": 13.53,
+      "topCalls": [
+        {
+          "strike": 27500,
+          "oi": 145974,
+          "change": 41085
+        },
+        {
+          "strike": 27000,
+          "oi": 135647,
+          "change": 28826
+        },
+        {
+          "strike": 26000,
+          "oi": 128754,
+          "change": 37880
+        }
+      ],
+      "topPuts": [
+        {
+          "strike": 26000,
+          "oi": 106886,
+          "change": 29908
+        },
+        {
+          "strike": 25700,
+          "oi": 104158,
+          "change": 41415
+        },
+        {
+          "strike": 25000,
+          "oi": 100922,
+          "change": 25272
+        }
+      ]
+    },
+    {
+      "expiry": "22-Dec-2026",
+      "callOi": 147725,
+      "putOi": 127759,
+      "pcr": 0.8648434591301405,
+      "callOiChange": 55617,
+      "putOiChange": 45947,
+      "atmStrike": 25950,
+      "atmIv": 13.895,
+      "lowerPutIv": 14.73,
+      "upperCallIv": 13.32,
+      "topCalls": [
+        {
+          "strike": 28000,
+          "oi": 11404,
+          "change": 7583
+        },
+        {
+          "strike": 27000,
+          "oi": 10850,
+          "change": 952
+        },
+        {
+          "strike": 26000,
+          "oi": 10840,
+          "change": 4093
+        }
+      ],
+      "topPuts": [
+        {
+          "strike": 25500,
+          "oi": 9572,
+          "change": 3807
+        },
+        {
+          "strike": 26000,
+          "oi": 9528,
+          "change": 4379
+        },
+        {
+          "strike": 25000,
+          "oi": 9218,
+          "change": 2757
+        }
+      ]
+    }
+  ],
+  "volatility": null,
+  "portfolio": null,
+  "evidence": {
+    "supportive": [
+      "NIFTY closed up 28.00 points."
+    ],
+    "adverse": [
+      "India VIX rose."
+    ],
+    "inferred": [
+      "Nearest-expiry put-call ratio is 0.90, using put open interest divided by call open interest. A high or low ratio is context, not a signal by itself."
+    ]
+  },
+  "gaps": [
+    "Participant-wise derivatives open interest was not available.",
+    "FII and DII cash is not saved yet. It often appears between 5:30 and 6:30 PM IST."
+  ],
+  "settled": false,
+  "lastAttemptAt": "2026-12-09T10:30:14.244Z",
+  "sources": [
+    {
+      "name": "NSE index feed",
+      "detail": "NIFTY 50, BANK NIFTY, India VIX, advances and declines, sector moves. Unofficial site feed."
+    },
+    {
+      "name": "NSE NIFTY 50 constituents",
+      "detail": "Free-float weight at the previous close times today’s price change, scaled by the index divisor implied by those weights. The 50 estimates add up to the index move."
+    },
+    {
+      "name": "NSE participant-wise open interest",
+      "detail": "FII, DII, proprietary and client contracts. End-of-day file."
+    },
+    {
+      "name": "NSE option chain",
+      "detail": "Nearest two NIFTY expiries. Put-call ratio is put open interest divided by call open interest."
+    },
+    {
+      "name": "NSE futures volatility file",
+      "detail": "Daily underlying volatility for NIFTY. Not a 5-, 10- or 20-session realised figure."
+    },
+    {
+      "name": "Saved FII/DII cash file",
+      "detail": "Provisional combined cash-market nets. Five-day and month figures sum the saved sessions only."
+    }
+  ]
+}

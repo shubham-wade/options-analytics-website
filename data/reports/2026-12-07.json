@@ -205,16 +205,16 @@
     },
     "fiveDay": {
       "sessions": 5,
-      "fii": 15070.729999999998,
-      "dii": 5993.99,
-      "combined": 21064.719999999998
+      "fii": 1023.71,
+      "dii": 6254.49,
+      "combined": 7278.2
     },
     "month": {
       "label": "December 2026",
-      "sessions": 2,
-      "fii": 1287.6999999999998,
-      "dii": 3225.24,
-      "combined": 4512.94
+      "sessions": 5,
+      "fii": 1023.71,
+      "dii": 6254.49,
+      "combined": 7278.2
     }
   },
   "participants": [

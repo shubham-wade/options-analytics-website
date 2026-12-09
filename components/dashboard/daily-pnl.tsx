@@ -39,10 +39,16 @@ function CapitalDot({ cx, cy, payload, fill }: { cx?: number; cy?: number; paylo
   if (cx == null || cy == null || payload?.capital == null || payload.crossing) return <g />;
   if (payload.adjustment == null) return <circle cx={cx} cy={cy} r={2.5} fill={fill} />;
   const label = formatLakh(payload.adjustment);
+  const note = payload.adjustmentNote;
   return (
     <g>
       <circle cx={cx} cy={cy} r={8} fill="none" stroke={ADJUSTMENT_MARK} strokeWidth={2} />
       <circle cx={cx} cy={cy} r={3.5} fill={ADJUSTMENT_MARK} />
+      {note ? (
+        <text x={cx} y={cy - 28} textAnchor="middle" fill={ADJUSTMENT_MARK} fontSize={11}>
+          {note}
+        </text>
+      ) : null}
       <text x={cx} y={cy - 14} textAnchor="middle" fill={ADJUSTMENT_MARK} fontSize={11}>
         {label}
       </text>
@@ -183,7 +189,7 @@ export function DailyPnlChart() {
       <Section title={<>Capital{latestCapital == null ? "" : ` · ${formatLakh(latestCapital)}`}</>}>
         <div className="h-72 w-full" role="img" aria-label="Capital in lakhs, plotted from 1 October to 31 March">
           <ResponsiveContainer width="100%" height="100%">
-            <LineChart data={capitalPoints} margin={{ top: 20, right: 8, left: 0, bottom: 0 }}>
+            <LineChart data={capitalPoints} margin={{ top: 36, right: 8, left: 0, bottom: 0 }}>
               <CartesianGrid stroke={colors.grid} vertical={false} />
               <XAxis
                 dataKey="x"
@@ -214,6 +220,7 @@ export function DailyPnlChart() {
                       <div>{monthLabel(point.date)}</div>
                       <div style={{ color: colors.capital }}>{formatLakh(point.capital)}</div>
                       {point.adjustment != null ? <div>Adjusted {formatLakh(point.adjustment)}</div> : null}
+                      {point.adjustmentNote ? <div>{point.adjustmentNote}</div> : null}
                     </div>
                   );
                 }}
@@ -234,6 +241,14 @@ export function DailyPnlChart() {
         </div>
         <p className="mt-3 text-xs text-muted-foreground">
           Capital is {formatLakh(CAPITAL_BASE_LAKH)} on 2 Nov. Every other day moves by the P&L change since 2 Nov. An amount added or removed on a day stays in the total, and the next P&L change still moves that total. That day is marked on the line.
+          {signed
+            .filter((point) => point.adjustmentNote)
+            .map((point) => (
+              <span key={point.date}>
+                {" "}
+                On {monthLabel(point.date)}, {formatLakh(point.adjustment)} is marked {point.adjustmentNote}.
+              </span>
+            ))}
         </p>
       </Section>
     </>

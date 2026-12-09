@@ -1,6 +1,6 @@
 {
   "asOf": "2026-12-08",
-  "generatedAt": "2026-12-08T11:52:11.674Z",
+  "generatedAt": "2026-12-08T14:30:59.974Z",
   "nifty": {
     "name": "NIFTY 50",
     "open": 25885.15,
@@ -209,25 +209,88 @@
     ]
   },
   "cash": {
-    "today": null,
+    "today": {
+      "date": "2026-12-08",
+      "fii": -10230.39,
+      "dii": 14879.4,
+      "combined": 4649.01
+    },
     "fiveDay": {
       "sessions": 5,
-      "fii": 15070.729999999998,
-      "dii": 5993.99,
-      "combined": 21064.719999999998
+      "fii": -9810.74,
+      "dii": 21253.25,
+      "combined": 11442.51
     },
     "month": {
       "label": "December 2026",
-      "sessions": 2,
-      "fii": 1287.6999999999998,
-      "dii": 3225.24,
-      "combined": 4512.94
+      "sessions": 6,
+      "fii": -9206.68,
+      "dii": 21133.89,
+      "combined": 11927.210000000001
     }
   },
-  "participants": [],
-  "participantAsOf": null,
+  "participants": [
+    {
+      "name": "FII",
+      "futureIndexLong": 45046,
+      "futureIndexShort": 131534,
+      "futureIndexLongChange": 3413,
+      "futureIndexShortChange": 1083,
+      "longRatio": 0.25510250311473553,
+      "longRatioChange": 0.013168331431139157,
+      "indexCallLong": 508221,
+      "indexPutLong": 679632,
+      "indexCallShort": 545489,
+      "indexPutShort": 428531
+    },
+    {
+      "name": "DII",
+      "futureIndexLong": 49735,
+      "futureIndexShort": 29043,
+      "futureIndexLongChange": -30,
+      "futureIndexShortChange": 109,
+      "longRatio": 0.6313310822818553,
+      "longRatioChange": -0.001014944986597932,
+      "indexCallLong": 10865,
+      "indexPutLong": 56066,
+      "indexCallShort": 1246,
+      "indexPutShort": 1764
+    },
+    {
+      "name": "Pro",
+      "futureIndexLong": 39506,
+      "futureIndexShort": 42924,
+      "futureIndexLongChange": -2003,
+      "futureIndexShortChange": -425,
+      "longRatio": 0.47926725706660195,
+      "longRatioChange": -0.0098911016031758,
+      "indexCallLong": 686780,
+      "indexPutLong": 709572,
+      "indexCallShort": 690525,
+      "indexPutShort": 658480
+    },
+    {
+      "name": "Client",
+      "futureIndexLong": 153321,
+      "futureIndexShort": 84107,
+      "futureIndexLongChange": -1600,
+      "futureIndexShortChange": -987,
+      "longRatio": 0.6457578718601007,
+      "longRatioChange": 0.00029404668250765376,
+      "indexCallLong": 2251626,
+      "indexPutLong": 2063144,
+      "indexCallShort": 2220232,
+      "indexPutShort": 2419640
+    }
+  ],
+  "participantAsOf": "Dec 08, 2026",
   "participantPrevious": "Dec 07, 2026",
-  "futures": null,
+  "futures": {
+    "priceChange": 14.149999999997817,
+    "oi": 287608,
+    "oiChange": -220,
+    "reading": "Possible short covering: the index rose while index-futures open interest fell."
+  },
   "chains": [
     {
       "expiry": "08-Dec-2026",
@@ -322,26 +385,31 @@
       ]
     }
   ],
-  "volatility": null,
+  "volatility": {
+    "daily": 0.0088199,
+    "note": "From the NSE futures volatility file for NIFTY. This is one day’s figure, not realised volatility over 5, 10 or 20 sessions."
+  },
   "portfolio": null,
   "evidence": {
     "supportive": [
       "NIFTY closed up 14.15 points.",
-      "India VIX fell."
+      "DII cash flow was net buying.",
+      "India VIX fell.",
+      "The FII index-futures long ratio rose versus the previous session."
     ],
     "adverse": [
-      "NIFTY finished in the bottom third of the day’s range."
+      "NIFTY finished in the bottom third of the day’s range.",
+      "FII cash flow was net selling."
     ],
     "inferred": [
-      "Nearest-expiry put-call ratio is 0.89, using put open interest divided by call open interest. A high or low ratio is context, not a signal by itself."
+      "Possible short covering: the index rose while index-futures open interest fell.",
+      "Nearest-expiry put-call ratio is 0.89, using put open interest divided by call open interest. A high or low ratio is context, not a signal by itself.",
+      "FII index-futures contracts are mostly short. That describes the book, not the next session’s direction."
     ]
   },
-  "gaps": [
-    "Participant-wise derivatives open interest was not available.",
-    "FII and DII cash is not saved yet. It often appears between 5:30 and 6:30 PM IST."
-  ],
-  "settled": false,
-  "lastAttemptAt": "2026-12-08T11:52:10.749Z",
+  "gaps": [],
+  "settled": true,
+  "lastAttemptAt": "2026-12-08T14:30:59.330Z",
   "sources": [
     {
       "name": "NSE index feed",

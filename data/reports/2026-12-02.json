@@ -209,19 +209,24 @@
     ]
   },
   "cash": {
-    "today": null,
+    "today": {
+      "date": "2026-12-02",
+      "fii": 1288.4,
+      "dii": 2268.03,
+      "combined": 3556.43
+    },
     "fiveDay": {
       "sessions": 5,
-      "fii": 18866.170000000002,
-      "dii": 6668.110000000001,
-      "combined": 25534.280000000002
+      "fii": 15675.49,
+      "dii": 4917.42,
+      "combined": 20592.91
     },
     "month": {
       "label": "December 2026",
-      "sessions": 1,
-      "fii": 604.06,
-      "dii": -119.36,
-      "combined": 484.69999999999993
+      "sessions": 2,
+      "fii": 1892.46,
+      "dii": 2148.67,
+      "combined": 4041.13
     }
   },
   "participants": [],
@@ -328,7 +333,10 @@
   },
   "portfolio": null,
   "evidence": {
-    "supportive": [],
+    "supportive": [
+      "FII cash flow was net buying.",
+      "DII cash flow was net buying."
+    ],
     "adverse": [
       "NIFTY closed down 223.25 points.",
       "India VIX rose."
@@ -338,8 +346,7 @@
     ]
   },
   "gaps": [
-    "Participant-wise derivatives open interest was not available.",
-    "FII and DII cash is not saved yet. It often appears between 5:30 and 6:30 PM IST."
+    "Participant-wise derivatives open interest was not available."
   ],
   "settled": false,
   "lastAttemptAt": "2026-12-02T11:28:31.241Z",
