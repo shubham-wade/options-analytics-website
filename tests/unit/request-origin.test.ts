@@ -8,14 +8,14 @@ describe("appUrl", () => {
     const request = new Request(local, {
       headers: { "x-forwarded-host": "main.d111111111.amplifyapp.com", "x-forwarded-proto": "https" },
     });
-    expect(appUrl(request, "/", { KITE_REDIRECT_URL: "http://localhost:3000/api/kite/callback" }).href).toBe(
+    expect(appUrl(request, "/", { NODE_ENV: "test", KITE_REDIRECT_URL: "http://localhost:3000/api/kite/callback" }).href).toBe(
       "https://main.d111111111.amplifyapp.com/",
     );
   });
 
   it("uses the public Kite redirect origin when every host header is local", () => {
     const request = new Request(local, { headers: { host: "localhost:3000", "x-forwarded-host": "localhost:3000" } });
-    expect(appUrl(request, "/?auth_error=login_failed", { KITE_REDIRECT_URL: "https://desk.example.com/api/kite/callback" }).href).toBe(
+    expect(appUrl(request, "/?auth_error=login_failed", { NODE_ENV: "test", KITE_REDIRECT_URL: "https://desk.example.com/api/kite/callback" }).href).toBe(
       "https://desk.example.com/?auth_error=login_failed",
     );
   });
@@ -38,12 +38,12 @@ describe("appUrl", () => {
     const request = new Request(local, {
       headers: { "x-forwarded-host": "desk.example.com", "x-forwarded-proto": "http" },
     });
-    expect(appUrl(request, "/", {}).protocol).toBe("http:");
+    expect(appUrl(request, "/", { NODE_ENV: "test" }).protocol).toBe("http:");
   });
 
   it("ignores a forwarded host that is not a hostname", () => {
     const request = new Request(local, { headers: { "x-forwarded-host": "https://evil.example/@localhost" } });
-    expect(appUrl(request, "/", { KITE_REDIRECT_URL: "http://localhost:3000/api/kite/callback" }).href).toBe(
+    expect(appUrl(request, "/", { NODE_ENV: "test", KITE_REDIRECT_URL: "http://localhost:3000/api/kite/callback" }).href).toBe(
       "http://localhost:3000/",
     );
   });

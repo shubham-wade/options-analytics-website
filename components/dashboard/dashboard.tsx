@@ -325,6 +325,9 @@ export function Dashboard() {
       <LabHeader kicker="Zerodha" live={portfolio?.spot.quality === "live"} refreshing={refreshing} reminder>
         <ThemeToggle />
         <Button variant="outline" size="sm" asChild>
+          <Link href="/holdings">Holdings</Link>
+        </Button>
+        <Button variant="outline" size="sm" asChild>
           <Link href="/stocks">Stocks</Link>
         </Button>
         <Button variant="outline" size="sm" asChild>

@@ -93,6 +93,25 @@ export interface StockResultDate {
   title: string;
 }
 
+export const ALERT_KINDS = ["drop", "rise", "pe-below", "pe-above", "news"] as const;
+export type StockAlertKind = (typeof ALERT_KINDS)[number];
+
+/** A rule on one saved stock. Drop and rise use the price captured when the rule was set. */
+export interface StockAlert {
+  id: string;
+  kind: StockAlertKind;
+  /** Move in percent. 10 means ten percent from the anchor price. */
+  percent: number | null;
+  anchorPrice: number | null;
+  /** IST day the anchor price was captured, YYYY-MM-DD. */
+  anchorDate: string | null;
+  /** P/E level for pe-below and pe-above. */
+  pe: number | null;
+  /** Headlines already on the file when a news rule was armed. */
+  seenTitles: string[];
+  armedAt: string;
+}
+
 export interface StockNote {
   heading: string;
   text: string;
@@ -175,6 +194,8 @@ export interface StockFile {
   highlight?: StockHighlight | null;
   /** Owner notes on this file. Kept across snapshot saves. Not a buy or sell call. */
   comment?: string | null;
+  /** Price, P/E, and news rules. Kept across snapshot saves. A firing rule highlights the holdings row. */
+  alerts?: StockAlert[] | null;
   /** Median and all-time high trailing P/E from listed history. Kept across snapshot saves. */
   pe?: StockPeHistory | null;
   /** Owner scores for business, management, and the recent concall. Kept across snapshot saves. */

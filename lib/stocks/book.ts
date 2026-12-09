@@ -1,3 +1,4 @@
+import { buildAlert, type AlertDraft } from "@/lib/holdings/alerts";
 import { istParts } from "@/lib/time";
 import { listJsonFiles, readJson, removeJson, writeJson } from "@/lib/storage/json-file";
 import { stockFile, stocksDir } from "@/lib/storage/paths";
@@ -26,7 +27,7 @@ const UA =
 
 export class StockError extends Error {
   constructor(
-    readonly code: "invalid_symbol" | "not_found" | "source",
+    readonly code: "invalid_symbol" | "invalid" | "not_found" | "source",
     message: string,
   ) {
     super(message);
@@ -34,7 +35,7 @@ export class StockError extends Error {
 }
 
 export function stockHttpStatus(error: StockError): number {
-  if (error.code === "invalid_symbol") return 400;
+  if (error.code === "invalid_symbol" || error.code === "invalid") return 400;
   if (error.code === "not_found") return 404;
   return 502;
 }
@@ -226,6 +227,7 @@ export async function refreshStock(
     firstPrint: firstPrintOf(existing, snapshot),
     highlight: existing?.highlight ?? "offwhite",
     comment: existing?.comment ?? null,
+    alerts: existing?.alerts ?? null,
     pe,
     ratings: existing?.ratings ?? null,
   };
@@ -239,6 +241,7 @@ export async function patchStockFile(
     highlight?: StockHighlight | null;
     comment?: string | null;
     ratings?: StockFile["ratings"];
+    alerts?: { add?: AlertDraft; remove?: string };
   },
 ): Promise<StockFile> {
   const symbol = stockSymbol(symbolInput);
@@ -247,6 +250,31 @@ export async function patchStockFile(
   if ("highlight" in patch) file.highlight = patch.highlight ?? null;
   if ("comment" in patch) file.comment = patch.comment ? patch.comment : null;
   if (patch.ratings) file.ratings = { ...file.ratings, ...patch.ratings };
+  if (patch.alerts?.remove) {
+    file.alerts = (file.alerts ?? []).filter((alert) => alert.id !== patch.alerts?.remove);
+  }
+  if (patch.alerts?.add) {
+    const now = new Date();
+    const snap = file.snapshots[file.snapshots.length - 1] ?? null;
+    let last = snap?.price.last ?? null;
+    const kind = patch.alerts.add.kind;
+    if (kind === "drop" || kind === "rise") {
+      try {
+        const live = await quoteEquity(symbol);
+        if (live.last != null) last = live.last;
+      } catch {
+        // The saved print anchors the rule when the live quote fails.
+      }
+    }
+    const alert = buildAlert(patch.alerts.add, {
+      last,
+      date: istDateStamp(now),
+      titles: (snap?.news ?? []).map((item) => item.title),
+      nowIso: now.toISOString(),
+      existing: file.alerts?.length ?? 0,
+    });
+    file.alerts = [...(file.alerts ?? []), alert];
+  }
   await writeJson(stockFile(symbol), file);
   return file;
 }

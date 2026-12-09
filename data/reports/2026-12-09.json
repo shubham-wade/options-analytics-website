@@ -1,6 +1,6 @@
 {
   "asOf": "2026-12-09",
-  "generatedAt": "2026-12-09T10:30:15.396Z",
+  "generatedAt": "2026-12-09T17:04:51.197Z",
   "nifty": {
     "name": "NIFTY 50",
     "open": 25937.9,
@@ -209,33 +209,96 @@
     ]
   },
   "cash": {
-    "today": null,
+    "today": {
+      "date": "2026-12-09",
+      "fii": 3412.23,
+      "dii": -654.44,
+      "combined": 2757.79
+    },
     "fiveDay": {
       "sessions": 5,
-      "fii": -9810.74,
-      "dii": 21253.25,
-      "combined": 11442.51
+      "fii": -7686.91,
+      "dii": 18330.780000000002,
+      "combined": 10643.869999999999
     },
     "month": {
       "label": "December 2026",
-      "sessions": 6,
-      "fii": -9206.68,
-      "dii": 21133.89,
-      "combined": 11927.210000000001
+      "sessions": 7,
+      "fii": -5794.450000000001,
+      "dii": 20479.45,
+      "combined": 14685
     }
   },
-  "participants": [],
-  "participantAsOf": null,
+  "participants": [
+    {
+      "name": "FII",
+      "futureIndexLong": 43517,
+      "futureIndexShort": 131033,
+      "futureIndexLongChange": -1529,
+      "futureIndexShortChange": -501,
+      "longRatio": 0.24930965339444286,
+      "longRatioChange": -0.005792849720292675,
+      "indexCallLong": 526876,
+      "indexPutLong": 782068,
+      "indexCallShort": 614605,
+      "indexPutShort": 523402
+    },
+    {
+      "name": "DII",
+      "futureIndexLong": 47994,
+      "futureIndexShort": 28643,
+      "futureIndexLongChange": -1741,
+      "futureIndexShortChange": -400,
+      "longRatio": 0.6262510275715385,
+      "longRatioChange": -0.005080054710316806,
+      "indexCallLong": 11065,
+      "indexPutLong": 58695,
+      "indexCallShort": 1609,
+      "indexPutShort": 1688
+    },
+    {
+      "name": "Pro",
+      "futureIndexLong": 37805,
+      "futureIndexShort": 39909,
+      "futureIndexLongChange": -1701,
+      "futureIndexShortChange": -3015,
+      "longRatio": 0.4864631855264174,
+      "longRatioChange": 0.007195928459815426,
+      "indexCallLong": 807792,
+      "indexPutLong": 791339,
+      "indexCallShort": 835942,
+      "indexPutShort": 763157
+    },
+    {
+      "name": "Client",
+      "futureIndexLong": 154422,
+      "futureIndexShort": 84153,
+      "futureIndexLongChange": 1101,
+      "futureIndexShortChange": 46,
+      "longRatio": 0.6472681546683433,
+      "longRatioChange": 0.0015102828082426134,
+      "indexCallLong": 2771441,
+      "indexPutLong": 2433869,
+      "indexCallShort": 2665018,
+      "indexPutShort": 2777725
+    }
+  ],
+  "participantAsOf": "Dec 09, 2026",
   "participantPrevious": "Dec 08, 2026",
-  "futures": null,
+  "futures": {
+    "priceChange": 28,
+    "oi": 283738,
+    "oiChange": -3870,
+    "reading": "Possible short covering: the index rose while index-futures open interest fell."
+  },
   "chains": [
     {
       "expiry": "15-Dec-2026",
-      "callOi": 1937258,
-      "putOi": 1734822,
-      "pcr": 0.895503851319752,
-      "callOiChange": 564710,
-      "putOiChange": 502929,
+      "callOi": 1923282,
+      "putOi": 1723902,
+      "pcr": 0.8963334550003588,
+      "callOiChange": 550734,
+      "putOiChange": 492009,
       "atmStrike": 25950,
       "atmIv": 13.905000000000001,
       "lowerPutIv": 14.89,
@@ -243,45 +306,45 @@
       "topCalls": [
         {
           "strike": 27500,
-          "oi": 145974,
-          "change": 41085
+          "oi": 145188,
+          "change": 40299
         },
         {
           "strike": 27000,
-          "oi": 135647,
-          "change": 28826
+          "oi": 135707,
+          "change": 28886
         },
         {
           "strike": 26000,
-          "oi": 128754,
-          "change": 37880
+          "oi": 126346,
+          "change": 35472
         }
       ],
       "topPuts": [
         {
           "strike": 26000,
-          "oi": 106886,
-          "change": 29908
+          "oi": 105897,
+          "change": 28919
         },
         {
           "strike": 25700,
-          "oi": 104158,
-          "change": 41415
+          "oi": 103082,
+          "change": 40339
         },
         {
           "strike": 25000,
-          "oi": 100922,
-          "change": 25272
+          "oi": 100884,
+          "change": 25234
         }
       ]
     },
     {
       "expiry": "22-Dec-2026",
-      "callOi": 147725,
-      "putOi": 127759,
-      "pcr": 0.8648434591301405,
-      "callOiChange": 55617,
-      "putOiChange": 45947,
+      "callOi": 146353,
+      "putOi": 126497,
+      "pcr": 0.8643280288070624,
+      "callOiChange": 54245,
+      "putOiChange": 44685,
       "atmStrike": 25950,
       "atmIv": 13.895,
       "lowerPutIv": 14.73,
@@ -294,53 +357,58 @@
         },
         {
           "strike": 27000,
-          "oi": 10850,
-          "change": 952
+          "oi": 10644,
+          "change": 746
         },
         {
           "strike": 26000,
-          "oi": 10840,
-          "change": 4093
+          "oi": 10081,
+          "change": 3334
         }
       ],
       "topPuts": [
         {
           "strike": 25500,
-          "oi": 9572,
-          "change": 3807
-        },
-        {
-          "strike": 26000,
-          "oi": 9528,
-          "change": 4379
+          "oi": 9552,
+          "change": 3787
         },
         {
           "strike": 25000,
-          "oi": 9218,
-          "change": 2757
+          "oi": 8947,
+          "change": 2486
+        },
+        {
+          "strike": 26000,
+          "oi": 8778,
+          "change": 3629
         }
       ]
     }
   ],
-  "volatility": null,
+  "volatility": {
+    "daily": 0.00879812,
+    "note": "From the NSE futures volatility file for NIFTY. This is one day’s figure, not realised volatility over 5, 10 or 20 sessions."
+  },
   "portfolio": null,
   "evidence": {
     "supportive": [
-      "NIFTY closed up 28.00 points."
+      "NIFTY closed up 28.00 points.",
+      "FII cash flow was net buying."
     ],
     "adverse": [
-      "India VIX rose."
+      "DII cash flow was net selling.",
+      "India VIX rose.",
+      "The FII index-futures long ratio fell versus the previous session."
     ],
     "inferred": [
-      "Nearest-expiry put-call ratio is 0.90, using put open interest divided by call open interest. A high or low ratio is context, not a signal by itself."
+      "Possible short covering: the index rose while index-futures open interest fell.",
+      "Nearest-expiry put-call ratio is 0.90, using put open interest divided by call open interest. A high or low ratio is context, not a signal by itself.",
+      "FII index-futures contracts are mostly short. That describes the book, not the next session’s direction."
     ]
   },
-  "gaps": [
-    "Participant-wise derivatives open interest was not available.",
-    "FII and DII cash is not saved yet. It often appears between 5:30 and 6:30 PM IST."
-  ],
-  "settled": false,
-  "lastAttemptAt": "2026-12-09T10:30:14.244Z",
+  "gaps": [],
+  "settled": true,
+  "lastAttemptAt": "2026-12-09T17:04:47.574Z",
   "sources": [
     {
       "name": "NSE index feed",

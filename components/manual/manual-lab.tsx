@@ -353,6 +353,9 @@ export function ManualLab() {
         <Link href="/">Zerodha book</Link>
       </Button>
       <Button variant="outline" size="sm" asChild>
+        <Link href="/holdings">Holdings</Link>
+      </Button>
+      <Button variant="outline" size="sm" asChild>
         <Link href="/stocks">Stocks</Link>
       </Button>
       <Button variant="outline" size="sm" asChild>

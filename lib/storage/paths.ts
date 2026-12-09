@@ -13,6 +13,10 @@ export function paperBookFile(): string {
   return path.join(process.cwd(), "data", "paper", "book.json");
 }
 
+export function holdingNotesFile(): string {
+  return path.join(process.cwd(), "data", "holdings", "notes.json");
+}
+
 export function reportsDir(): string {
   return path.join(process.cwd(), "data", "reports");
 }

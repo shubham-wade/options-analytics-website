@@ -235,6 +235,9 @@ export function StockFileView({ symbol }: { symbol: string }) {
       <LabHeader kicker="Stock file" live={false} refreshing={saving}>
         <ThemeToggle />
         <Button variant="outline" size="sm" asChild>
+          <Link href="/holdings">Holdings</Link>
+        </Button>
+        <Button variant="outline" size="sm" asChild>
           <Link href="/stocks">All stocks</Link>
         </Button>
         <Button variant="outline" size="sm" asChild>

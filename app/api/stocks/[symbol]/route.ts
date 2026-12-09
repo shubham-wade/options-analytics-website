@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { AlertInputError, parseAlertChange } from "@/lib/holdings/alerts";
 import { patchStockFile, readStock, refreshStock, removeStock, stockHttpStatus, StockError } from "@/lib/stocks/book";
 import { compareSnapshots, parseComment, parseHighlight, parseQualitativeRatings } from "@/lib/stocks/parse";
 import { kitePrice } from "@/lib/stocks/kite-price";
@@ -49,26 +50,30 @@ export async function PATCH(request: Request, context: { params: Promise<{ symbo
     highlight?: ReturnType<typeof parseHighlight>;
     comment?: string;
     ratings?: ReturnType<typeof parseQualitativeRatings>;
+    alerts?: ReturnType<typeof parseAlertChange>;
   } = {};
   try {
-    const body = (await request.json()) as { highlight?: unknown; comment?: unknown; ratings?: unknown };
+    const body = (await request.json()) as { highlight?: unknown; comment?: unknown; ratings?: unknown; alerts?: unknown };
     const hasHighlight = Object.prototype.hasOwnProperty.call(body, "highlight");
     const hasComment = Object.prototype.hasOwnProperty.call(body, "comment");
     const hasRatings = Object.prototype.hasOwnProperty.call(body, "ratings");
-    if (!hasHighlight && !hasComment && !hasRatings) {
-      return NextResponse.json({ error: "Send a highlight, a comment, or a rating." }, { status: 400 });
+    const hasAlerts = Object.prototype.hasOwnProperty.call(body, "alerts");
+    if (!hasHighlight && !hasComment && !hasRatings && !hasAlerts) {
+      return NextResponse.json({ error: "Send a highlight, a comment, a rating, or an alert." }, { status: 400 });
     }
     if (hasHighlight) patch.highlight = parseHighlight(body.highlight);
     if (hasComment) patch.comment = parseComment(body.comment);
     if (hasRatings) patch.ratings = parseQualitativeRatings(body.ratings);
+    if (hasAlerts) patch.alerts = parseAlertChange(body.alerts);
   } catch (error) {
-    const message = error instanceof Error ? error.message : "Send a highlight, a comment, or a rating.";
+    const message = error instanceof Error ? error.message : "Send a highlight, a comment, a rating, or an alert.";
     return NextResponse.json({ error: message }, { status: 400 });
   }
   try {
     const file = await patchStockFile(symbol, patch);
     return NextResponse.json(withComparison(file));
   } catch (error) {
+    if (error instanceof AlertInputError) return NextResponse.json({ error: error.message }, { status: 400 });
     if (error instanceof StockError) {
       return NextResponse.json({ error: error.message }, { status: stockHttpStatus(error) });
     }
