@@ -1,0 +1,11 @@
+$schema: https://moonrepo.dev/schemas/project.json
+
+tasks:
+  dev:
+    command: npm run dev
+    preset: server
+  build:
+    command: npx tsc --noEmit --pretty false
+  start:
+    command: npm run start
+    preset: server

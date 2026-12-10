@@ -9,11 +9,11 @@ frontend:
       commands:
         # Amplify console variables exist in the build shell only. Next.js reads
         # .env.production again when the server handles a request.
-        - env | grep -E '^(SESSION_SECRET|KITE_API_KEY|KITE_API_SECRET|KITE_REDIRECT_URL|KITE_API_KEY_2|KITE_API_SECRET_2)=' >> .env.production || true
-        - grep -q '^SESSION_SECRET=.' .env.production || (echo "Add SESSION_SECRET under Amplify console, Hosting, Environment variables, then redeploy." && exit 1)
+        - env | grep -E '^(SESSION_SECRET|KITE_API_KEY|KITE_API_SECRET|KITE_REDIRECT_URL|KITE_API_KEY_2|KITE_API_SECRET_2|MONGODB_URI|API_URL|WEB_ORIGIN)=' >> apps/web/.env.production || true
+        - grep -q '^SESSION_SECRET=.' apps/web/.env.production || (echo "Add SESSION_SECRET under Amplify console, Hosting, Environment variables, then redeploy." && exit 1)
         - npm run build
   artifacts:
-    baseDirectory: .next
+    baseDirectory: apps/web/.next
     files:
       - '**/*'
   cache:

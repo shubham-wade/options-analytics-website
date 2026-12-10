@@ -1,0 +1,360 @@
+{
+  "symbol": "NEWGEN",
+  "name": "Newgen Software Technologies",
+  "isin": "INE619B01017",
+  "industry": "Information Technology",
+  "exchange": "NSE",
+  "searchId": "newgen-software-technologies-ltd",
+  "snapshots": [
+    {
+      "date": "2026-12-09",
+      "savedAt": "2026-12-09T17:31:43.895Z",
+      "price": {
+        "last": 438.65,
+        "change": 8.65,
+        "changePercent": 2.01,
+        "open": 433,
+        "high": 442.9,
+        "low": 430.05,
+        "previousClose": 430,
+        "volume": 904318,
+        "average": 436.74,
+        "averageSource": "bars",
+        "yearHigh": 884.25,
+        "yearLow": 401.05,
+        "source": "groww"
+      },
+      "fundamentals": {
+        "marketCapCrore": 6120,
+        "pe": 19.2,
+        "industryPe": 20.17,
+        "eps": 22.37,
+        "pb": 3.3,
+        "roe": 18.78,
+        "debtToEquity": 0.02,
+        "bookValue": 130.08,
+        "dividendYield": 1.38,
+        "faceValue": 10
+      },
+      "holding": {
+        "quarter": "Sep '26",
+        "promoter": 53.45,
+        "mutualFunds": 2.51,
+        "insurance": 6.09,
+        "foreignInstitutions": 13.83,
+        "retailAndOthers": 24.13
+      },
+      "holdings": [
+        {
+          "quarter": "Sep '25",
+          "promoter": 53.76,
+          "mutualFunds": 3.88,
+          "insurance": 5.7,
+          "foreignInstitutions": 17.63,
+          "retailAndOthers": 19.03
+        },
+        {
+          "quarter": "Dec '25",
+          "promoter": 53.52,
+          "mutualFunds": 4.12,
+          "insurance": 5.56,
+          "foreignInstitutions": 17.34,
+          "retailAndOthers": 19.46
+        },
+        {
+          "quarter": "Mar '26",
+          "promoter": 53.52,
+          "mutualFunds": 3.33,
+          "insurance": 5.52,
+          "foreignInstitutions": 14.48,
+          "retailAndOthers": 23.15
+        },
+        {
+          "quarter": "Jun '26",
+          "promoter": 53.45,
+          "mutualFunds": 2.71,
+          "insurance": 5.44,
+          "foreignInstitutions": 13.78,
+          "retailAndOthers": 24.61
+        },
+        {
+          "quarter": "Sep '26",
+          "promoter": 53.45,
+          "mutualFunds": 2.51,
+          "insurance": 6.09,
+          "foreignInstitutions": 13.83,
+          "retailAndOthers": 24.13
+        }
+      ],
+      "years": [
+        {
+          "year": "2022",
+          "revenue": 808.8735,
+          "profit": 164.2147,
+          "netWorth": 811.4011
+        },
+        {
+          "year": "2023",
+          "revenue": 1007.9645,
+          "profit": 177.0115,
+          "netWorth": 982.5309
+        },
+        {
+          "year": "2024",
+          "revenue": 1291.8929,
+          "profit": 251.605,
+          "netWorth": 1223.5151
+        },
+        {
+          "year": "2025",
+          "revenue": 1550.4551,
+          "profit": 315.2424,
+          "netWorth": 1516.4321
+        },
+        {
+          "year": "2026",
+          "revenue": 1641.4039,
+          "profit": 300.5764,
+          "netWorth": 1777.3495
+        }
+      ],
+      "quarters": [
+        {
+          "quarter": "Sep '25",
+          "revenue": 414.01,
+          "profit": 81.74
+        },
+        {
+          "quarter": "Dec '25",
+          "revenue": 420.33,
+          "profit": 62.82
+        },
+        {
+          "quarter": "Mar '26",
+          "revenue": 457.02,
+          "profit": 106.3
+        },
+        {
+          "quarter": "Jun '26",
+          "revenue": 392.95,
+          "profit": 62.82
+        },
+        {
+          "quarter": "Sep '26",
+          "revenue": 433.68,
+          "profit": 86.88
+        }
+      ],
+      "accounts": "consolidated",
+      "profile": {
+        "foundedYear": 1992,
+        "businessSummary": "As an innovative and purpose-driven software firm, Newgen develops solutions that integrate intelligent automation and contextual awareness, converting operations into interconnected and flexible ecosystems. Building on its vision of intelligent digital transformation, the company has embedded advanced AI technologies like Generative AI and Machine Learning into the NewgenONE platform. Designed with the future in mind, its platforms enable businesses to move more quickly and work more intelligently, whether used in cloud, on-premises, or hybrid settings. The company provides NewgenONE, a unified AI-enabled low-code platform for automating end-to-end processes and comprehensively managing content and communications for large-scale enterprises. Its purpose-built solutions, deployed across cloud, on-premises, or hybrid environments, streamline end-to-end processes and help future-proof organizations in key industries like banking, insurance and government. As a preferred partner for leading banks, insurance firms, and governments, Newgen serves around 500 active customers across 77 countries worldwide."
+      },
+      "growth": {
+        "revenueOneYear": 5,
+        "revenueThreeYear": 18,
+        "profitOneYear": 6,
+        "profitThreeYear": 19
+      },
+      "peers": [
+        {
+          "symbol": "TATAELXSI",
+          "name": "Tata Elxsi",
+          "marketCapCrore": 24504.33,
+          "pe": 36.57,
+          "pb": 8.41
+        },
+        {
+          "symbol": "TANLA",
+          "name": "Tanla Platforms",
+          "marketCapCrore": 8835.42,
+          "pe": 15.94,
+          "pb": 3.25
+        },
+        {
+          "symbol": "INTELLECT",
+          "name": "Intellect Design Arena",
+          "marketCapCrore": 8160.63,
+          "pe": 23.11,
+          "pb": 2.45
+        },
+        {
+          "symbol": "SONATSOFTW",
+          "name": "Sonata Software",
+          "marketCapCrore": 6434.35,
+          "pe": 14.01,
+          "pb": 3.21
+        },
+        {
+          "symbol": "MASTEK",
+          "name": "Mastek",
+          "marketCapCrore": 4653.95,
+          "pe": 10.92,
+          "pb": 1.46
+        },
+        {
+          "symbol": "63MOONS",
+          "name": "63 Moons Technologies",
+          "marketCapCrore": 4087.86,
+          "pe": null,
+          "pb": 1.17
+        },
+        {
+          "symbol": "AURIONPRO",
+          "name": "Aurionpro Solutions",
+          "marketCapCrore": 3760,
+          "pe": 18.75,
+          "pb": 2.06
+        }
+      ],
+      "news": [
+        {
+          "publishedAt": "2026-11-20T12:55:29",
+          "source": "BSE",
+          "title": "Newgen Software bagged a ₹17.5 crore purchase order from CreditAccess Grameen to provide Loan Origination Solutions. The three-year domestic contract covers licenses, implementation services, managed cloud hosting, and ongoing support services.",
+          "url": "https://www.bseindia.com/stockinfo/AnnPdfOpen.aspx?Pname=bab689f4-d9e3-4ee5-848e-4a4a1850a55e.pdf"
+        },
+        {
+          "publishedAt": "2026-11-13T13:42:35",
+          "source": "BSE",
+          "title": "Newgen Software officials will attend the Avendus Spark INDX Annual Investor Conference in Mumbai on November 18, 2026. The company's management will interact with multiple investors and analysts through one-to-one and group meetings.",
+          "url": "https://www.bseindia.com/stockinfo/AnnPdfOpen.aspx?Pname=4b51178d-5107-40d5-84b8-bd2a13363bb8.pdf"
+        },
+        {
+          "publishedAt": "2026-10-26T13:17:59",
+          "source": "ET NOW",
+          "title": "Newgen Software aims to bridge its H1 growth deficit to achieve full-year double-digit revenue guidance. CEO Tarun Nandwani highlighted strong H1 momentum, backed by a 15% growth in annuity revenue.",
+          "url": "https://x.com/ETNOWlive/status/2114625071558062315"
+        },
+        {
+          "publishedAt": "2026-10-23T17:24:25",
+          "source": "ScoutQuest",
+          "title": "Newgen targets double-digit FY27 revenue growth, driven by H2 license closures and expanding SaaS and AI capabilities. AI tools cut implementation times by 15-20%, though elevated DSO of 144 days remains a key concern.",
+          "url": "https://sqst.in/u0mMc"
+        },
+        {
+          "publishedAt": "2026-10-23T15:35:50",
+          "source": "ScoutQuest",
+          "title": "Newgen Software's CMD Diwakar Nigam remains indisposed and currently unable to discharge his duties regularly. The company confirmed business operations continue normally, with appropriate arrangements in place to ensure continuity.",
+          "url": "https://sqst.in/fZwEJ"
+        },
+        {
+          "publishedAt": "2026-10-23T14:51:33",
+          "source": "ScoutQuest",
+          "title": "Newgen Software booked 10 AI-based deals across banking, financial services, and government sectors in H1 FY27. The company is providing its Loan Management Solution to a leading life insurance firm in India.",
+          "url": "https://sqst.in/TexUi"
+        },
+        {
+          "publishedAt": "2026-10-23T13:57:24",
+          "source": "ScoutQuest",
+          "title": "Newgen Software reported a 38% rise in Q2 net profit to ₹87 crore, with revenue increasing 18.3% to ₹422.2 crore. EBIT rose to ₹100 crore, while margin improved to 23.6% compared to the previous quarter.",
+          "url": "https://sqst.in/shareMessage?msgId=901386314641468612"
+        },
+        {
+          "publishedAt": "2026-10-23T13:49:21",
+          "source": "Livesquawk",
+          "title": "Newgen Software's Q2 consolidated net profit rose to ₹869M from ₹628M QoQ. The reported net profit beat market estimates of ₹756M.",
+          "url": null
+        },
+        {
+          "publishedAt": "2026-10-19T15:39:06",
+          "source": "BSE",
+          "title": "Newgen Software Technologies will host its Q2FY27 results conference call on Friday, October 23, 2026, at 4:00 PM IST. Senior leadership, including the Vice-Chairman, CEO, and CFO, will represent the company during the group investor meeting.",
+          "url": "https://www.bseindia.com/stockinfo/AnnPdfOpen.aspx?Pname=a9a7ab15-519b-4122-b1ae-665255d6ec8e.pdf"
+        },
+        {
+          "publishedAt": "2026-10-16T13:12:08",
+          "source": "ET NOW",
+          "title": "Newgen Software secured an agreement worth £1.7 million with UK-based Arm. The contract involves deploying a document management system in the UK.",
+          "url": "https://x.com/ETNOWlive/status/2110999719686320198"
+        }
+      ],
+      "dividends": [
+        {
+          "exDate": "2026-07-17",
+          "amount": 6,
+          "kind": "Final"
+        },
+        {
+          "exDate": "2025-07-18",
+          "amount": 5,
+          "kind": "Final"
+        }
+      ],
+      "results": [
+        {
+          "date": "2026-10-23",
+          "title": "Quarterly Result"
+        },
+        {
+          "date": "2026-07-16",
+          "title": "Quarterly Result"
+        },
+        {
+          "date": "2026-04-30",
+          "title": "Quarterly & Annual Result"
+        },
+        {
+          "date": "2026-01-20",
+          "title": "Quarterly Result"
+        },
+        {
+          "date": "2025-10-28",
+          "title": "Quarterly Result"
+        },
+        {
+          "date": "2025-07-17",
+          "title": "Quarterly Result"
+        }
+      ],
+      "notes": [
+        {
+          "heading": "Price",
+          "text": "Last is +9.38% from the 52-week low and −50.39% from the 52-week high."
+        },
+        {
+          "heading": "Results",
+          "text": "In Sep '26, revenue is ₹434 crore and profit is ₹87 crore, a net margin of 20.0%. In Sep '25 those figures were ₹414 crore, ₹82 crore, and 19.7%. The latest full year, 2026, has revenue of ₹1,641 crore and profit of ₹301 crore. The year before, revenue was ₹1,550 crore and profit was ₹315 crore."
+        },
+        {
+          "heading": "Growth",
+          "text": "Trailing one-year revenue growth is 5.00%, three-year revenue CAGR is 18.00%, trailing one-year profit growth is 6.00%, three-year profit CAGR is 19.00%."
+        },
+        {
+          "heading": "Valuation",
+          "text": "P/E is 19.20 and the industry P/E is 20.17. Dividend yield is 1.38%. Debt to equity is 0.02. ROE is 18.78%."
+        },
+        {
+          "heading": "Shareholding",
+          "text": "From Sep '25 to Sep '26, foreign institutions went from 17.63% to 13.83% and mutual funds went from 3.88% to 2.51%."
+        },
+        {
+          "heading": "Peers",
+          "text": "Groww lists 7 peers. P/E on that list runs from 10.92 (Mastek) to 36.57 (Tata Elxsi). This company’s P/E is 19.20. The industry P/E is 20.17."
+        },
+        {
+          "heading": "Dividend",
+          "text": "The latest dividend on file is ₹6.00 a share (Final), ex date 17 Jul 2026."
+        },
+        {
+          "heading": "Calendar",
+          "text": "The latest results date on file is 23 Oct 2026, a quarterly result. 10 headlines are saved. The newest, from BSE on 20 Nov 2026, reads: Newgen Software bagged a ₹17.5 crore purchase order from CreditAccess Grameen to provide Loan Origination Solutions. The three-year domestic contract covers licenses, implementation services, managed cloud hosting, and ongoing support services."
+        }
+      ]
+    }
+  ],
+  "firstPrint": {
+    "date": "2026-12-09",
+    "last": 438.65
+  },
+  "highlight": "offwhite",
+  "comment": null,
+  "alerts": null,
+  "pe": {
+    "median": 20.95,
+    "high": 81.93,
+    "samples": 455,
+    "asOf": "2026-12-09"
+  },
+  "ratings": null
+}

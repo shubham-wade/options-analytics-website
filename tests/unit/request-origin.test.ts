@@ -20,6 +20,17 @@ describe("appUrl", () => {
     );
   });
 
+  it("uses WEB_ORIGIN when the API request is on its own port", () => {
+    const request = new Request("http://127.0.0.1:4000/api/kite/login");
+    expect(
+      appUrl(request, "/", {
+        NODE_ENV: "development",
+        KITE_REDIRECT_URL: "http://localhost:3000/api/kite/callback",
+        WEB_ORIGIN: "http://localhost:3000",
+      }).href,
+    ).toBe("http://localhost:3000/");
+  });
+
   it("stays on the local request during local development", () => {
     const request = new Request(local);
     expect(appUrl(request, "/", { NODE_ENV: "development", KITE_REDIRECT_URL: "http://localhost:3000/api/kite/callback" }).href).toBe(

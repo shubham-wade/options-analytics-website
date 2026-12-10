@@ -1,5 +1,7 @@
 node_modules
 .next
+.moon/cache
+.moon/docker
 out
 dist
 coverage

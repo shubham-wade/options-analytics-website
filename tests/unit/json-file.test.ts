@@ -38,6 +38,6 @@ describe("json documents", () => {
     expect(slash(stockFile("SUZLON"))).toMatch(/data\/stocks\/SUZLON\.json$/);
     expect(slash(paperBookFile())).toMatch(/data\/paper\/book\.json$/);
     expect(slash(reportFile("2026-11-27"))).toMatch(/data\/reports\/2026-11-27\.json$/);
-    expect(slash(flowBookFile())).toMatch(/lib\/flows\/fii-dii\.json$/);
+    expect(slash(flowBookFile())).toMatch(/packages\/domain\/flows\/fii-dii\.json$/);
   });
 });

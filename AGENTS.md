@@ -10,9 +10,9 @@ Leave secrets out of this file. Do not copy values from `.env.local`. Small copy
 
 ## What this is
 
-`nifty-risk-lab` is a local Next.js app for one person’s NIFTY options book. It logs into Zerodha with Kite Connect, prices scenarios with Black–Scholes–Merton, and keeps a post-market report plus FII/DII cash history. There is no database. A Zerodha login is sealed in the httpOnly `nrl_sid` cookie so another Amplify process can open it. The process also keeps a copy until it restarts.
+`nifty-risk-lab` is one repo with two services. `apps/web` is the Next.js frontend. `apps/api` is the Node API. Shared domain code lives in `packages/domain`. Moon runs the two services. The app logs into Zerodha with Kite Connect, prices scenarios with Black–Scholes–Merton, and keeps a post-market report plus FII/DII cash history. Saved documents live in MongoDB. A Zerodha login is sealed in the httpOnly `nrl_sid` cookie. The API process keeps a copy of that login until it restarts.
 
-Stack: Next.js 15, React 19, Tailwind 3 (`darkMode: ["class"]`), `kiteconnect` (kept external in `next.config.ts`), Recharts, Vitest. Times and trading dates are Asia/Kolkata.
+Stack: Next.js 15, React 19, Tailwind 3 (`darkMode: ["class"]`), a Node API on port 4000, `kiteconnect`, MongoDB, Recharts, Vitest, Moon. Times and trading dates are Asia/Kolkata.
 
 Commands, from the repo root, in PowerShell (do not chain with `&&`):
 
@@ -23,7 +23,7 @@ npm test
 npm run build
 ```
 
-The dev server is http://localhost:3000. Dev requests from an ngrok host are allowed in `next.config.ts` (`allowedDevOrigins`) so a tunnel to port 3000 can load the app. `npm test` mocks Kite. `npm run test:smoke` calls `getProfile` only when `KITE_SMOKE=1` plus a key and access token are present. Unit tests live in `tests/unit`.
+`npm run dev` is `moon run web:dev api:dev`. The site is http://localhost:3000. The API is http://127.0.0.1:4000. The browser keeps calling `/api` on port 3000, and `apps/web/app/api/[...path]/route.ts` proxies that to the API. Dev requests from an ngrok host are allowed in `apps/web/next.config.ts` (`allowedDevOrigins`). `npm test` mocks Kite and does not need MongoDB. `npm run db:import` copies the JSON files and the seeded P&L into MongoDB. It reads `MONGODB_URI` from the environment or `.env.local`, and otherwise uses `mongodb://127.0.0.1:27017/nifty-risk-lab`. `npm run test:smoke` calls `getProfile` only when `KITE_SMOKE=1` plus a key and access token are present. Unit tests live in `tests/unit`.
 
 ## Pages
 
@@ -32,7 +32,7 @@ The dev server is http://localhost:3000. Dev requests from an ngrok host are all
 | `/` | Zerodha book: positions, orders, scenarios, cumulative P&L, FII/DII chart |
 | `/manual` | Typed NIFTY book. Reads quotes. Does not place orders |
 | `/report` | Saved post-market session, newest first |
-| `/stocks` | Saved NSE stock files. One JSON file per symbol under `data/stocks`. A save on the same IST day replaces that day’s snapshot; a later day appends one. **Refresh** re-fetches every saved file, one after another. **Remove** on the file page drops that file after a confirm. Paper lots for the same symbol stay until they are paper-sold |
+| `/stocks` | Saved NSE stocks. One document per symbol in the `stocks` collection. A save on the same IST day replaces that day’s snapshot; a later day appends one. **Refresh** re-fetches every saved symbol, one after another. **Remove** on the file page drops that document after a confirm. Paper lots for the same symbol stay until they are paper-sold |
 | `/holdings` | Equity holdings on the selected Zerodha login. Price, P/E, and news rules highlight a row. Notes stay on this desk |
 | `/paper` | Hypothetical share buys. Not sent to Zerodha. Marks open lots and shows how far each researched price already is from its 52-week range |
 
@@ -52,14 +52,30 @@ Copy `.env.example` to `.env.local`. None of these names use a `NEXT_PUBLIC_` pr
 | `KITE_API_KEY_2` / `KITE_API_SECRET_2` | Kite app for User 2. A personal Kite app only signs in the Zerodha user who created it |
 | `KITE_REDIRECT_URL` | Same callback on both apps, normally `http://localhost:3000/api/kite/callback` |
 | `SESSION_SECRET` | Signs the `nrl_sid` cookie. One secret covers both users. If it is missing, the signature dies on restart |
+| `MONGODB_URI` | MongoDB connection string for the API. Locally this is `mongodb://127.0.0.1:27017/nifty-risk-lab`. The database name is the path; a URI with no path uses `nifty-risk-lab` |
+| `WEB_ORIGIN` | Browser origin the API uses for login redirects. Locally `http://localhost:3000` |
+| `API_URL` | Where the Next.js app proxies `/api`. Locally `http://127.0.0.1:4000` |
 
 Access tokens are not environment variables. The login callback seals them into the httpOnly `nrl_sid` cookie with `SESSION_SECRET`. Amplify can serve the next request from a different process, and that process opens the cookie.
 
-Amplify Hosting does not pass console environment variables into the Next.js server. `amplify.yml` copies `SESSION_SECRET` and the `KITE_*` names into `.env.production` before `npm run build`, and the build stops if `SESSION_SECRET` is missing. Set those names in the Amplify console for the branch. On that branch, `KITE_REDIRECT_URL` is the Amplify HTTPS origin plus `/api/kite/callback`, and the same URL is registered on each Kite app. `.env.local` is not deployed. The generated `.env.production` holds those values and stays out of git.
+Amplify Hosting serves the Next.js app only. `amplify.yml` copies `SESSION_SECRET`, the `KITE_*` names, `MONGODB_URI`, `API_URL`, and `WEB_ORIGIN` into `apps/web/.env.production` before `npm run build`, and the build stops if `SESSION_SECRET` is missing. The hosted site needs `API_URL` pointing at the separate API, or every `/api` call fails. The API process needs `MONGODB_URI`, the Kite names, `SESSION_SECRET`, and `WEB_ORIGIN`. The build still succeeds when `MONGODB_URI` or `API_URL` is absent. Set the Kite names in the Amplify console for the branch. On that branch, `KITE_REDIRECT_URL` is the Amplify HTTPS origin plus `/api/kite/callback`, and the same URL is registered on each Kite app. `.env.local` is not deployed. The generated `.env.production` holds those values and stays out of git. A free Atlas M0 cluster has no point-in-time backup.
 
 ## Saved documents
 
-Stocks, the paper book, post-market reports, and the FII/DII cash series are JSON files. `lib/storage/paths.ts` names those files. `lib/storage/json-file.ts` reads and writes them. Domain code does not call the filesystem for those documents. A later database replaces that store. Pages, pricing, P&L, and the report calculation stay. Zerodha sessions stay in the `nrl_sid` cookie until that backend exists. The process keeps a copy for the requests it handles. The manual book stays in `localStorage`.
+Stocks, reports, FII/DII cash, the paper book, holding notes, and P&L days are MongoDB documents. `packages/domain/storage/mongo.ts` opens the client and caches it on `globalThis` so a hot reload reuses it. A failed connect clears that promise so the next request tries again. `packages/domain/storage/documents.ts` is the only module that names the collections. Domain code does not call the filesystem for those documents. `packages/domain/storage/json-file.ts` and `packages/domain/storage/paths.ts` stay for tests and as a generic file helper. The JSON files under `data/` and `packages/domain/flows/fii-dii.json` stay in git as the backup. New writes go only to MongoDB. `npm run db:import` upserts those files and the seeded P&L, and a second run overwrites the database documents with the files and the seed. That is the restore path.
+
+Collections, database `nifty-risk-lab`:
+
+| Collection | Document |
+| --- | --- |
+| `stocks` | One file per symbol. `_id` is the symbol |
+| `reports` | One post-market session. `_id` is the date |
+| `flows` | One document, `_id` `book`, the whole cash series |
+| `paper` | One document, `_id` `book`. A missing document is an empty book |
+| `holding_notes` | One document, `_id` `notes`, the `{ symbols }` map. A missing document is empty |
+| `pnl_days` | One day. `_id` is the date. Daily total, the NW0560 and SG3752 split when present, and the capital adjustment and its note |
+
+A missing cash book throws and tells the caller to run the import. A missing report is null. A missing stock list is empty. Zerodha sessions stay in the `nrl_sid` cookie. The manual book stays in `localStorage`. NSE holidays and pricing stay in code.
 
 ## Two Zerodha logins
 
@@ -99,7 +115,7 @@ Contracts, the optional scenario spot, the scenario controls, and exited contrac
 
 ## FII / DII cash
 
-Saved in `lib/flows/fii-dii.json`. Values are provisional combined NSE+BSE+MSEI nets in ₹ crore, from `https://www.nseindia.com/api/fiidiiTradeReact`. That feed returns only the latest session, so a missed day cannot be backfilled. Do not switch the saved series to the NSE-only feed `fiidiiTradeNse`. `mergeFlowFetch` adds the fetched date and leaves older dates in place. Blank days are omitted from the 5, 10, 20, and 40 session sums. They are not treated as zero.
+Saved in the `flows` collection. `packages/domain/flows/fii-dii.json` is the import backup. Values are provisional combined NSE+BSE+MSEI nets in ₹ crore, from `https://www.nseindia.com/api/fiidiiTradeReact`. That feed returns only the latest session, so a missed day cannot be backfilled. Do not switch the saved series to the NSE-only feed `fiidiiTradeNse`. `mergeFlowFetch` adds the fetched date and leaves older dates in place. Blank days are omitted from the 5, 10, 20, and 40 session sums. They are not treated as zero.
 
 The cash session is expected from 17:30 IST (`expectedFlowDate`). Automatic fetches run when that date is missing and the last attempt is at least 10 minutes old. **Refresh cash**, on the report in section “2. What did institutions do?” and only for the latest session, calls the report with `refresh=1`, which forces a fetch. The chart on the dashboard has no cash-refresh button. Bars are FII `#38bdf8` and DII `#f59e0b`, with square corners. The frame opens on the last 90 calendar days ending at the newest saved session and can scroll from July through 31 March.
 
@@ -107,7 +123,7 @@ A report saved before the cash print arrived is filled from this file on the nex
 
 ## Post-market report
 
-Files are `data/reports/YYYY-MM-DD.json`. The default date is the latest session whose close should already be out, which is today only after 16:00 IST. Muhurat trading on 8 Nov 2026 is a report session even though it is a Sunday. It is not a cash FII/DII day. Live NSE capture is allowed for that latest date before 09:15, after 16:00, and all day on weekends and holidays. Between 09:15 and 16:00 the saved report is kept. If it has contributors and capture is not live, it stays cached so an intraday board does not replace the close. Missing cash is the exception: it is copied in from the cash file.
+Each session is one document in `reports`. `data/reports/YYYY-MM-DD.json` is the import backup. The default date is the latest session whose close should already be out, which is today only after 16:00 IST. Muhurat trading on 8 Nov 2026 is a report session even though it is a Sunday. It is not a cash FII/DII day. Live NSE capture is allowed for that latest date before 09:15, after 16:00, and all day on weekends and holidays. Between 09:15 and 16:00 the saved report is kept. If it has contributors and capture is not live, it stays cached so an intraday board does not replace the close. Missing cash is the exception: it is copied in from the cash book.
 
 Settled reports are not rebuilt. A report that is still incomplete is retried after 15 minutes. Up to five missed trading days are backfilled when the report page or `/api/report/sync` runs. The page itself reloads the latest session every 30 minutes while it is open.
 
@@ -117,13 +133,13 @@ The report is read aloud from `lib/report/narrate.ts`. The chosen voice is `loca
 
 ## Cumulative P&L
 
-The chart is “P&L since 1 Apr”, in ₹ lakhs, plotted on weekdays from 1 Oct 2026 through 31 Mar 2027. Muhurat trading on 8 Nov 2026 is plotted with those weekdays. Points come only from `SEEDED_DAILY_PNL` in `lib/pnl/daily.ts`. Negative numbers are losses. Losses draw in red and gains in green. From 23 Nov 2026 the same chart also draws NW0560 in sky and SG3752 in amber. Those points are `SEEDED_ACCOUNT_PNL`. On each of those days the two figures sum to that day’s combined total. Earlier days have only the red line. Add a later split by editing `SEEDED_ACCOUNT_PNL` on the same day as `SEEDED_DAILY_PNL`. Capital still follows the combined total. A separate capital chart sits directly under it. That line is +75.65 lakh on 2 Nov, and every other day moves by the change in P&L since 2 Nov. It is white in the dark theme. Money taken out or put in is `CAPITAL_ADJUSTMENTS` in `lib/pnl/daily.ts`: a negative number is removed, it applies from that date onward, and later P&L changes still move the new total. On 9 Nov 2026, 0.50 lakh was taken out for personal use. On 8 Dec 2026, 1.43 lakh was taken out for gold fall and expenses, which sets that day's capital at 72.75 lakh (₹72,75,000). The reason is `CAPITAL_ADJUSTMENT_NOTES` and is written on that day's capital mark. A day with an adjustment is marked on the capital line. There is no on-screen way to add or revert a point, and browser copies under `nrl-daily-pnl`, `nrl-cumulative-pnl`, and `nrl-cumulative-pnl-lakh` are removed on load. Add a new day by editing `SEEDED_DAILY_PNL`.
+The chart is “P&L since 1 Apr”, in ₹ lakhs, plotted on weekdays from 1 Oct 2026 through 31 Mar 2027. Muhurat trading on 8 Nov 2026 is plotted with those weekdays. The page loads `GET /api/pnl`, which reads `pnl_days`. Negative numbers are losses. Losses draw in red and gains in green. The P&L axis fits the plotted values, with 2 lakh of room above the highest and below the lowest, the same way the capital axis does. From 1 Oct 2026 the same chart also draws NW0560 in sky and SG3752 in amber. On each of those days the two figures sum to that day’s combined total. Capital still follows the combined total. A separate capital chart sits directly under it. That line is +75.65 lakh on 2 Nov, and every other day moves by the change in P&L since 2 Nov. It is white in the dark theme. A capital adjustment is stored on that day’s document: a negative number is removed, it applies from that date onward, and later P&L changes still move the new total. On 9 Nov 2026, 0.50 lakh was taken out for personal use. On 8 Dec 2026, 1.43 lakh was taken out for gold fall and expenses, which sets that day's capital at 72.75 lakh (₹72,75,000). The note on that document is written on that day's capital mark. A day with an adjustment is marked on the capital line. There is no on-screen way to add or revert a point, and browser copies under `nrl-daily-pnl`, `nrl-cumulative-pnl`, and `nrl-cumulative-pnl-lakh` are removed on load. `SEEDED_DAILY_PNL`, `SEEDED_ACCOUNT_PNL`, `CAPITAL_ADJUSTMENTS`, and `CAPITAL_ADJUSTMENT_NOTES` in `lib/pnl/daily.ts` are the import source and the unit-test fixture. Add a day by inserting it in `pnl_days`. The next `npm run db:import` overwrites those days from the seed, so keep the seed in step when the import should remain the restore path. The capital line is still calculated in `signedProgressSeries`.
 
 `NSE_HOLIDAYS` is the published weekday list for 2026 plus Republic Day 2027. Add a later 2027 holiday only after NSE publishes it.
 
 ## Stock files
 
-`/stocks` stores one JSON file per NSE symbol in `data/stocks`. Suzlon is `SUZLON`. Campus Activewear is `CAMPUS`. A save or **Refresh** replaces the snapshot on that file. Older daily readings are dropped so frequent refreshes do not grow the file. The first saved last price stays on the file as `firstPrint` for the paper range lines. Highlight, comment, alerts, listed-history P/E, and the owner’s qualitative ratings stay across those replaces. **Refresh** on the list re-fetches every saved file, one after another, and shows progress. **Remove** on the file page deletes that JSON file after a confirm. List cards do not have a remove button. Paper lots for the same symbol stay until they are paper-sold. List cards are numbered from 1 in the bottom-right, and ordered green, lime, amber, orange, off-white, then red. Off-white is the default, so a card with no stored highlight sorts with off-white. Red stays last for a later rejected mark. Each card also shows how far last is from the 52-week high, current, median, and all-time high P/E, and the combined rating out of 10. Groww does not send an all-time high price, so the fall uses the 52-week print. Current P/E is Groww’s TTM print. Median and all-time high P/E are trailing P/E across listed history: quarterly EPS from TickerTape and weekly closes from Yahoo, stored on the file at save. They are not a buy or sell call. Same colour stays alphabetical. After a highlight click the colour changes at once, but the list waits 5 seconds after the last click before it re-sorts, so a few clicks can cycle the colour first. One small pulsing highlight dot sits at the top-right of the name-and-price block. The highlight dot starts off-white. Each click cycles green, lime, amber, orange, red, then back to off-white. The colour stays on the dot. The colour is stored on the file and kept across snapshot saves. It is not a buy or sell call. A comment box on the file page stores owner notes on that JSON file and keeps them across snapshot saves.
+`/stocks` stores one document per NSE symbol in `stocks`. The JSON files under `data/stocks` are the import backup. Suzlon is `SUZLON`. Campus Activewear is `CAMPUS`. A save or **Refresh** replaces the snapshot on that file. Older daily readings are dropped so frequent refreshes do not grow the file. The first saved last price stays on the file as `firstPrint` for the paper range lines. Highlight, comment, alerts, listed-history P/E, and the owner’s qualitative ratings stay across those replaces. **Refresh** on the list re-fetches every saved file, one after another, and shows progress. **Remove** on the file page deletes that document after a confirm. List cards do not have a remove button. Paper lots for the same symbol stay until they are paper-sold. List cards are numbered from 1 in the bottom-right, and ordered green, lime, amber, orange, off-white, then red. Off-white is the default, so a card with no stored highlight sorts with off-white. Red stays last for a later rejected mark. Each card also shows how far last is from the 52-week high, current, median, and all-time high P/E, and the combined rating out of 10. Groww does not send an all-time high price, so the fall uses the 52-week print. Current P/E is Groww’s TTM print. Median and all-time high P/E are trailing P/E across listed history: quarterly EPS from TickerTape and weekly closes from Yahoo, stored on the file at save. They are not a buy or sell call. Same colour stays alphabetical. After a highlight click the colour changes at once, but the list waits 5 seconds after the last click before it re-sorts, so a few clicks can cycle the colour first. One small pulsing highlight dot sits at the top-right of the name-and-price block. The highlight dot starts off-white. Each click cycles green, lime, amber, orange, red, then back to off-white. The colour stays on the dot. The colour is stored on the file and kept across snapshot saves. It is not a buy or sell call. A comment box on the file page stores owner notes on that JSON file and keeps them across snapshot saves.
 
 The live print (last, change, OHLC, volume, 52-week range) comes from Groww’s NSE cash endpoint. The day average is Kite’s average traded price when a market login is present, and otherwise the volume-weighted price of that day’s minute bars. If a Zerodha market login is present, that save uses the Kite quote for the last price instead and still keeps Groww’s 52-week range. Market cap, current P/E, ROE, debt, shareholding, and revenue, profit, and net worth come from Groww’s company JSON. Median and all-time high P/E are not in that JSON; a save looks up TickerTape’s SID, reads quarterly EPS, and builds trailing P/E against Yahoo weekly closes. Results use the series with the newest year. Consolidated wins a tie. Campus Activewear is `CAMPUS`; Groww’s consolidated series for that name stops at 2022, so the file uses standalone. The card title says which one was saved. Net margin on the page is profit divided by revenue. The same save keeps the company description, trailing one-year growth and three-year CAGR when Groww sends them, and Groww’s peer list. Headlines, dividend ex-dates, and results dates come from the Groww stock page’s embedded data. Each headline keeps Groww’s article URL when that field is present, and the title is a link. `notes` on the snapshot is a reading of those figures for this page and for a later agent. It is not a buy or sell call. The file keeps every published shareholding quarter. The page states how each group moved from the quarter before, and from the earliest quarter on the file, including a peak or trough when that is not the first or last reading. Each saved file also has a rating checklist in `lib/stocks/rating.ts`. Quantitative points are scored on read from the saved figures: sales growth and its yearly consistency, net profit and its yearly consistency, the net-margin trend, ROE and its yearly consistency, net worth, debt to equity, shareholding, dividend yield, P/E against the stock’s own median and the industry, price to book against ROE, PEG, and the latest quarter against the same quarter a year earlier. Interest cover, operating margin, fixed assets, cash from operations, and promoter pledge stay blank because those lines are not on the file. Market cap is shown as large, mid, small, or micro and is left out of the average. Below ₹1,000 crore is marked small and risky. Shareholding states promoter, FII, and DII movement. DII is mutual funds plus insurance. A falling public holding adds to that score. Operating margin, fixed assets, and cash from operations stay blank because those lines are not in the saved statements. A missing figure is left out of the average. It is not scored as zero. Business, management, and the recent concall stay blank until the owner sets a score from 0 to 10 and a note. Those three are kept across snapshot saves. The combined score is the average of the points that have a number, shown out of 10 with five stars. Each point shows the standard and why that score was given. The list card shows the combined score. This checklist is not a buy or sell call. Kite’s quote does not include P/E, results, or shareholding. NSE `quote-equity` is blocked from this machine, so do not switch the file to it unless a fetch from here actually returns JSON. Each listed symbol links to `https://www.screener.in/company/{SYMBOL}/`. Do not scrape Screener for this page.
 
@@ -131,11 +147,11 @@ The live print (last, change, OHLC, volume, 52-week range) comes from Groww’s 
 
 `/holdings` lists equity holdings from Kite `getHoldings` on the selected Zerodha login, the same login that loads positions. NSE is kept when the same symbol is also on BSE. A flat quantity is left out. Quantity, average, last, day change, and P&L are the figures Kite sends on that holdings call. **Refresh** fetches the book again.
 
-A price rule stores that last price at the moment it is set and highlights the row when a later holdings print is that far below or above it. A P/E rule uses the P/E on the saved stock file, when that symbol has one, and highlights when it is at or beyond the level. A news rule uses that same saved file: a headline that was not on it when the rule was set, or a results date or dividend ex-date inside the next 14 days. Notes and rules are stored in `data/holdings/notes.json`, keyed by symbol, and stay when the holding is sold. They are not the comment on the stock file. Eight alerts is the limit on one stock. Nothing on this page is a buy or sell call.
+A price rule stores the last price already on the row and highlights the row when a later holdings print is that far below or above it. Setting or removing a rule writes the `holding_notes` document and does not call Zerodha. **Refresh** is the call that loads the book again. A P/E rule uses the P/E on the saved stock file, when that symbol has one, and highlights when it is at or beyond the level. A news rule uses that same saved file: a headline that was not on it when the rule was set, or a results date or dividend ex-date inside the next 14 days. Notes and rules stay in that document, keyed by symbol, and stay when the holding is sold. They are not the comment on the stock file. Eight alerts is the limit on one stock. Nothing on this page is a buy or sell call.
 
 ## Paper book
 
-`/paper` records hypothetical share buys in `data/paper/book.json`. The file is created on the first buy. Nothing on this page is sent to Zerodha. A buy stores the symbol, share count, and entry. A blank price uses the Groww NSE last print. **Paper sell** closes the whole lot at that live print and keeps the realised result. Open lots are marked to the same print, and fall back to the latest saved stock file if the print fails.
+`/paper` records hypothetical share buys in the `paper` collection. The document is created on the first buy. `data/paper/book.json` is the import backup when that file exists. Nothing on this page is sent to Zerodha. A buy stores the symbol, share count, and entry. A blank price uses the Groww NSE last print. **Paper sell** closes the whole lot at that live print and keeps the realised result. Open lots are marked to the same print, and fall back to the latest saved stock file if the print fails.
 
 Each researched symbol, and each open lot, shows how far the last price is from its 52-week low, from its 52-week high, and from the first saved reading. When the last price is within 5% of the 52-week high, the page says it is close to that high. When it is at least 25% above the 52-week low and not close to the high, the page says it is already well above the low. Those lines are not a buy or sell call. Paper P&L ignores brokerage and taxes.
 
@@ -154,7 +170,7 @@ Default moves are −500, −200, −100, 0, +100, +200, +500 index points. The 
 | `POST /api/kite/logout` | Invalidate the selected token |
 | `GET /api/kite/positions` | Selected book, shared quotes |
 | `GET /api/holdings` | Selected login’s equity holdings, with notes, alerts, and which rules are firing |
-| `PATCH /api/holdings/[symbol]` | Note or alert on a symbol that is in those holdings. Body `{ "comment": "…" }` and/or `{ "alerts": { "add": { "kind": "drop", "percent": 10 } } }` or `{ "alerts": { "remove": "<id>" } }`. Alert kinds are `drop`, `rise`, `pe-below`, `pe-above`, and `news` |
+| `PATCH /api/holdings/[symbol]` | Save a note or alert. Does not call Zerodha. Body `{ "comment": "…" }` and/or `{ "alerts": { "add": { "kind": "drop", "percent": 10 } }, "anchorPrice": 123.45 }` or `{ "alerts": { "remove": "<id>" } }`. `anchorPrice` is the last already shown on the row. Alert kinds are `drop`, `rise`, `pe-below`, `pe-above`, and `news` |
 | `GET` and `POST /api/kite/orders` | List, place, modify, cancel |
 | `POST /api/kite/scenario` | Price the current book |
 | `POST /api/kite/lookup` | Manual spot, VIX, future, and contract quotes |
@@ -164,6 +180,7 @@ Default moves are −500, −200, −100, 0, +100, +200, +500 index points. The 
 | `GET /api/report` | Saved or rebuilt session. `refresh=1` skips the cache |
 | `GET /api/report/sync` | Backfill due sessions without returning the body |
 | `GET /api/market-brief` | Slim strip from the latest saved report |
+| `GET /api/pnl` | Daily P&L, account split, and capital adjustments for the chart |
 | `GET /api/stocks` | List saved stock files |
 | `POST /api/stocks` | Save a symbol. Body `{ "symbol": "SUZLON" }` |
 | `GET /api/stocks/[symbol]` | One saved file plus the comparison with the previous day |
@@ -175,29 +192,30 @@ Default moves are −500, −200, −100, 0, +100, +200, +500 index points. The 
 
 ## Pricing
 
-European Black–Scholes–Merton. Forward is spot × exp((rate − dividend yield) × time). Defaults are 6.5% and 0% dividend yield, both editable. Day count is ACT/365. Theta is per calendar day. Vega is per one volatility point. A 3-point IV shift turns 20% into 23%. Expired contracts in a scenario settle at the scenario spot. Greeks are calculated here. Kite does not send them. Money format uses the Unicode minus in `lib/format.ts`.
+European Black–Scholes–Merton. Forward is spot × exp((rate − dividend yield) × time). Defaults are 6.5% and 0% dividend yield, both editable. Day count is ACT/365. Theta is per calendar day. Vega is per one volatility point. A 3-point IV shift turns 20% into 23%. Expired contracts in a scenario settle at the scenario spot. Greeks are calculated here. Kite does not send them. Money format uses the Unicode minus in `packages/domain/format.ts`.
 
 ## Where to look
 
 | Area | Path |
 | --- | --- |
-| Kite config and the two app keys | `lib/config.ts` |
-| Desk, cookie, User 1 / User 2 | `lib/session/store.ts` |
-| Header on a narrow screen | `components/dashboard/lab-header.tsx`, `components/dashboard/header-actions.tsx` |
-| Saved JSON documents | `lib/storage/json-file.ts`, `lib/storage/paths.ts` |
-| Kite HTTP errors and quote fallback | `lib/kite/guard.ts` |
-| Positions, shared quotes | `lib/kite/portfolio.ts`, `lib/kite/guard.ts` |
-| Manual quotes | `lib/kite/lookup.ts`, `components/manual/manual-lab.tsx` |
-| Orders | `lib/kite/order-actions.ts`, `lib/kite/order-pnl.ts`, `app/api/kite/orders/route.ts` |
-| Cash file and NSE fetch | `lib/flows/fii-dii.json`, `lib/flows/book.ts`, `lib/flows/fii-dii.ts` |
-| Report build and cash fill | `lib/report/load.ts`, `lib/report/parse.ts`, `components/report/market-report.tsx` |
-| Seeded P&L and holidays | `lib/pnl/daily.ts`, `components/dashboard/daily-pnl.tsx` |
-| Stock files | `data/stocks`, `lib/stocks/book.ts`, `lib/stocks/pe.ts`, `lib/stocks/reading.ts`, `lib/stocks/rating.ts`, `app/api/stocks`, `components/stocks` |
-| Holdings alerts and notes | `data/holdings/notes.json`, `lib/kite/equity-holdings.ts`, `lib/holdings`, `app/holdings`, `app/api/holdings`, `components/holdings/holdings-desk.tsx` |
-| Paper book | `data/paper/book.json`, `lib/paper`, `app/api/paper`, `components/paper/paper-desk.tsx` |
-| IST helpers | `lib/time.ts` |
-| Day and trade P&L | `lib/pricing/pnl.ts` |
-| Bullish / bearish mix | `lib/risk/direction.ts` |
-| Spoken report | `lib/report/narrate.ts`, `lib/report/speak.ts` |
+| Kite config and the two app keys | `packages/domain/config.ts` |
+| Desk, cookie, User 1 / User 2 | `packages/domain/session/store.ts` |
+| Header on a narrow screen | `apps/web/components/dashboard/lab-header.tsx`, `apps/web/components/dashboard/header-actions.tsx` |
+| MongoDB documents | `packages/domain/storage/mongo.ts`, `packages/domain/storage/documents.ts`, `scripts/import-mongo.ts` |
+| Frontend and API | `apps/web`, `apps/api`, `.moon/workspace.yml` |
+| Kite HTTP errors and quote fallback | `packages/domain/kite/guard.ts` |
+| Positions, shared quotes | `packages/domain/kite/portfolio.ts`, `packages/domain/kite/guard.ts` |
+| Manual quotes | `packages/domain/kite/lookup.ts`, `apps/web/components/manual/manual-lab.tsx` |
+| Orders | `packages/domain/kite/order-actions.ts`, `packages/domain/kite/order-pnl.ts`, `apps/api/src/routes/kite/orders/route.ts` |
+| Cash book and NSE fetch | `packages/domain/flows/book.ts`, `packages/domain/flows/fii-dii.ts` |
+| Report build and cash fill | `packages/domain/report/load.ts`, `packages/domain/report/parse.ts`, `apps/web/components/report/market-report.tsx` |
+| P&L chart and holidays | `packages/domain/pnl/daily.ts`, `apps/api/src/routes/pnl/route.ts`, `apps/web/components/dashboard/daily-pnl.tsx` |
+| Stock files | `packages/domain/stocks/book.ts`, `packages/domain/stocks/pe.ts`, `packages/domain/stocks/reading.ts`, `packages/domain/stocks/rating.ts`, `apps/api/src/routes/stocks`, `apps/web/components/stocks` |
+| Holdings alerts and notes | `packages/domain/kite/equity-holdings.ts`, `packages/domain/holdings`, `apps/web/app/holdings`, `apps/api/src/routes/holdings`, `apps/web/components/holdings/holdings-desk.tsx` |
+| Paper book | `packages/domain/paper`, `apps/api/src/routes/paper`, `apps/web/components/paper/paper-desk.tsx` |
+| IST helpers | `packages/domain/time.ts` |
+| Day and trade P&L | `packages/domain/pricing/pnl.ts` |
+| Bullish / bearish mix | `packages/domain/risk/direction.ts` |
+| Spoken report | `packages/domain/report/narrate.ts`, `packages/domain/report/speak.ts` |
 
 `README.md` is the install guide. Where it still says the app never calls order APIs, this file is the one to follow: the dashboard can place, modify, and cancel NIFTY option orders after confirmation.

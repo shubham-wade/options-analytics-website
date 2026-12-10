@@ -1,0 +1,19 @@
+{
+  "name": "@nrl/api",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "node --conditions=react-server --import tsx --watch src/server.ts",
+    "start": "node --conditions=react-server --import tsx src/server.ts"
+  },
+  "dependencies": {
+    "@nrl/domain": "*",
+    "next": "^15.5.4"
+  },
+  "devDependencies": {
+    "@types/node": "^20.19.19",
+    "tsx": "^4.20.5",
+    "typescript": "^5.9.2"
+  }
+}

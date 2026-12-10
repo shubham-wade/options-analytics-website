@@ -1,6 +1,6 @@
 # NIFTY Risk Lab
 
-Read-only NIFTY options analytics for your own Zerodha account. The app logs in with Kite Connect, loads net positions and quotes on the server, and prices scenario P&L with a Black–Scholes–Merton engine. It does not place, modify or cancel orders, and it does not use a database.
+NIFTY options analytics for your own Zerodha account. The site is a Next.js app in `apps/web`. The API is a separate Node service in `apps/api`. Moon runs both from this repo. Saved documents live in MongoDB.
 
 ## 1. Create a Kite Connect app
 
@@ -34,6 +34,9 @@ Fill in:
 | `KITE_API_SECRET_2` | Server-only secret for that second app |
 | `KITE_REDIRECT_URL` | Registered callback on both apps, normally `http://localhost:3000/api/kite/callback` |
 | `SESSION_SECRET` | Signs the HTTP-only session id cookie |
+| `MONGODB_URI` | MongoDB. Locally `mongodb://127.0.0.1:27017/nifty-risk-lab` |
+| `WEB_ORIGIN` | Browser origin. Locally `http://localhost:3000` |
+| `API_URL` | API the site proxies to. Locally `http://127.0.0.1:4000` |
 
 `.env.local` is listed in `.gitignore`. Do not prefix these names with `NEXT_PUBLIC_`.
 
@@ -44,7 +47,7 @@ npm install
 npm run dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000).
+Open [http://localhost:3000](http://localhost:3000). The API listens on [http://127.0.0.1:4000](http://127.0.0.1:4000). The page calls `/api` on port 3000, and the Next.js app proxies those requests to the API.
 
 ## 5. Connect and refresh
 

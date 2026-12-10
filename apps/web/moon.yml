@@ -1,0 +1,13 @@
+$schema: https://moonrepo.dev/schemas/project.json
+
+tasks:
+  dev:
+    command: npm run dev
+    preset: server
+  build:
+    command: npm run build
+  start:
+    command: npm run start
+    preset: server
+    deps:
+      - ~:build

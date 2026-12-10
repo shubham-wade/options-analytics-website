@@ -1,4 +1,9 @@
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
+
+vi.mock("@/lib/storage/documents", () => ({
+  removeStockDoc: async () => false,
+}));
+
 import { removeStock } from "@/lib/stocks/book";
 import { averageFromMinuteBars, compareSnapshots, firstPrintOf, holdingMoves, holdingSpan, nextHighlight, parseComment, parseCompanyExtras, parseFundamentals, parseGrowwPage, parseHighlight, parseHolding, parseHoldings, parseLivePrice, parseStatements, peStats, percentFromHigh, publishedStatements, screenerUrl, sortByHighlight, STOCK_COMMENT_MAX, toStockSummary } from "@/lib/stocks/parse";
 import { peValues, quarterlyEps, summarisePe, tickerTapeSid, trailingEps, weeklyCloses } from "@/lib/stocks/pe";

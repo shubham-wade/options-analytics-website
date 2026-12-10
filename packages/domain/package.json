@@ -1,0 +1,10 @@
+{
+  "name": "@nrl/domain",
+  "version": "1.0.0",
+  "private": true,
+  "dependencies": {
+    "kiteconnect": "^5.3.0",
+    "mongodb": "^6.22.0",
+    "server-only": "^0.0.1"
+  }
+}
