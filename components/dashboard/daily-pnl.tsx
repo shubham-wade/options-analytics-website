@@ -5,7 +5,7 @@ import { CartesianGrid, Line, LineChart, ReferenceLine, ResponsiveContainer, Too
 import { useChartColors } from "@/components/dashboard/charts";
 import { Section } from "@/components/dashboard/section";
 import { formatLakh } from "@/lib/format";
-import { CAPITAL_BASE_LAKH, NSE_HOLIDAYS, buildDailySeries, progressSummary, signedProgressSeries, type SignedPnlPoint } from "@/lib/pnl/daily";
+import { CAPITAL_BASE_LAKH, NSE_HOLIDAYS, SEASON_START, buildDailySeries, movedSince, progressSummary, signedProgressSeries, type SignedPnlPoint } from "@/lib/pnl/daily";
 
 const ACCOUNT_STROKE = { NW0560: "#38bdf8", SG3752: "#f59e0b" } as const;
 
@@ -43,9 +43,9 @@ const ADJUSTMENT_MARK = "#f59e0b";
 
 function CapitalDot({ cx, cy, payload, fill }: { cx?: number; cy?: number; payload?: SignedPnlPoint; fill: string }) {
   if (cx == null || cy == null || payload?.capital == null || payload.crossing) return <g />;
-  if (payload.adjustment == null) return <circle cx={cx} cy={cy} r={2.5} fill={fill} />;
-  const label = formatLakh(payload.adjustment);
-  const note = payload.adjustmentNote;
+  if (payload.adjustment == null && payload.salary == null) return <circle cx={cx} cy={cy} r={2.5} fill={fill} />;
+  const label = formatLakh(payload.adjustment ?? payload.salary);
+  const note = [payload.adjustmentNote, payload.salary != null ? "Salary" : null].filter(Boolean).join(" · ");
   return (
     <g>
       <circle cx={cx} cy={cy} r={8} fill="none" stroke={ADJUSTMENT_MARK} strokeWidth={2} />
@@ -59,6 +59,23 @@ function CapitalDot({ cx, cy, payload, fill }: { cx?: number; cy?: number; paylo
         {label}
       </text>
     </g>
+  );
+}
+
+function ChangeChip({ label, change }: { label: string; change: number | null }) {
+  if (change == null) return null;
+  const tone =
+    change > 0
+      ? "bg-emerald-500/15 text-emerald-800 dark:text-emerald-200"
+      : change < 0
+        ? "bg-rose-500/15 text-rose-800 dark:text-rose-200"
+        : "bg-muted text-muted-foreground";
+  return (
+    <span className={`inline-flex items-baseline gap-1.5 rounded-md px-2.5 py-1 text-sm font-medium ${tone}`}>
+      <span className="text-[11px] font-normal uppercase tracking-wide opacity-80">Since 1 Oct</span>
+      <span>{label}</span>
+      <span>{formatLakh(change)}</span>
+    </span>
   );
 }
 
@@ -116,7 +133,14 @@ export function DailyPnlChart() {
   const summary = progressSummary(points);
   const latestSplit = Object.keys(book?.accounts ?? {}).sort().at(-1);
   const latestAccounts = latestSplit ? book?.accounts[latestSplit] : null;
+  const openingAccounts = book?.accounts[SEASON_START] ?? null;
+  const accountChange = {
+    NW0560: movedSince(latestAccounts?.NW0560, openingAccounts?.NW0560),
+    SG3752: movedSince(latestAccounts?.SG3752, openingAccounts?.SG3752),
+  };
+  const openingCapital = signed.find((point) => point.date === SEASON_START && !point.crossing)?.capital ?? null;
   const latestCapital = [...signed].reverse().find((point) => point.capital != null)?.capital ?? null;
+  const capitalChange = movedSince(latestCapital, openingCapital);
   const monthTicks = points
     .filter((point, index) => index === 0 || point.date.slice(0, 7) !== points[index - 1]?.date.slice(0, 7))
     .map((point) => point.date);
@@ -140,6 +164,11 @@ export function DailyPnlChart() {
           </>
         }
       >
+        <div className="mb-3 flex flex-wrap gap-2">
+          <ChangeChip label="Combined" change={summary.change} />
+          <ChangeChip label="NW0560" change={accountChange.NW0560} />
+          <ChangeChip label="SG3752" change={accountChange.SG3752} />
+        </div>
         {latestAccounts ? (
           <p className="mb-2 flex flex-wrap gap-x-4 gap-y-1 text-xs">
             <span className="text-sky-700 dark:text-sky-300">NW0560 {formatLakh(latestAccounts.NW0560)}</span>
@@ -213,9 +242,7 @@ export function DailyPnlChart() {
           </ResponsiveContainer>
         </div>
         <p className="mt-3 text-xs text-muted-foreground">
-          Each point is the total P&L from 1 April, in ₹ lakhs, not that day’s result. The sky line is NW0560 and the amber line is SG3752. The red line is their sum.
-          {summary.change == null ? "" : ` Since 1 Oct it has moved ${formatLakh(summary.change)}.`}{" "}
-          Weekdays from 1 Oct through 31 Mar. {summary.count} days filled. NSE holidays already removed:{" "}
+          Each point is the total P&L from 1 April, in ₹ lakhs, not that day’s result. The sky line is NW0560 and the amber line is SG3752. The red line is their sum. Weekdays from 1 Oct through 31 Mar. {summary.count} days filled. NSE holidays already removed:{" "}
           {Object.entries(NSE_HOLIDAYS)
             .map(([day, name]) => `${monthLabel(day)} ${name}`)
             .join(", ")}
@@ -224,6 +251,9 @@ export function DailyPnlChart() {
       </Section>
 
       <Section title={<>Capital{latestCapital == null ? "" : ` · ${formatLakh(latestCapital)}`}</>}>
+        <div className="mb-3 flex flex-wrap gap-2">
+          <ChangeChip label="Capital" change={capitalChange} />
+        </div>
         <div className="h-72 w-full" role="img" aria-label="Capital in lakhs, plotted from 1 October to 31 March">
           <ResponsiveContainer width="100%" height="100%">
             <LineChart data={capitalPoints} margin={{ top: 36, right: 8, left: 0, bottom: 0 }}>
@@ -258,6 +288,7 @@ export function DailyPnlChart() {
                       <div style={{ color: colors.capital }}>{formatLakh(point.capital)}</div>
                       {point.adjustment != null ? <div>Adjusted {formatLakh(point.adjustment)}</div> : null}
                       {point.adjustmentNote ? <div>{point.adjustmentNote}</div> : null}
+                      {point.salary != null ? <div>Salary {formatLakh(point.salary)}</div> : null}
                     </div>
                   );
                 }}
@@ -277,13 +308,21 @@ export function DailyPnlChart() {
           </ResponsiveContainer>
         </div>
         <p className="mt-3 text-xs text-muted-foreground">
-          Capital is {formatLakh(CAPITAL_BASE_LAKH)} on 2 Nov. Every other day moves by the P&L change since 2 Nov. An amount added or removed on a day stays in the total, and the next P&L change still moves that total. That day is marked on the line.
+          The base is {formatLakh(CAPITAL_BASE_LAKH)} on 2 Nov, and every other day moves by the P&L change since that day. October is 7.40 lower and November is 3.70 lower, because that salary was already inside those months. An amount added or removed on a day stays in the total, and the next P&L change still moves that total. That day is marked on the line.
           {signed
             .filter((point) => point.adjustmentNote)
             .map((point) => (
               <span key={point.date}>
                 {" "}
                 On {monthLabel(point.date)}, {formatLakh(point.adjustment)} is marked {point.adjustmentNote}.
+              </span>
+            ))}
+          {signed
+            .filter((point) => point.salary != null)
+            .map((point) => (
+              <span key={`salary-${point.date}`}>
+                {" "}
+                On {monthLabel(point.date)}, {formatLakh(point.salary)} is marked Salary.
               </span>
             ))}
         </p>

@@ -10,9 +10,9 @@ Leave secrets out of this file. Do not copy values from `.env.local`. Small copy
 
 ## What this is
 
-`nifty-risk-lab` is one repo with two services. `apps/web` is the Next.js frontend. `apps/api` is the Node API. Shared domain code lives in `packages/domain`. Moon runs the two services. The app logs into Zerodha with Kite Connect, prices scenarios with Black–Scholes–Merton, and keeps a post-market report plus FII/DII cash history. Saved documents live in MongoDB. A Zerodha login is sealed in the httpOnly `nrl_sid` cookie. The API process keeps a copy of that login until it restarts.
+`nifty-risk-lab` is a Next.js app for one person’s NIFTY options book. Amplify hosts this app by itself. `apps/api` is a separate Node service that is kept in the repo and is not used by the site. The site handles `/api` in-process through `apps/api/src/dispatch.ts`, the same route table the standalone server uses. Set `USE_SEPARATE_API=1` and `API_URL` later to send `/api` to that service again. Shared domain code lives in `packages/domain`. The app logs into Zerodha with Kite Connect, prices scenarios with Black–Scholes–Merton, and keeps a post-market report plus FII/DII cash history. Saved documents live in MongoDB. A Zerodha login is sealed in the httpOnly `nrl_sid` cookie. This Next.js process keeps a copy of that login until it restarts.
 
-Stack: Next.js 15, React 19, Tailwind 3 (`darkMode: ["class"]`), a Node API on port 4000, `kiteconnect`, MongoDB, Recharts, Vitest, Moon. Times and trading dates are Asia/Kolkata.
+Stack: Next.js 15, React 19, Tailwind 3 (`darkMode: ["class"]`), `kiteconnect` (kept external in `next.config.ts`), MongoDB, Recharts, Vitest. Moon can still start the unused API with `npm run dev:api`. Times and trading dates are Asia/Kolkata.
 
 Commands, from the repo root, in PowerShell (do not chain with `&&`):
 
@@ -23,7 +23,7 @@ npm test
 npm run build
 ```
 
-`npm run dev` is `moon run web:dev api:dev`. The site is http://localhost:3000. The API is http://127.0.0.1:4000. The browser keeps calling `/api` on port 3000, and `apps/web/app/api/[...path]/route.ts` proxies that to the API. Dev requests from an ngrok host are allowed in `apps/web/next.config.ts` (`allowedDevOrigins`). `npm test` mocks Kite and does not need MongoDB. `npm run db:import` copies the JSON files and the seeded P&L into MongoDB. It reads `MONGODB_URI` from the environment or `.env.local`, and otherwise uses `mongodb://127.0.0.1:27017/nifty-risk-lab`. `npm run test:smoke` calls `getProfile` only when `KITE_SMOKE=1` plus a key and access token are present. Unit tests live in `tests/unit`.
+The dev server is http://localhost:3000. It does not need the process on port 4000. Dev requests from an ngrok host are allowed in `next.config.ts` (`allowedDevOrigins`) so a tunnel to port 3000 can load the app. `npm test` mocks Kite and does not need MongoDB. `npm run db:import` copies the JSON files and the seeded P&L into MongoDB. It reads `MONGODB_URI` from the environment or `.env.local`, and otherwise uses `mongodb://127.0.0.1:27017/nifty-risk-lab`. `npm run test:smoke` calls `getProfile` only when `KITE_SMOKE=1` plus a key and access token are present. Unit tests live in `tests/unit`.
 
 ## Pages
 
@@ -52,13 +52,14 @@ Copy `.env.example` to `.env.local`. None of these names use a `NEXT_PUBLIC_` pr
 | `KITE_API_KEY_2` / `KITE_API_SECRET_2` | Kite app for User 2. A personal Kite app only signs in the Zerodha user who created it |
 | `KITE_REDIRECT_URL` | Same callback on both apps, normally `http://localhost:3000/api/kite/callback` |
 | `SESSION_SECRET` | Signs the `nrl_sid` cookie. One secret covers both users. If it is missing, the signature dies on restart |
-| `MONGODB_URI` | MongoDB connection string for the API. Locally this is `mongodb://127.0.0.1:27017/nifty-risk-lab`. The database name is the path; a URI with no path uses `nifty-risk-lab` |
-| `WEB_ORIGIN` | Browser origin the API uses for login redirects. Locally `http://localhost:3000` |
-| `API_URL` | Where the Next.js app proxies `/api`. Locally `http://127.0.0.1:4000` |
+| `MONGODB_URI` | MongoDB connection string. Locally this is `mongodb://127.0.0.1:27017/nifty-risk-lab`. The database name is the path; a URI with no path uses `nifty-risk-lab` |
+| `USE_SEPARATE_API` | Leave unset. Set to `1` later, with `API_URL`, when the site should call `apps/api` again |
+| `API_URL` | Used only when `USE_SEPARATE_API=1`. The standalone service is `http://127.0.0.1:4000` |
+| `WEB_ORIGIN` | Used by the standalone API for login redirects. The Next.js app does not need it |
 
 Access tokens are not environment variables. The login callback seals them into the httpOnly `nrl_sid` cookie with `SESSION_SECRET`. Amplify can serve the next request from a different process, and that process opens the cookie.
 
-Amplify Hosting serves the Next.js app only. `amplify.yml` copies `SESSION_SECRET`, the `KITE_*` names, `MONGODB_URI`, `API_URL`, and `WEB_ORIGIN` into `apps/web/.env.production` before `npm run build`, and the build stops if `SESSION_SECRET` is missing. The hosted site needs `API_URL` pointing at the separate API, or every `/api` call fails. The API process needs `MONGODB_URI`, the Kite names, `SESSION_SECRET`, and `WEB_ORIGIN`. The build still succeeds when `MONGODB_URI` or `API_URL` is absent. Set the Kite names in the Amplify console for the branch. On that branch, `KITE_REDIRECT_URL` is the Amplify HTTPS origin plus `/api/kite/callback`, and the same URL is registered on each Kite app. `.env.local` is not deployed. The generated `.env.production` holds those values and stays out of git. A free Atlas M0 cluster has no point-in-time backup.
+Amplify Hosting does not pass console environment variables into the Next.js server. `amplify.yml` copies `SESSION_SECRET`, the `KITE_*` names, and `MONGODB_URI` into `.env.production` before `npm run build`, and the build stops if `SESSION_SECRET` is missing. The build still succeeds when `MONGODB_URI` is absent. Set it in the Amplify console before deploying, or the saved-data pages fail on the hosted site. The hosted site does not need `API_URL`. `apps/api` stays in the repo and is not part of this Amplify app. Set the Kite names in the Amplify console for the branch. On that branch, `KITE_REDIRECT_URL` is the Amplify HTTPS origin plus `/api/kite/callback`, and the same URL is registered on each Kite app. `.env.local` is not deployed. The generated `.env.production` holds those values and stays out of git. A free Atlas M0 cluster has no point-in-time backup.
 
 ## Saved documents
 
@@ -133,7 +134,7 @@ The report is read aloud from `lib/report/narrate.ts`. The chosen voice is `loca
 
 ## Cumulative P&L
 
-The chart is “P&L since 1 Apr”, in ₹ lakhs, plotted on weekdays from 1 Oct 2026 through 31 Mar 2027. Muhurat trading on 8 Nov 2026 is plotted with those weekdays. The page loads `GET /api/pnl`, which reads `pnl_days`. Negative numbers are losses. Losses draw in red and gains in green. The P&L axis fits the plotted values, with 2 lakh of room above the highest and below the lowest, the same way the capital axis does. From 1 Oct 2026 the same chart also draws NW0560 in sky and SG3752 in amber. On each of those days the two figures sum to that day’s combined total. Capital still follows the combined total. A separate capital chart sits directly under it. That line is +75.65 lakh on 2 Nov, and every other day moves by the change in P&L since 2 Nov. It is white in the dark theme. A capital adjustment is stored on that day’s document: a negative number is removed, it applies from that date onward, and later P&L changes still move the new total. On 9 Nov 2026, 0.50 lakh was taken out for personal use. On 8 Dec 2026, 1.43 lakh was taken out for gold fall and expenses, which sets that day's capital at 72.75 lakh (₹72,75,000). The note on that document is written on that day's capital mark. A day with an adjustment is marked on the capital line. There is no on-screen way to add or revert a point, and browser copies under `nrl-daily-pnl`, `nrl-cumulative-pnl`, and `nrl-cumulative-pnl-lakh` are removed on load. `SEEDED_DAILY_PNL`, `SEEDED_ACCOUNT_PNL`, `CAPITAL_ADJUSTMENTS`, and `CAPITAL_ADJUSTMENT_NOTES` in `lib/pnl/daily.ts` are the import source and the unit-test fixture. Add a day by inserting it in `pnl_days`. The next `npm run db:import` overwrites those days from the seed, so keep the seed in step when the import should remain the restore path. The capital line is still calculated in `signedProgressSeries`.
+The chart is “P&L since 1 Apr”, in ₹ lakhs, plotted on weekdays from 1 Oct 2026 through 31 Mar 2027. Muhurat trading on 8 Nov 2026 is plotted with those weekdays. The page loads `GET /api/pnl`, which reads `pnl_days`. Negative numbers are losses. Losses draw in red and gains in green. The P&L axis fits the plotted values, with 2 lakh of room above the highest and below the lowest, the same way the capital axis does. From 1 Oct 2026 the same chart also draws NW0560 in sky and SG3752 in amber. On each of those days the two figures sum to that day’s combined total. Above the P&L chart, the move since 1 Oct is highlighted for the combined total, NW0560, and SG3752. The capital chart highlights the move in capital since 1 Oct. Capital still follows the combined total. A separate capital chart sits directly under it. The base before the salary already inside the month is +75.65 lakh on 2 Nov, and every other day moves by the change in P&L since 2 Nov. It is white in the dark theme. A capital adjustment is stored on that day’s document: a negative number is removed, it applies from that date onward, and later P&L changes still move the new total. On 9 Nov 2026, 0.50 lakh was taken out for personal use. On 8 Dec 2026, 1.43 lakh was taken out for gold fall and expenses. Before the salary timing below, that day is 72.75 lakh. The note on that document is written on that day's capital mark. October’s capital includes 7.40 lakh of salary too early (3.70 + 3.70), so every October day is that much lower. November includes 3.70 too early, so every November day is that much lower. December is the real capital with both chunks credited. The first session of November (2 Nov) and of December (1 Dec) is marked Salary +3.70, which is why capital steps up on those days apart from the day’s P&L. A day with an adjustment is marked on the capital line. There is no on-screen way to add or revert a point, and browser copies under `nrl-daily-pnl`, `nrl-cumulative-pnl`, and `nrl-cumulative-pnl-lakh` are removed on load. `SEEDED_DAILY_PNL`, `SEEDED_ACCOUNT_PNL`, `CAPITAL_ADJUSTMENTS`, and `CAPITAL_ADJUSTMENT_NOTES` in `lib/pnl/daily.ts` are the import source and the unit-test fixture. Add a day by inserting it in `pnl_days`. The next `npm run db:import` overwrites those days from the seed, so keep the seed in step when the import should remain the restore path. The capital line is still calculated in `signedProgressSeries`.
 
 `NSE_HOLIDAYS` is the published weekday list for 2026 plus Republic Day 2027. Add a later 2027 holiday only after NSE publishes it.
 
@@ -200,19 +201,19 @@ European Black–Scholes–Merton. Forward is spot × exp((rate − dividend yie
 | --- | --- |
 | Kite config and the two app keys | `packages/domain/config.ts` |
 | Desk, cookie, User 1 / User 2 | `packages/domain/session/store.ts` |
-| Header on a narrow screen | `apps/web/components/dashboard/lab-header.tsx`, `apps/web/components/dashboard/header-actions.tsx` |
+| Header on a narrow screen | `components/dashboard/lab-header.tsx`, `components/dashboard/header-actions.tsx` |
 | MongoDB documents | `packages/domain/storage/mongo.ts`, `packages/domain/storage/documents.ts`, `scripts/import-mongo.ts` |
-| Frontend and API | `apps/web`, `apps/api`, `.moon/workspace.yml` |
+| Standalone API, not used by the site | `apps/api`, `apps/api/src/dispatch.ts`, `.moon/workspace.yml` |
 | Kite HTTP errors and quote fallback | `packages/domain/kite/guard.ts` |
 | Positions, shared quotes | `packages/domain/kite/portfolio.ts`, `packages/domain/kite/guard.ts` |
-| Manual quotes | `packages/domain/kite/lookup.ts`, `apps/web/components/manual/manual-lab.tsx` |
+| Manual quotes | `packages/domain/kite/lookup.ts`, `components/manual/manual-lab.tsx` |
 | Orders | `packages/domain/kite/order-actions.ts`, `packages/domain/kite/order-pnl.ts`, `apps/api/src/routes/kite/orders/route.ts` |
 | Cash book and NSE fetch | `packages/domain/flows/book.ts`, `packages/domain/flows/fii-dii.ts` |
-| Report build and cash fill | `packages/domain/report/load.ts`, `packages/domain/report/parse.ts`, `apps/web/components/report/market-report.tsx` |
-| P&L chart and holidays | `packages/domain/pnl/daily.ts`, `apps/api/src/routes/pnl/route.ts`, `apps/web/components/dashboard/daily-pnl.tsx` |
-| Stock files | `packages/domain/stocks/book.ts`, `packages/domain/stocks/pe.ts`, `packages/domain/stocks/reading.ts`, `packages/domain/stocks/rating.ts`, `apps/api/src/routes/stocks`, `apps/web/components/stocks` |
-| Holdings alerts and notes | `packages/domain/kite/equity-holdings.ts`, `packages/domain/holdings`, `apps/web/app/holdings`, `apps/api/src/routes/holdings`, `apps/web/components/holdings/holdings-desk.tsx` |
-| Paper book | `packages/domain/paper`, `apps/api/src/routes/paper`, `apps/web/components/paper/paper-desk.tsx` |
+| Report build and cash fill | `packages/domain/report/load.ts`, `packages/domain/report/parse.ts`, `components/report/market-report.tsx` |
+| P&L chart and holidays | `packages/domain/pnl/daily.ts`, `apps/api/src/routes/pnl/route.ts`, `components/dashboard/daily-pnl.tsx` |
+| Stock files | `packages/domain/stocks/book.ts`, `packages/domain/stocks/pe.ts`, `packages/domain/stocks/reading.ts`, `packages/domain/stocks/rating.ts`, `apps/api/src/routes/stocks`, `components/stocks` |
+| Holdings alerts and notes | `packages/domain/kite/equity-holdings.ts`, `packages/domain/holdings`, `app/holdings`, `apps/api/src/routes/holdings`, `components/holdings/holdings-desk.tsx` |
+| Paper book | `packages/domain/paper`, `apps/api/src/routes/paper`, `components/paper/paper-desk.tsx` |
 | IST helpers | `packages/domain/time.ts` |
 | Day and trade P&L | `packages/domain/pricing/pnl.ts` |
 | Bullish / bearish mix | `packages/domain/risk/direction.ts` |

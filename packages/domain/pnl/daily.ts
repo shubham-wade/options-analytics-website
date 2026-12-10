@@ -41,6 +41,21 @@ export const CAPITAL_ADJUSTMENT_NOTES: Record<string, string> = {
   "2026-12-08": "Gold fall and expenses",
 };
 
+/**
+ * Salary already counted inside that month's capital, in ₹ lakhs.
+ * October includes both chunks. November includes one. From December both have been credited.
+ */
+export const CAPITAL_SALARY_EXTRA: Record<string, number> = {
+  "2026-10": 7.4,
+  "2026-11": 3.7,
+};
+
+/** First session of the month, where one 3.70 chunk is treated as salary credited. */
+export const CAPITAL_SALARY_CREDITS: { date: string; amount: number }[] = [
+  { date: "2026-11-02", amount: 3.7 },
+  { date: "2026-12-01", amount: 3.7 },
+];
+
 /** Zerodha client ids whose cumulative P&L is drawn beside the combined total. */
 export const PNL_ACCOUNTS = ["NW0560", "SG3752"] as const;
 
@@ -196,6 +211,8 @@ export interface SignedPnlPoint {
   adjustment: number | null;
   /** Reason for this date's adjustment, when one was recorded. */
   adjustmentNote: string | null;
+  /** Salary credited on this date. The month before still has that chunk counted as extra. */
+  salary: number | null;
   crossing: boolean;
 }
 
@@ -208,6 +225,12 @@ export function capitalAdjustmentsThrough(date: string, adjustments: Record<stri
   return round2(
     Object.entries(adjustments).reduce((sum, [day, amount]) => (day <= date && Number.isFinite(amount) ? sum + amount : sum), 0),
   );
+}
+
+/** Extra salary still inside this month's capital. */
+export function salaryExtra(date: string, extra: Record<string, number> = CAPITAL_SALARY_EXTRA): number {
+  const amount = extra[date.slice(0, 7)];
+  return typeof amount === "number" && Number.isFinite(amount) ? amount : 0;
 }
 
 /** Capital for one weekday. Needs that day’s P&L and the 2 Nov P&L. Adjustments already made stay in the total. */
@@ -228,19 +251,24 @@ export function signedProgressSeries(
   points: DailyPnlPoint[],
   adjustments: Record<string, number> = CAPITAL_ADJUSTMENTS,
   notes: Record<string, string> = CAPITAL_ADJUSTMENT_NOTES,
+  extra: Record<string, number> = CAPITAL_SALARY_EXTRA,
+  credits: { date: string; amount: number }[] = CAPITAL_SALARY_CREDITS,
 ): SignedPnlPoint[] {
   const anchorPnl = points.find((point) => point.date === CAPITAL_ANCHOR)?.pnl ?? null;
   const rows: SignedPnlPoint[] = points.map((point, index) => {
     const booked = adjustments[point.date];
     const adjustment = typeof booked === "number" && Number.isFinite(booked) ? booked : null;
     const note = notes[point.date]?.trim();
+    const raw = capitalValue(point.pnl, anchorPnl, capitalAdjustmentsThrough(point.date, adjustments));
+    const salary = credits.find((item) => item.date === point.date)?.amount ?? null;
     return {
       x: index,
       date: point.date,
       pnl: point.pnl,
-      capital: capitalValue(point.pnl, anchorPnl, capitalAdjustmentsThrough(point.date, adjustments)),
+      capital: raw == null ? null : round2(raw - salaryExtra(point.date, extra)),
       adjustment,
       adjustmentNote: adjustment != null && note ? note : null,
+      salary,
       crossing: false,
       ...signedValue(point.pnl),
     };
@@ -261,6 +289,7 @@ export function signedProgressSeries(
         capital: null,
         adjustment: null,
         adjustmentNote: null,
+        salary: null,
         crossing: true,
       });
     }
@@ -276,5 +305,11 @@ export function progressSummary(points: DailyPnlPoint[]): { latest: number | nul
   if (!first || !last || first.pnl == null || last.pnl == null) {
     return { latest: null, asOf: null, change: null, count: 0 };
   }
-  return { latest: last.pnl, asOf: last.date, change: last.pnl - first.pnl, count: known.length };
+  return { latest: last.pnl, asOf: last.date, change: round2(last.pnl - first.pnl), count: known.length };
+}
+
+/** How far the latest figure has moved from the 1 Oct reading. */
+export function movedSince(latest: number | null | undefined, opening: number | null | undefined): number | null {
+  if (latest == null || opening == null || !Number.isFinite(latest) || !Number.isFinite(opening)) return null;
+  return round2(latest - opening);
 }

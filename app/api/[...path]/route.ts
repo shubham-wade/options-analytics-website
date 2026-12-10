@@ -1,3 +1,4 @@
+import { dispatch } from "../../../apps/api/src/dispatch";
 import { NextResponse } from "next/server";
 
 export const dynamic = "force-dynamic";
@@ -16,20 +17,21 @@ const HOP = new Set([
   "content-length",
 ]);
 
-function apiOrigin(): string {
-  return (process.env.API_URL ?? "http://127.0.0.1:4000").replace(/\/$/, "");
+function separateApi(): string | null {
+  if (process.env.USE_SEPARATE_API !== "1") return null;
+  const origin = process.env.API_URL?.trim() ?? "";
+  return origin ? origin.replace(/\/$/, "") : null;
 }
 
-async function proxy(request: Request): Promise<Response> {
+async function proxy(request: Request, origin: string): Promise<Response> {
   const incoming = new URL(request.url);
-  const target = new URL(`${incoming.pathname}${incoming.search}`, apiOrigin());
+  const target = new URL(`${incoming.pathname}${incoming.search}`, origin);
   const headers = new Headers();
   request.headers.forEach((value, key) => {
     if (!HOP.has(key.toLowerCase())) headers.append(key, value);
   });
   headers.set("x-forwarded-host", incoming.host);
   headers.set("x-forwarded-proto", incoming.protocol.replace(":", ""));
-
   const method = request.method;
   const body = method === "GET" || method === "HEAD" ? undefined : await request.arrayBuffer();
   try {
@@ -46,8 +48,14 @@ async function proxy(request: Request): Promise<Response> {
   }
 }
 
-export const GET = proxy;
-export const POST = proxy;
-export const PATCH = proxy;
-export const PUT = proxy;
-export const DELETE = proxy;
+async function handle(request: Request): Promise<Response> {
+  const origin = separateApi();
+  if (origin) return proxy(request, origin);
+  return dispatch(request);
+}
+
+export const GET = handle;
+export const POST = handle;
+export const PATCH = handle;
+export const PUT = handle;
+export const DELETE = handle;
