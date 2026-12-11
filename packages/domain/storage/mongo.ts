@@ -13,6 +13,10 @@ export function databaseName(uri: string): string {
   return name || "nifty-risk-lab";
 }
 
+export function mongoConfigured(env: NodeJS.ProcessEnv = process.env): boolean {
+  return Boolean(env.MONGODB_URI?.trim());
+}
+
 export function mongoUri(env: NodeJS.ProcessEnv = process.env): string {
   const uri = env.MONGODB_URI?.trim() ?? "";
   if (!uri) throw new ConfigError("Set MONGODB_URI in the server environment.");

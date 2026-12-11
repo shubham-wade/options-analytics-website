@@ -52,18 +52,18 @@ Copy `.env.example` to `.env.local`. None of these names use a `NEXT_PUBLIC_` pr
 | `KITE_API_KEY_2` / `KITE_API_SECRET_2` | Kite app for User 2. A personal Kite app only signs in the Zerodha user who created it |
 | `KITE_REDIRECT_URL` | Same callback on both apps, normally `http://localhost:3000/api/kite/callback` |
 | `SESSION_SECRET` | Signs the `nrl_sid` cookie. One secret covers both users. If it is missing, the signature dies on restart |
-| `MONGODB_URI` | MongoDB connection string. Locally this is `mongodb://127.0.0.1:27017/nifty-risk-lab`. The database name is the path; a URI with no path uses `nifty-risk-lab` |
+| `MONGODB_URI` | Optional. When it is set, saved documents are read from MongoDB. When it is missing, P&L, capital, FII/DII, reports, and stocks are read from the files in this repo. The hosted site works without it |
 | `USE_SEPARATE_API` | Leave unset. Set to `1` later, with `API_URL`, when the site should call `apps/api` again |
 | `API_URL` | Used only when `USE_SEPARATE_API=1`. The standalone service is `http://127.0.0.1:4000` |
 | `WEB_ORIGIN` | Used by the standalone API for login redirects. The Next.js app does not need it |
 
 Access tokens are not environment variables. The login callback seals them into the httpOnly `nrl_sid` cookie with `SESSION_SECRET`. Amplify can serve the next request from a different process, and that process opens the cookie.
 
-Amplify Hosting does not pass console environment variables into the Next.js server. `amplify.yml` copies `SESSION_SECRET`, the `KITE_*` names, and `MONGODB_URI` into `.env.production` before `npm run build`, and the build stops if `SESSION_SECRET` is missing. The build still succeeds when `MONGODB_URI` is absent. Set it in the Amplify console before deploying, or the saved-data pages fail on the hosted site. The hosted site does not need `API_URL`. `apps/api` stays in the repo and is not part of this Amplify app. Set the Kite names in the Amplify console for the branch. On that branch, `KITE_REDIRECT_URL` is the Amplify HTTPS origin plus `/api/kite/callback`, and the same URL is registered on each Kite app. `.env.local` is not deployed. The generated `.env.production` holds those values and stays out of git. A free Atlas M0 cluster has no point-in-time backup.
+Amplify Hosting does not pass console environment variables into the Next.js server. `amplify.yml` copies `SESSION_SECRET`, the `KITE_*` names, and `MONGODB_URI` into `.env.production` before `npm run build`, and the build stops if `SESSION_SECRET` is missing. The hosted site does not need `MONGODB_URI`. Without it, the P&L chart, the capital chart, FII/DII, reports, and stocks come from the files shipped with the app. `apps/api` stays in the repo and is not part of this Amplify app. Set the Kite names in the Amplify console for the branch. On that branch, `KITE_REDIRECT_URL` is the Amplify HTTPS origin plus `/api/kite/callback`, and the same URL is registered on each Kite app. `.env.local` is not deployed. The generated `.env.production` holds those values and stays out of git. A free Atlas M0 cluster has no point-in-time backup.
 
 ## Saved documents
 
-Stocks, reports, FII/DII cash, the paper book, holding notes, and P&L days are MongoDB documents. `packages/domain/storage/mongo.ts` opens the client and caches it on `globalThis` so a hot reload reuses it. A failed connect clears that promise so the next request tries again. `packages/domain/storage/documents.ts` is the only module that names the collections. Domain code does not call the filesystem for those documents. `packages/domain/storage/json-file.ts` and `packages/domain/storage/paths.ts` stay for tests and as a generic file helper. The JSON files under `data/` and `packages/domain/flows/fii-dii.json` stay in git as the backup. New writes go only to MongoDB. `npm run db:import` upserts those files and the seeded P&L, and a second run overwrites the database documents with the files and the seed. That is the restore path.
+Stocks, reports, FII/DII cash, the paper book, holding notes, and P&L days are MongoDB documents when `MONGODB_URI` is set. When it is not set, those reads use the JSON files and the seeded P&L in `packages/domain/pnl/daily.ts`. That is how the Amplify site serves the charts. `packages/domain/storage/mongo.ts` opens the client and caches it on `globalThis` so a hot reload reuses it. A failed connect clears that promise so the next request tries again. `packages/domain/storage/documents.ts` is the only module that names the collections. `packages/domain/storage/json-file.ts` and `packages/domain/storage/paths.ts` read the backup files. The JSON files under `data/` and `packages/domain/flows/fii-dii.json` stay in git. New writes go to MongoDB only when `MONGODB_URI` is set. `npm run db:import` upserts those files and the seeded P&L, and a second run overwrites the database documents with the files and the seed. That is the restore path.
 
 Collections, database `nifty-risk-lab`:
 
@@ -76,7 +76,7 @@ Collections, database `nifty-risk-lab`:
 | `holding_notes` | One document, `_id` `notes`, the `{ symbols }` map. A missing document is empty |
 | `pnl_days` | One day. `_id` is the date. Daily total, the NW0560 and SG3752 split when present, and the capital adjustment and its note |
 
-A missing cash book throws and tells the caller to run the import. A missing report is null. A missing stock list is empty. Zerodha sessions stay in the `nrl_sid` cookie. The manual book stays in `localStorage`. NSE holidays and pricing stay in code.
+A missing cash file, when MongoDB is not configured, is replaced by the bundled FII/DII series. A missing report is null. A missing stock list is empty. Zerodha sessions stay in the `nrl_sid` cookie. The manual book stays in `localStorage`. NSE holidays and pricing stay in code.
 
 ## Two Zerodha logins
 
