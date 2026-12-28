@@ -56,6 +56,10 @@ describe("saved data without MongoDB", () => {
       pnl: -23.69,
       accounts: { NW0560: -11.46, SG3752: -12.23 },
     });
+    expect(days.find((day) => day.date === "2026-12-28")).toMatchObject({
+      pnl: -23.29,
+      accounts: { NW0560: -11.30, SG3752: -11.99 },
+    });
     expect(days.find((day) => day.date === "2026-12-08")?.capitalAdjustment).toBe(-1.43);
     const flows = await readFlowDoc();
     expect(flows?.entries["2026-12-09"]).toEqual({ fii: 3412.23, dii: -654.44 });

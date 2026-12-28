@@ -124,6 +124,7 @@ export const SEEDED_ACCOUNT_PNL: Record<string, Record<PnlAccount, number>> = {
   "2026-12-22": { NW0560: -11.40, SG3752: -11.78 },
   "2026-12-23": { NW0560: -11.36, SG3752: -11.60 },
   "2026-12-24": { NW0560: -11.46, SG3752: -12.23 },
+  "2026-12-28": { NW0560: -11.30, SG3752: -11.99 },
 };
 
 /** Cumulative P&L from 1 April, in ₹ lakhs. Every supplied figure is a loss. */
@@ -186,6 +187,7 @@ export const SEEDED_DAILY_PNL: Record<string, number> = {
   "2026-12-22": -23.18,
   "2026-12-23": -22.96,
   "2026-12-24": -23.69,
+  "2026-12-28": -23.29,
 };
 
 export interface DailyPnlPoint {
