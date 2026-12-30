@@ -83,11 +83,13 @@ describe("daily P&L season", () => {
     expect(series.some((point) => point.date === "2026-12-25")).toBe(false);
     expect(series.some((point) => point.date === "2026-12-26" || point.date === "2026-12-27")).toBe(false);
     expect(series.find((point) => point.date === "2026-12-28")?.pnl).toBe(-23.29);
+    expect(series.find((point) => point.date === "2026-12-29")?.pnl).toBe(-23.43);
+    expect(series.find((point) => point.date === "2026-12-30")?.pnl).toBe(-24.48);
     const progress = progressSummary(series);
-    expect(progress.latest).toBe(-23.29);
-    expect(progress.asOf).toBe("2026-12-28");
-    expect(progress.change).toBeCloseTo(-2.44);
-    expect(progress.count).toBe(59);
+    expect(progress.latest).toBe(-24.48);
+    expect(progress.asOf).toBe("2026-12-30");
+    expect(progress.change).toBeCloseTo(-3.63);
+    expect(progress.count).toBe(61);
   });
 
   it("keeps each account pair equal to that day's combined total", () => {
@@ -106,14 +108,16 @@ describe("daily P&L season", () => {
     expect(SEEDED_ACCOUNT_PNL["2026-12-23"]).toEqual({ NW0560: -11.36, SG3752: -11.60 });
     expect(SEEDED_ACCOUNT_PNL["2026-12-24"]).toEqual({ NW0560: -11.46, SG3752: -12.23 });
     expect(SEEDED_ACCOUNT_PNL["2026-12-28"]).toEqual({ NW0560: -11.30, SG3752: -11.99 });
+    expect(SEEDED_ACCOUNT_PNL["2026-12-29"]).toEqual({ NW0560: -11.34, SG3752: -12.09 });
+    expect(SEEDED_ACCOUNT_PNL["2026-12-30"]).toEqual({ NW0560: -11.46, SG3752: -13.02 });
     expect(SEEDED_ACCOUNT_PNL["2026-11-23"]).toEqual({ NW0560: -10.99, SG3752: -13.85 });
     expect(SEEDED_ACCOUNT_PNL["2026-10-01"]).toEqual({ NW0560: -7.15, SG3752: -13.70 });
     expect(SEEDED_ACCOUNT_PNL["2026-11-08"]).toEqual({ NW0560: -9.77, SG3752: -13.61 });
     expect(SEEDED_ACCOUNT_PNL["2026-11-07"]).toBeUndefined();
     const opening = SEEDED_ACCOUNT_PNL["2026-10-01"];
-    const closing = SEEDED_ACCOUNT_PNL["2026-12-28"];
-    expect(opening && closing ? movedSince(closing.NW0560, opening.NW0560) : null).toBeCloseTo(-4.15);
-    expect(opening && closing ? movedSince(closing.SG3752, opening.SG3752) : null).toBeCloseTo(1.71);
+    const closing = SEEDED_ACCOUNT_PNL["2026-12-30"];
+    expect(opening && closing ? movedSince(closing.NW0560, opening.NW0560) : null).toBeCloseTo(-4.31);
+    expect(opening && closing ? movedSince(closing.SG3752, opening.SG3752) : null).toBeCloseTo(0.68);
   });
 
   it("keeps losses on the red series and gains on the green series", () => {
@@ -176,6 +180,8 @@ describe("daily P&L season", () => {
     const december23 = signed.find((point) => point.date === "2026-12-23" && !point.crossing);
     const december24 = signed.find((point) => point.date === "2026-12-24" && !point.crossing);
     const december28 = signed.find((point) => point.date === "2026-12-28" && !point.crossing);
+    const december29 = signed.find((point) => point.date === "2026-12-29" && !point.crossing);
+    const december30 = signed.find((point) => point.date === "2026-12-30" && !point.crossing);
     expect(october1?.capital).toBeCloseTo(67.31, 2);
     expect(october1?.salary).toBeNull();
     expect(november2?.capital).toBeCloseTo(CAPITAL_BASE_LAKH - 3.7, 2);
@@ -252,7 +258,13 @@ describe("daily P&L season", () => {
     expect(december28?.capital).toBeCloseTo(70.34, 2);
     expect(december28?.adjustment).toBeNull();
     expect(december28?.salary).toBeNull();
-    expect(movedSince(december28?.capital, october1?.capital)).toBeCloseTo(3.03);
+    expect(december29?.capital).toBeCloseTo(70.20, 2);
+    expect(december29?.adjustment).toBeNull();
+    expect(december29?.salary).toBeNull();
+    expect(december30?.capital).toBeCloseTo(69.15, 2);
+    expect(december30?.adjustment).toBeNull();
+    expect(december30?.salary).toBeNull();
+    expect(movedSince(december30?.capital, october1?.capital)).toBeCloseTo(1.84);
     expect(november9?.adjustment).toBe(-0.5);
     expect(november25?.adjustment).toBeNull();
     expect(november26?.adjustment).toBeNull();
